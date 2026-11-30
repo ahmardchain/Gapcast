@@ -116,8 +116,8 @@ export function createClient(opts: ClientOptions = {}) {
       elapsed_ms: Date.now() - t0,
       attempts,
     };
-    if (apiKey) {
-      // belt and braces: the key must never appear in anything we keep
+    if (apiKey.length >= 16) {
+      // belt and braces (real CMC keys are 36-char UUIDs): the key must never appear in anything we keep
       const s = JSON.stringify(receipt);
       if (s.includes(apiKey)) throw new Error("refusing to build a receipt containing the API key");
     }

@@ -5,13 +5,17 @@
   "type": "module",
   "scripts": {
     "probe": "NODE_USE_ENV_PROXY=1 tsx scripts/probe.ts",
-    "archive": "NODE_USE_ENV_PROXY=1 tsx scripts/archive.ts"
+    "archive": "NODE_USE_ENV_PROXY=1 tsx scripts/archive.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "score:wrappers": "tsx scripts/score-wrappers.ts"
   },
   "devDependencies": {
     "@types/luxon": "^3.7.6",
     "@types/node": "^22.20.5",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
   },
   "dependencies": {
     "luxon": "^3.7.2"

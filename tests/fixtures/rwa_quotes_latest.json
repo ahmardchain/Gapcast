@@ -1,0 +1,281 @@
+{
+ "data": {
+  "rwa_assets": [
+   {
+    "name": "Direxion Daily Semiconductor Bull 3X ETF",
+    "symbol": "SOXL",
+    "slug": "direxion-daily-semiconductor-bull-3x-etf",
+    "quotes": [
+     {
+      "symbol": "USD",
+      "crypto_id": 2781,
+      "average_tokenized_price": 44.4737835805424,
+      "tokenized_market_cap": 94237880.91974927,
+      "tokenized_volume_24h": 108175523.30091164,
+      "last_updated": "2026-11-20T00:16:01.000Z"
+     }
+    ],
+    "rwa_id": 7750,
+    "asset_type": "etf",
+    "rwa_rank": 5292,
+    "has_tokens": true,
+    "average_tokenized_price": 44.4737835805424,
+    "tokenized_market_cap": 94237880.91974927,
+    "tokenized_volume_24h": 108175523.30091164,
+    "last_updated": "2026-11-20T00:17:13.175Z",
+    "tokens": [
+     {
+      "symbol": "SOXLx",
+      "name": "Direxion Semiconductor Bull 3X tokenized ETF (xStock)",
+      "price": 44.54178497487584,
+      "crypto_id": 40147,
+      "issuer_id": "6878977dcbbf471de3366e85",
+      "issuer_name": "Backed Assets",
+      "market_cap": 11794082.45768392,
+      "volume_24h": 13467642.81664998
+     },
+     {
+      "symbol": "rSOXL",
+      "name": "Direxion Semiconductor Bull 3X Tokenized Stock (Reality)",
+      "price": 44.39897582489779,
+      "crypto_id": 40600,
+      "issuer_id": "6a43600c282e7240b76c8bbb",
+      "issuer_name": "Reality",
+      "market_cap": 3827301.9911843603,
+      "volume_24h": 10016182.710091803
+     },
+     {
+      "symbol": "SOXLB",
+      "name": "Semicon Bull 3X ETF Tokenized bStocks",
+      "price": 44.49922496425249,
+      "crypto_id": 40794,
+      "issuer_id": "6a2aed5097c45356b1a5f710",
+      "issuer_name": "bStocks",
+      "market_cap": 78664966.53196342,
+      "volume_24h": 84705777.97481653
+     },
+     {
+      "symbol": "wSOXLx",
+      "name": "Wrapped Direxion Semiconductor Bull 3X Tokenized ETF (xStock)",
+      "price": null,
+      "crypto_id": 41586,
+      "issuer_id": "6878977dcbbf471de3366e85",
+      "issuer_name": "Backed Assets",
+      "market_cap": null,
+      "volume_24h": null
+     }
+    ],
+    "tradfi_markets": [
+     {
+      "exchange": {
+       "slug": "binance",
+       "name": "Binance",
+       "exchange_id": 270
+      },
+      "ticker": "SOXL",
+      "market_url": "https://www.binance.com/en/stocks/EQ_SOXL"
+     }
+    ]
+   },
+   {
+    "name": "SPDR S&P 500 ETF Trust",
+    "symbol": "SPY",
+    "slug": "spy",
+    "quotes": [
+     {
+      "symbol": "USD",
+      "crypto_id": 2781,
+      "average_tokenized_price": 716.7256593346964,
+      "tokenized_market_cap": 168695129.23345968,
+      "tokenized_volume_24h": 56813885.18921758,
+      "last_updated": "2026-11-20T00:16:01.000Z"
+     }
+    ],
+    "rwa_id": 86,
+    "asset_type": "etf",
+    "rwa_rank": 7811,
+    "has_tokens": true,
+    "average_tokenized_price": 716.7256593346964,
+    "tokenized_market_cap": 168695129.23345968,
+    "tokenized_volume_24h": 56813885.18921758,
+    "last_updated": "2026-11-20T00:17:13.185Z",
+    "tokens": [
+     {
+      "symbol": "SPYX",
+      "name": "SP500 tokenized ETF (xStock)",
+      "price": 718.5652936871423,
+      "crypto_id": 37006,
+      "issuer_id": "6878977dcbbf471de3366e85",
+      "issuer_name": "Backed Assets",
+      "market_cap": 74911033.57330556,
+      "volume_24h": 9412443.43048633
+     },
+     {
+      "symbol": "SPY.D",
+      "name": "SPY tokenized ETF (Dinari)",
+      "price": null,
+      "crypto_id": 28628,
+      "issuer_id": "688c6172abae9b5b9fb30359",
+      "issuer_name": "Dinari Assets",
+      "market_cap": null,
+      "volume_24h": null
+     },
+     {
+      "symbol": "SPYon",
+      "name": "SPDR S&P 500 Tokenized ETF (Ondo)",
+      "price": 719.0951338462336,
+      "crypto_id": 38067,
+      "issuer_id": "688ca4ccabae9b5b9fb3167a",
+      "issuer_name": "Ondo Assets",
+      "market_cap": 46687979.52057062,
+      "volume_24h": 4153175.6548163523
+     },
+     {
+      "symbol": "SPY",
+      "name": "SPDR S&P 500 ETF Trust Tokenized ETF (Hyperliquid)",
+      "price": 714.5380675272237,
+      "crypto_id": 39621,
+      "issuer_id": "699ed38db54c9320b15928e3",
+      "issuer_name": "Hyperliquid Assets",
+      "market_cap": 0,
+      "volume_24h": 48.723368772361844
+     },
+     {
+      "symbol": "SPY",
+      "name": "State Street SPDR S&P 500 ETF Trust (Derivatives)",
+      "price": 716.1666308129553,
+      "crypto_id": 39732,
+      "issuer_id": "695e11f774b54210f3b95dc3",
+      "issuer_name": "NA (Derivatives)",
+      "market_cap": 0,
+      "volume_24h": 0
+     },
+     {
+      "symbol": "rSPY",
+      "name": "SPDR S&P 500 Tokenized Stock (Reality)",
+      "price": 715.1281606712165,
+      "crypto_id": 40625,
+      "issuer_id": "6a43600c282e7240b76c8bbb",
+      "issuer_name": "Reality",
+      "market_cap": 3258896.788884326,
+      "volume_24h": 2743470.429295435
+     },
+     {
+      "symbol": "SPY",
+      "name": "SPDR S&P 500 Trust Tokenized ETF (Robinhood)",
+      "price": 715.8050605872994,
+      "crypto_id": 40694,
+      "issuer_id": "6a465832fbe3004b1a0ea2dd",
+      "issuer_name": "Robinhood",
+      "market_cap": 19279327.263117462,
+      "volume_24h": 27868676.76061753
+     },
+     {
+      "symbol": "SPYB",
+      "name": "State Street SPDR S&P 500 ETF Tokenized bStocks",
+      "price": 714.9498017506427,
+      "crypto_id": 40790,
+      "issuer_id": "6a2aed5097c45356b1a5f710",
+      "issuer_name": "bStocks",
+      "market_cap": 24555936.33286725,
+      "volume_24h": 8793376.947228821
+     },
+     {
+      "symbol": "wSPYx",
+      "name": "Wrapped SP500 Tokenized ETF (xStock)",
+      "price": 720.1646147461416,
+      "crypto_id": 41525,
+      "issuer_id": "6878977dcbbf471de3366e85",
+      "issuer_name": "Backed Assets",
+      "market_cap": 0,
+      "volume_24h": 3843975.831151076
+     }
+    ],
+    "tradfi_markets": [
+     {
+      "exchange": {
+       "slug": "binance",
+       "name": "Binance",
+       "exchange_id": 270
+      },
+      "ticker": "SPY",
+      "market_url": "https://www.binance.com/en/stocks/EQ_SPY"
+     }
+    ]
+   },
+   {
+    "name": "Direxion Daily Semiconductor Bear 3X ETF",
+    "symbol": "SOXS",
+    "slug": "direxion-daily-semiconductor-bear-3x-etf",
+    "quotes": [
+     {
+      "symbol": "USD",
+      "crypto_id": 2781,
+      "average_tokenized_price": 64.17471411896463,
+      "tokenized_market_cap": 3328328.7601374993,
+      "tokenized_volume_24h": 55808595.1891627,
+      "last_updated": "2026-11-20T00:16:01.000Z"
+     }
+    ],
+    "rwa_id": 7751,
+    "asset_type": "etf",
+    "rwa_rank": 5290,
+    "has_tokens": true,
+    "average_tokenized_price": 64.17471411896463,
+    "tokenized_market_cap": 3328328.7601374993,
+    "tokenized_volume_24h": 55808595.1891627,
+    "last_updated": "2026-11-20T00:17:13.128Z",
+    "tokens": [
+     {
+      "symbol": "rSOXS",
+      "name": "Direxion Semiconductor Bear 3X Tokenized Stock (Reality)",
+      "price": 64.24616704291171,
+      "crypto_id": 40621,
+      "issuer_id": "6a43600c282e7240b76c8bbb",
+      "issuer_name": "Reality",
+      "market_cap": 1831290.850391092,
+      "volume_24h": 5788383.959658181
+     },
+     {
+      "symbol": "SOXS",
+      "name": "Direxion Daily Semiconductor Bear 3X Shares (Derivatives)",
+      "price": 64.44336465426207,
+      "crypto_id": 40862,
+      "issuer_id": "695e11f774b54210f3b95dc3",
+      "issuer_name": "NA (Derivatives)",
+      "market_cap": 0,
+      "volume_24h": 0
+     },
+     {
+      "symbol": "SOXSB",
+      "name": "Direxion Semiconductor Bear 3X ETF Tokenized bStocks",
+      "price": 64.14759087027774,
+      "crypto_id": 40930,
+      "issuer_id": "6a2aed5097c45356b1a5f710",
+      "issuer_name": "bStocks",
+      "market_cap": 1496598.0205115676,
+      "volume_24h": 50021208.4611967
+     }
+    ],
+    "tradfi_markets": [
+     {
+      "exchange": {
+       "slug": "binance",
+       "name": "Binance",
+       "exchange_id": 270
+      },
+      "ticker": "SOXS",
+      "market_url": "https://www.binance.com/en/stocks/EQ_SOXS"
+     }
+    ]
+   }
+  ]
+ },
+ "status": {
+  "timestamp": "2026-11-20T00:17:35.288Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 11,
+  "credit_count": 1
+ }
+}
