@@ -1,0 +1,938 @@
+{
+ "receipt": {
+  "endpoint": "/v5/exchange/derivatives/market-pairs/list/latest",
+  "params": {
+   "exchange_slug": "binance",
+   "category": "perpetual",
+   "limit": "20"
+  },
+  "url": "https://pro-api.coinmarketcap.com/v5/exchange/derivatives/market-pairs/list/latest?exchange_slug=binance&category=perpetual&limit=20",
+  "requested_at": "2026-12-04T22:52:15.263Z",
+  "http_status": 200,
+  "error_code": 0,
+  "error_message": null,
+  "credit_count": 1,
+  "elapsed_ms": 114,
+  "attempts": 1
+ },
+ "body": {
+  "data": {
+   "exchange_id": 270,
+   "exchange_name": "Binance",
+   "exchange_slug": "binance",
+   "num_market_pairs": 838,
+   "volume_24h": 130822988404.9759,
+   "market_pairs": [
+    {
+     "market_id": 47150,
+     "market_pair_symbol": "BTC/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "BTC",
+      "symbol": "BTC",
+      "crypto_id": 1,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 45758.1,
+       "volume_24h_base": 793601.44080305,
+       "volume_24h_quote": 36313694088.41,
+       "open_interest": 5504207896.4898,
+       "index_price": 45761.54614484,
+       "index_basis": 0.00149068787959,
+       "funding_rate": 0.00006436,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 27.716418456994752
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 45693.32996265,
+       "volume_24h": 36259446904.268845,
+       "open_interest": 5504207896.4898,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 47205,
+     "market_pair_symbol": "ETH/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "ETH",
+      "symbol": "ETH",
+      "crypto_id": 1027,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 1408.1,
+       "volume_24h_base": 9393720.47566934,
+       "volume_24h_quote": 13227297801.79,
+       "open_interest": 3834670060.3283,
+       "index_price": 1407.52730223,
+       "index_basis": 0.00100918167819,
+       "funding_rate": 0.00004373,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 10.086679073830714
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 1406.10685147,
+       "volume_24h": 13195694995.204687,
+       "open_interest": 3834670060.3283,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1294495,
+     "market_pair_symbol": "BTC/USDC",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "BTC",
+      "symbol": "BTC",
+      "crypto_id": 1,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDC",
+      "symbol": "USDC",
+      "crypto_id": 3408,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 45676.2,
+       "volume_24h_base": 181254.45693819,
+       "volume_24h_quote": 8279014826,
+       "open_interest": 1387056976.0302,
+       "index_price": 45754.32166072,
+       "index_basis": 0.00177213269714,
+       "funding_rate": 0.00006283,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 6.330286359624782
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 45673.23893127,
+       "volume_24h": 8281469790.253699,
+       "open_interest": 1387056976.0302,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1662841,
+     "market_pair_symbol": "SOXL/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "SOXL",
+      "symbol": "SOXL",
+      "crypto_id": 39964,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 37.2,
+       "volume_24h_base": 183336020.331707,
+       "volume_24h_quote": 6820099956.3395,
+       "open_interest": 268940735.724,
+       "index_price": 37.14837311,
+       "index_basis": 0.00002770668404,
+       "funding_rate": 0,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 5.205848200180918
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 37.14734385,
+       "volume_24h": 6810446187.3033285,
+       "open_interest": 268940735.724,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 47219,
+     "market_pair_symbol": "ZEC/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "ZEC",
+      "symbol": "ZEC",
+      "crypto_id": 1437,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 919.6,
+       "volume_24h_base": 4003455.37444541,
+       "volume_24h_quote": 3681577562.34,
+       "open_interest": 431838115.4692,
+       "index_price": 918.15483499,
+       "index_basis": -0.00015627247769,
+       "funding_rate": -0.00005608,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 2.8101914442881477
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 918.29831732,
+       "volume_24h": 3676376427.3187084,
+       "open_interest": 431838115.4692,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1638092,
+     "market_pair_symbol": "XAU/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "XAU",
+      "symbol": "XAU",
+      "crypto_id": 39344,
+      "currency_type": "fiat"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 3789.69,
+       "volume_24h_base": 949508.00721959,
+       "volume_24h_quote": 3598340999.88,
+       "open_interest": 404225366.26686,
+       "index_price": 3784.41725875,
+       "index_basis": 0.00002418314916,
+       "funding_rate": 0,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 2.746648456442361
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 3784.32573962,
+       "volume_24h": 3593247591.6970396,
+       "open_interest": 404225366.26686,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 67944,
+     "market_pair_symbol": "SOL/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "SOL",
+      "symbol": "SOL",
+      "crypto_id": 5426,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 55.64,
+       "volume_24h_base": 61812999.16102444,
+       "volume_24h_quote": 3439275273.3194,
+       "open_interest": 603681033.6544,
+       "index_price": 55.79532963,
+       "index_basis": 0.00419546540569,
+       "funding_rate": 0.00008253,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 2.625208666657815
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 55.56124225,
+       "volume_24h": 3434376429.588176,
+       "open_interest": 603681033.6544,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1294494,
+     "market_pair_symbol": "ETH/USDC",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "ETH",
+      "symbol": "ETH",
+      "crypto_id": 1027,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDC",
+      "symbol": "USDC",
+      "crypto_id": 3408,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 1405.6,
+       "volume_24h_base": 2409991.66037991,
+       "volume_24h_quote": 3387484277.83,
+       "open_interest": 2077062014.468,
+       "index_price": 1406.58655021,
+       "index_basis": 0.00076616087997,
+       "funding_rate": 0.00002281,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 2.5877725989210316
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 1405.50887862,
+       "volume_24h": 3385401447.033605,
+       "open_interest": 2077062014.468,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1654851,
+     "market_pair_symbol": "SNDK/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "SNDK",
+      "symbol": "SNDK",
+      "crypto_id": 39507,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 99.71,
+       "volume_24h_base": 28778179.84970114,
+       "volume_24h_quote": 2869472312.8137,
+       "open_interest": 149578568.5368,
+       "index_price": 99.61159274,
+       "index_basis": 0.00042897662569,
+       "funding_rate": 0,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 2.1902959444523673
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 99.5688617,
+       "volume_24h": 2865410609.445578,
+       "open_interest": 149578568.5368,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 69639,
+     "market_pair_symbol": "BTC/USD",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [
+      "volume"
+     ],
+     "market_pair_base": {
+      "exchange_symbol": "BTC",
+      "symbol": "BTC",
+      "crypto_id": 1,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USD",
+      "symbol": "USD",
+      "crypto_id": 2781,
+      "currency_type": "fiat"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 45010.5,
+       "volume_24h_base": 55761.91777474,
+       "volume_24h_quote": 2509871800,
+       "open_interest": 889665400,
+       "index_price": 45129.70365937,
+       "index_basis": -0.02335428049107,
+       "funding_rate": 0.0001,
+       "last_updated": "2026-12-04T22:48:50.000Z",
+       "volume_percentage": null
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 46183.67541711,
+       "volume_24h": 2559807208.8744693,
+       "open_interest": 889665400,
+       "last_updated": "2026-12-04T22:48:50.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1665929,
+     "market_pair_symbol": "SKHYNIX/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "SKHYNIX",
+      "symbol": "000660",
+      "crypto_id": 39500,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 948.02,
+       "volume_24h_base": 2539807.6797769,
+       "volume_24h_quote": 2407788476.5821,
+       "open_interest": 156036166.5528,
+       "index_price": 946.99297556,
+       "index_basis": 0.00033251187826,
+       "funding_rate": -0.00026287,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 1.8378882109462316
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 946.67808915,
+       "volume_24h": 2404380281.1026077,
+       "open_interest": 156036166.5528,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1712593,
+     "market_pair_symbol": "ANT/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "ANT",
+      "symbol": "ANT",
+      "crypto_id": 42868,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 125.81,
+       "volume_24h_base": 16909653.97659169,
+       "volume_24h_quote": 2127403566.795,
+       "open_interest": 547126892.3489,
+       "index_price": 125.58076225,
+       "index_basis": -0.00040734914713,
+       "funding_rate": -0.00045156,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 1.6238676999101318
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 125.63191747,
+       "volume_24h": 2124392252.7655807,
+       "open_interest": 547126892.3489,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1453673,
+     "market_pair_symbol": "EVAA/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "EVAA",
+      "symbol": "EVAA",
+      "crypto_id": 38376,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 0.4474,
+       "volume_24h_base": 4538999920.209052,
+       "volume_24h_quote": 2030748564.30153,
+       "open_interest": 12059588.4813,
+       "index_price": 0.44692653,
+       "index_basis": 0.00035758915108,
+       "funding_rate": 0.00001919,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 1.5500900025170898
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 0.44676671,
+       "volume_24h": 2027874064.2596233,
+       "open_interest": 12059588.4813,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1653532,
+     "market_pair_symbol": "NVDA/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "NVDA",
+      "symbol": "NVDA",
+      "crypto_id": 38153,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 134.65,
+       "volume_24h_base": 13737723.24039435,
+       "volume_24h_quote": 1849784434.3191,
+       "open_interest": 239602964.044,
+       "index_price": 134.53726569,
+       "index_basis": 0.00057873289857,
+       "funding_rate": 0,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 1.411958333421734
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 134.45940455,
+       "volume_24h": 1847166086.8154063,
+       "open_interest": 239602964.044,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1670402,
+     "market_pair_symbol": "KORU/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "KORU",
+      "symbol": "KORU",
+      "crypto_id": 40551,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 7.413,
+       "volume_24h_base": 223960035.72458923,
+       "volume_24h_quote": 1660215744.82638,
+       "open_interest": 85272358.35615,
+       "index_price": 7.40783712,
+       "index_basis": 0.00071952642837,
+       "funding_rate": 0,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 1.2672587209052038
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 7.40250699,
+       "volume_24h": 1657865729.5108607,
+       "open_interest": 85272358.35615,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1638046,
+     "market_pair_symbol": "XAG/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "XAG",
+      "symbol": "XAG",
+      "crypto_id": 39343,
+      "currency_type": "fiat"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 46.35,
+       "volume_24h_base": 34760977.60774542,
+       "volume_24h_quote": 1611171312.119,
+       "open_interest": 147504594.5775,
+       "index_price": 46.28026024,
+       "index_basis": -0.00008927995274,
+       "funding_rate": 0,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 1.2298226314969711
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 46.28439214,
+       "volume_24h": 1608890718.6050522,
+       "open_interest": 147504594.5775,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 47207,
+     "market_pair_symbol": "XRP/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "XRP",
+      "symbol": "XRP",
+      "crypto_id": 52,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 0.7262,
+       "volume_24h_base": 1962440891.4927018,
+       "volume_24h_quote": 1425124575.402,
+       "open_interest": 223716211.8732,
+       "index_price": 0.7263166,
+       "index_basis": 0.00157580448044,
+       "funding_rate": 0.000018,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 1.0877679940917746
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 0.72517207,
+       "volume_24h": 1423050596.7837212,
+       "open_interest": 223716211.8732,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1675766,
+     "market_pair_symbol": "SOXS/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "SOXS",
+      "symbol": "SOXS",
+      "crypto_id": 40862,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 47.88,
+       "volume_24h_base": 27763543.76444235,
+       "volume_24h_quote": 1329318475.4415,
+       "open_interest": 61519785.3144,
+       "index_price": 47.80795815,
+       "index_basis": -0.00008927987638,
+       "funding_rate": 0,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 1.0146816376806618
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 47.81222644,
+       "volume_24h": 1327436841.2103918,
+       "open_interest": 61519785.3144,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1422536,
+     "market_pair_symbol": "HYPE/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "HYPE",
+      "symbol": "HYPE",
+      "crypto_id": 32196,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 60.534,
+       "volume_24h_base": 18138755.03654937,
+       "volume_24h_quote": 1098011397.38248,
+       "open_interest": 309513720.40254,
+       "index_price": 60.4906728,
+       "index_basis": 0.0007002393439,
+       "funding_rate": 0.00005,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 0.8380963993287458
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 60.44831485,
+       "volume_24h": 1096422755.3163657,
+       "open_interest": 309513720.40254,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    },
+    {
+     "market_id": 1654850,
+     "market_pair_symbol": "MU/USDT",
+     "category": "perpetual",
+     "fee_type": "percentage",
+     "outlier_detected": false,
+     "exclusions": [],
+     "market_pair_base": {
+      "exchange_symbol": "MU",
+      "symbol": "MU",
+      "crypto_id": 39469,
+      "currency_type": "cryptocurrency"
+     },
+     "market_pair_quote": {
+      "exchange_symbol": "USDT",
+      "symbol": "USDT",
+      "crypto_id": 825,
+      "currency_type": "cryptocurrency"
+     },
+     "exchange_reported_quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 718.42,
+       "volume_24h_base": 1257894.89616534,
+       "volume_24h_quote": 903696851.3031,
+       "open_interest": 101747518.4718,
+       "index_price": 717.75840931,
+       "index_basis": 0.00049504696997,
+       "funding_rate": 0.00016016,
+       "last_updated": "2026-12-04T22:51:17.000Z",
+       "volume_percentage": 0.6898005391390803
+      }
+     ],
+     "quotes": [
+      {
+       "convert_id": 2781,
+       "convert_symbol": "USD",
+       "price": 717.40308518,
+       "volume_24h": 902417679.3353803,
+       "open_interest": 101747518.4718,
+       "last_updated": "2026-12-04T22:51:17.000Z"
+      }
+     ]
+    }
+   ]
+  },
+  "status": {
+   "timestamp": "2026-12-04T22:52:15.356Z",
+   "error_code": "0",
+   "error_message": "",
+   "elapsed": 20,
+   "credit_count": 1
+  }
+ }
+}

@@ -8,7 +8,9 @@
     "archive": "NODE_USE_ENV_PROXY=1 tsx scripts/archive.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "score:wrappers": "tsx scripts/score-wrappers.ts"
+    "score:wrappers": "tsx scripts/score-wrappers.ts",
+    "check:derivatives": "NODE_USE_ENV_PROXY=1 tsx scripts/check-derivatives.ts",
+    "archive:derivatives": "NODE_USE_ENV_PROXY=1 tsx scripts/archive-derivatives.ts"
   },
   "devDependencies": {
     "@types/luxon": "^3.7.6",

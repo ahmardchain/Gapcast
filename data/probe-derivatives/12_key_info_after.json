@@ -1,0 +1,45 @@
+{
+ "receipt": {
+  "endpoint": "/v1/key/info",
+  "params": {},
+  "url": "https://pro-api.coinmarketcap.com/v1/key/info",
+  "requested_at": "2026-12-04T22:52:15.964Z",
+  "http_status": 200,
+  "error_code": 0,
+  "error_message": null,
+  "credit_count": 0,
+  "elapsed_ms": 93,
+  "attempts": 1
+ },
+ "body": {
+  "data": {
+   "plan": {
+    "credit_limit_monthly": 450000,
+    "credit_limit_monthly_reset": "In 27 days, 1 hours, 7 minutes",
+    "credit_limit_monthly_reset_timestamp": "2027-01-01T00:00:00.000Z",
+    "rate_limit_minute": 600
+   },
+   "usage": {
+    "current_minute": {
+     "requests_made": 11,
+     "requests_left": 589
+    },
+    "current_day": {
+     "credits_used": 10
+    },
+    "current_month": {
+     "credits_used": 10,
+     "credits_left": 449990
+    }
+   }
+  },
+  "status": {
+   "timestamp": "2026-12-04T22:52:16.038Z",
+   "error_code": 0,
+   "error_message": null,
+   "elapsed": 6,
+   "credit_count": 0,
+   "notice": null
+  }
+ }
+}
