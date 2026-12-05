@@ -5,3 +5,6 @@ node_modules/
 !.env.example
 *.log
 .vercel
+.next
+next-env.d.ts
+*.tsbuildinfo

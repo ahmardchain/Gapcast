@@ -32,12 +32,12 @@ export interface PairRow {
 export function exchangeRowFromCmc(e: any): ExchangeRow {
   const q = e.quotes?.[0] ?? {};
   return {
-    id: e.id,
-    slug: e.slug,
-    name: e.name,
-    maker_fees: q.maker_fees ?? e.maker_fees ?? null,
-    taker_fees: q.taker_fees ?? e.taker_fees ?? null,
-    oi_usd: q.open_interest_usd ?? q.open_interest ?? null,
+    id: e.exchange_id ?? e.id,
+    slug: e.exchange_slug ?? e.slug,
+    name: e.exchange_name ?? e.name,
+    maker_fees: q.maker_fees ?? null,
+    taker_fees: q.taker_fees ?? null,
+    oi_usd: q.open_interest_usd ?? null,
     liquidity_score: e.liquidity_score ?? null,
   };
 }

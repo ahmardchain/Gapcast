@@ -8,12 +8,23 @@
     "typecheck": "tsc --noEmit",
     "check:derivatives": "NODE_USE_ENV_PROXY=1 tsx scripts/check-derivatives.ts",
     "archive:derivatives": "NODE_USE_ENV_PROXY=1 tsx scripts/archive-derivatives.ts",
-    "validate:funding": "NODE_USE_ENV_PROXY=1 tsx scripts/validate-funding.ts"
+    "validate:funding": "NODE_USE_ENV_PROXY=1 tsx scripts/validate-funding.ts",
+    "dev": "NODE_USE_ENV_PROXY=1 next dev",
+    "build": "next build",
+    "start": "next start"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "next": "^15.5.4",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "server-only": "^0.0.1"
   }
 }

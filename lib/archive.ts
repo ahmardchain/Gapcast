@@ -2,7 +2,7 @@
  * Read the hourly archive (data/archive/derivatives/YYYY-MM-DD.jsonl.gz, concatenated gzip
  * members, one JSON object per line). Server-only.
  */
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import type { ExchangeRow, PairRow } from "./markets";
@@ -53,11 +53,30 @@ export function readLines(file: string): any[] {
     .map((l) => JSON.parse(l));
 }
 
+const fileCache = new Map<string, { size: number; mtime: number; lines: any[] }>();
+
+/** Lines of one file, cached by size+mtime; `slim` keeps only the pair fields the app reads. */
+function cachedLines(file: string, slim: boolean): any[] {
+  const st = statSync(file);
+  const key = file + (slim ? "#slim" : "");
+  const hit = fileCache.get(key);
+  if (hit && hit.size === st.size && hit.mtime === st.mtimeMs) return hit.lines;
+  let lines = readLines(file);
+  if (slim)
+    lines = lines.map((d) =>
+      d.kind === "pairs" && d.ok
+        ? { ...d, pairs: d.pairs.map((p: PairRow) => ({ ex: p.ex, pair: p.pair, quote: p.quote, funding_rate: p.funding_rate, oi_usd: p.oi_usd })) }
+        : d,
+    );
+  fileCache.set(key, { size: st.size, mtime: st.mtimeMs, lines });
+  return lines;
+}
+
 /** All snapshots in the archive, oldest first. */
-export function loadSnapshots(dir = ARCHIVE_DIR): Snapshot[] {
+export function loadSnapshots(dir = ARCHIVE_DIR, opts: { slim?: boolean } = {}): Snapshot[] {
   const byRun = new Map<string, Snapshot>();
   for (const f of archiveFiles(dir)) {
-    for (const d of readLines(f)) {
+    for (const d of cachedLines(f, !!opts.slim)) {
       let s = byRun.get(d.run);
       if (!s) byRun.set(d.run, (s = { run: d.run, exchanges: [], pairs: {}, coinSlugs: {}, liqCrypto: [], receipts: [] }));
       s.receipts.push({ kind: d.kind, coin: d.coin?.symbol, ok: d.ok, receipt: d.receipt, sha256: d.response_sha256 });
