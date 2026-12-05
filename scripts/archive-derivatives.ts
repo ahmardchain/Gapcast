@@ -92,11 +92,11 @@ async function main() {
 
   const liqC = await get("/v5/derivatives/liquidations/cryptocurrency/list/latest", { limit: 250 });
   write("liq_crypto", liqC, {
-    rows: (liqC.data?.cryptocurrencies ?? []).map((c: any) => ({ id: c.crypto_id, symbol: c.symbol, slug: c.slug, ...(c.quotes?.[0] ?? {}) })),
+    rows: (liqC.data?.cryptocurrencies ?? []).map((c: any) => { const { symbol: quote_symbol, crypto_id: quote_id, ...q } = c.quotes?.[0] ?? {}; return { ...q, quote_symbol, id: c.crypto_id, symbol: c.symbol, slug: c.slug }; }),
   });
   const liqE = await get("/v5/derivatives/liquidations/exchange/list/latest", { limit: 250 });
   write("liq_exchange", liqE, {
-    rows: (liqE.data?.exchanges ?? []).map((e: any) => ({ id: e.exchange_id, slug: e.slug, name: e.name, ...(e.quotes?.[0] ?? {}) })),
+    rows: (liqE.data?.exchanges ?? []).map((e: any) => { const { symbol: quote_symbol, crypto_id: quote_id, ...q } = e.quotes?.[0] ?? {}; return { ...q, quote_symbol, id: e.exchange_id ?? e.id, slug: e.slug, name: e.name }; }),
   });
 
   appendFileSync(file, gzipSync(lines.join("\n") + "\n"));
