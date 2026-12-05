@@ -122,11 +122,11 @@ describe("createClient.get", () => {
     await createClient({ fetchImpl: f, sleep: async (ms) => void waits.push(ms), maxAttempts: 4, apiKey: KEY }).get("/x");
     expect(waits).toEqual([500, 1000, 2000]);
   });
-  it("parses the real quotes/latest fixture", async () => {
-    const { f } = fakeFetch([{ status: 200, body: fixture("rwa_quotes_latest.json") }]);
-    const r = await createClient({ fetchImpl: f, sleep: noSleep, apiKey: KEY }).get("/v5/real-world-assets/quotes/latest");
+  it("parses the real derivatives market-pairs fixture", async () => {
+    const { f } = fakeFetch([{ status: 200, body: fixture("deriv_pairs_btc.json") }]);
+    const r = await createClient({ fetchImpl: f, sleep: noSleep, apiKey: KEY }).get("/v5/cryptocurrency/derivatives/market-pairs/list/latest");
     expect(r.ok).toBe(true);
-    expect(r.data.rwa_assets[0].symbol).toBe("SOXL");
-    expect(r.data.rwa_assets[0].tokens.length).toBeGreaterThan(0);
+    expect(r.data.symbol).toBe("BTC");
+    expect(r.data.market_pairs[0].exchange_reported_quotes[0]).toHaveProperty("funding_rate");
   });
 });
