@@ -1,122 +1,261 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import Link from "next/link";
-import { loadSnapshots } from "@/lib/archive";
-import { COINS } from "@/lib/coins";
-import { realizedForCoin, type CoinSideResult } from "@/lib/findings";
 import { compactUsd, usd } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Findings — Gapcast" };
 
-const SIZE = 1000;
+const REPO = "https://github.com/ahmardchain/Gapcast/blob/main";
+const LABEL: Record<string, string> = { GRAM: "TON" };
+const label = (s: string) => LABEL[s] ?? s;
 
-export default async function Findings() {
-  let snaps: ReturnType<typeof loadSnapshots> = [];
+type Leg = { slug: string; name: string; pair: string; intervalH: number; takerPct: number; meanOiUsd: number; meanVolUsd: number; settlements: number; expected: number; fees: number; funding: number; total: number; annualPct: number };
+type Gap = { coin: string; side: "long" | "short"; sizeUsd: number; from: string; to: string; days: number; venues: Leg[]; cheapest: Leg | null; priciest: Leg | null; gap: number | null; gapFunding: number | null; gapFees: number | null; skipped: Record<string, { count: number; venues?: string[] }> };
+type Spread = { coin: string; venues: number; low: { name: string; annualPct: number }; high: { name: string; annualPct: number }; spreadPct: number };
+type Persist = { coin: string; side: string; hours: number; counts: { name: string; hours: number }[]; changes: number };
+
+function load(): any {
+  return JSON.parse(readFileSync(join(process.cwd(), "data", "findings", "findings.json"), "utf8"));
+}
+
+const pctA = (x: number | null | undefined, d = 1) => (x == null ? "—" : `${x.toFixed(d)}%`);
+const utc = (s: string) => s.replace("T", " ").slice(0, 16) + " UTC";
+const dur = (days: number) => (days >= 2 ? `${days.toFixed(1)} days` : `${(days * 24).toFixed(0)} hours`);
+
+export default function Findings() {
+  let f: any = null;
   let err: string | null = null;
   try {
-    snaps = loadSnapshots(undefined, { slim: true });
+    f = load();
   } catch (e: any) {
     err = String(e?.message ?? e);
   }
-  const label = (sym: string) => COINS.find((c) => c.symbol === sym)?.label ?? sym;
-  const results: CoinSideResult[] = [];
-  for (const c of COINS)
-    for (const side of ["long", "short"] as const) {
-      const r = realizedForCoin(snaps, c.symbol, side, { sizeUsd: SIZE });
-      if (r.gap != null) results.push(r);
-    }
-  results.sort((a, b) => b.gap! - a.gap!);
-  // one row per coin (its bigger side)
-  const perCoin = results.filter((r, i) => results.findIndex((x) => x.coin === r.coin) === i);
-  const top = perCoin[0];
-  const hours = top?.hours ?? (snaps.length > 1 ? (Date.parse(snaps.at(-1)!.run) - Date.parse(snaps[0].run)) / 3_600_000 : 0);
-  const fullDay = hours >= 24;
-  const window = hours >= 48 ? `${(hours / 24).toFixed(1)} days` : `${hours.toFixed(0)} hours`;
+  if (!f)
+    return (
+      <>
+        <h1>Findings from our funding archive</h1>
+        <div className="alert err">data/findings/findings.json could not be read: {err}. Run <code>npm run findings</code>.</div>
+      </>
+    );
+
+  const h: Gap | null = f.headline;
+  const holding: Gap[] = f.holding;
+  const sp = f.spread;
+  const di = f.data_issues;
+  const win = f.inputs.windows.holding_and_persistence;
 
   return (
     <>
       <h1>Findings from our funding archive</h1>
       <p className="lede">
-        CoinMarketCap gives the current funding rate but no history, so we record every venue&apos;s rate each hour. This page replays those hourly readings over the time that passed, instead of projecting one reading forward.
+        CoinMarketCap gives each venue&apos;s current funding rate but no history, so we record every perpetual on ten major venues each hour. Everything below is recomputed
+        from that archive by <code>npm run findings</code>; the inputs and results are in <a href={`${REPO}/data/findings/findings.json`}>data/findings/findings.json</a>.
+      </p>
+      <p className="small muted">
+        Archive: {f.inputs.archive.snapshots} hourly snapshots, {utc(f.inputs.archive.first_run)} → {utc(f.inputs.archive.latest_run)}. Computed {utc(f.generated_at)}.
       </p>
 
-      {err && <div className="alert err">Archive could not be read: {err}</div>}
-      {!fullDay && !err && (
-        <div className="alert info">
-          The archive covers {window} so far ({snaps.length} snapshots). The headline is provisional until it covers a full day.
-        </div>
-      )}
-
-      {top && top.cheapest && top.priciest ? (
+      {h && h.cheapest && h.priciest && (
         <section className="verdict">
           <div className="big">
-            Same {usd(SIZE, 0)} {label(top.coin)} {top.side}, held for the last {window}: <b>{usd(top.cheapest.total)}</b> on {top.cheapest.name} vs <b>{usd(top.priciest.total)}</b> on{" "}
-            {top.priciest.name}.
+            Holding the same {usd(h.sizeUsd, 0)} {label(h.coin)} {h.side} for {dur(h.days)} cost <b>{usd(h.priciest.total)}</b> on {h.priciest.name} and <b>{usd(h.cheapest.total)}</b> on{" "}
+            {h.cheapest.name}: <b>{usd(h.gap)}</b> more.
           </div>
           <p>
-            A {usd(top.gap)} gap between two liquid venues (open interest {compactUsd(top.cheapest.meanOiUsd)} and {compactUsd(top.priciest.meanOiUsd)}), from funding accrued at each hour&apos;s reported rate, plus fees.
-            That is {((top.gap! / SIZE) * 100).toFixed(2)}% of the position; of the gap, {usd(top.priciest.funding - top.cheapest.funding)} is funding and{" "}
-            {usd(top.priciest.fees - top.cheapest.fees)} is fees.{" "}
-            <Link href={`/?coin=${label(top.coin)}&side=${top.side}&size=${SIZE}&days=7`}>See today&apos;s bill for this position →</Link>
+            Both liquid ({h.priciest.name}: open interest {compactUsd(h.priciest.meanOiUsd)}, 24h volume {compactUsd(h.priciest.meanVolUsd)}; {h.cheapest.name}: {compactUsd(h.cheapest.meanOiUsd)},{" "}
+            {compactUsd(h.cheapest.meanVolUsd)}). Of the gap, {usd(h.gapFunding)} is funding charged at {h.priciest.settlements} real settlements and {usd(h.gapFees)} is fees. Window{" "}
+            {utc(h.from)} → {utc(h.to)}. Every settlement: <a href={`${REPO}/data/findings/headline-settlements.json`}>headline-settlements.json</a>.{" "}
+            <Link href={`/?coin=${label(h.coin)}&side=${h.side}&size=${h.sizeUsd}&days=7`}>Today&apos;s bill for this position →</Link>
           </p>
         </section>
-      ) : (
-        !err && <div className="alert info">Not enough archived data yet to compare venues.</div>
       )}
 
-      <h2>Biggest gap per coin ({usd(SIZE, 0)} position, accrued from hourly readings)</h2>
+      <h2>1. Same position, different bill</h2>
+      <p className="small">
+        {usd(f.inputs.size_usd, 0)} position held over the archive&apos;s gap-free stretch ({utc(win.from)} → {utc(win.to)}), on every liquid venue. Total = funding actually due at each settlement +
+        taker fee to open and close.
+      </p>
       <div className="scroll">
         <table className="plain">
           <thead>
             <tr>
-              <th>Coin</th>
-              <th>Side</th>
+              <th>Position</th>
+              <th>Venues</th>
               <th>Cheapest</th>
-              <th className="num">Cost</th>
+              <th className="num">Total</th>
               <th>Most expensive</th>
-              <th className="num">Cost</th>
+              <th className="num">Total</th>
               <th className="num">Gap</th>
+              <th className="num">of which funding</th>
             </tr>
           </thead>
           <tbody>
-            {perCoin.map((r) => (
-              <tr key={r.coin}>
+            {holding.map((g) => (
+              <tr key={g.coin + g.side}>
                 <td>
-                  <Link href={`/?coin=${label(r.coin)}&side=${r.side}&size=${SIZE}&days=7`}>{label(r.coin)}</Link>
+                  <Link href={`/?coin=${label(g.coin)}&side=${g.side}&size=${g.sizeUsd}&days=7`}>
+                    {label(g.coin)} {g.side}
+                  </Link>
                 </td>
-                <td>{r.side}</td>
-                <td>{r.cheapest!.name}</td>
-                <td className={`num ${r.cheapest!.total < 0 ? "good" : ""}`}>{usd(r.cheapest!.total)}</td>
-                <td>{r.priciest!.name}</td>
-                <td className="num">{usd(r.priciest!.total)}</td>
+                <td>{g.venues.length}</td>
+                <td>{g.cheapest?.name ?? "—"}</td>
+                <td className={`num ${(g.cheapest?.total ?? 0) < 0 ? "good" : ""}`}>{usd(g.cheapest?.total)}</td>
+                <td>{g.priciest?.name ?? "—"}</td>
+                <td className="num">{usd(g.priciest?.total)}</td>
                 <td className="num">
-                  <b>{usd(r.gap)}</b>
+                  <b>{usd(g.gap)}</b>
                 </td>
+                <td className="num">{usd(g.gapFunding)}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      <details className="small">
+        <summary>Every venue in each comparison</summary>
+        {holding.map((g) => (
+          <div key={g.coin + g.side} style={{ marginTop: 8 }}>
+            <b>
+              {label(g.coin)} {g.side}
+            </b>
+            :{" "}
+            {g.venues
+              .slice()
+              .sort((a, b) => a.total - b.total)
+              .map((v) => `${v.name} ${usd(v.total)} (${v.pair}, ${v.intervalH}h, ${v.settlements}/${v.expected} settlements)`)
+              .join(" · ")}
+            . Skipped: {Object.entries(g.skipped).map(([k, v]) => `${k.replace(/_/g, " ")} ${v.count}${v.venues ? ` (${v.venues.join(", ")})` : ""}`).join("; ") || "none"}.
+          </div>
+        ))}
+      </details>
+
+      <h2>2. How far apart liquid venues are</h2>
+      {sp.coins_compared > 0 ? (
+        <>
+          <p>
+            On <b>{sp.over_threshold}</b> of <b>{sp.coins_compared}</b> coins listed on at least two liquid venues, the cheapest and most expensive venue differed by more than{" "}
+            {f.inputs.spread_threshold_pct_a_year}% a year in funding for a long (median spread {pctA(sp.median_spread_pct)} a year, over {sp.hours.toFixed(0)} hours).
+          </p>
+          <div className="scroll">
+            <table className="plain">
+              <thead>
+                <tr>
+                  <th>Coin</th>
+                  <th>Venues</th>
+                  <th>Cheapest</th>
+                  <th className="num">% a year</th>
+                  <th>Most expensive</th>
+                  <th className="num">% a year</th>
+                  <th className="num">Spread</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(sp.top as Spread[]).slice(0, 15).map((r) => (
+                  <tr key={r.coin}>
+                    <td>{label(r.coin)}</td>
+                    <td>{r.venues}</td>
+                    <td>{r.low.name}</td>
+                    <td className="num">{pctA(r.low.annualPct)}</td>
+                    <td>{r.high.name}</td>
+                    <td className="num">{pctA(r.high.annualPct)}</td>
+                    <td className="num">
+                      <b>{pctA(r.spreadPct)}</b>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ) : (
+        <div className="alert info">Not enough hours of per-venue recording yet to compare coins across the market. This fills in as the archive grows.</div>
+      )}
+
+      <h2>3. Does the cheapest venue stay cheapest?</h2>
+      <p className="small">Each hour, which liquid venue had the lowest current funding rate (8h-equivalent, fees excluded).</p>
+      <div className="scroll">
+        <table className="plain">
+          <thead>
+            <tr>
+              <th>Position</th>
+              <th className="num">Hours</th>
+              <th>Cheapest venue, hours</th>
+              <th className="num">Changes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(f.persistence.featured as Persist[]).map((p) => (
+              <tr key={p.coin + p.side}>
+                <td>
+                  {label(p.coin)} {p.side}
+                </td>
+                <td className="num">{p.hours}</td>
+                <td>{p.counts.map((c) => `${c.name} ${c.hours}`).join(", ")}</td>
+                <td className="num">{p.changes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {f.persistence.market.coins > 0 && (
+        <p className="small">
+          Across {f.persistence.market.coins} coins: the usual leader held the top spot {pctA((f.persistence.market.median_top_share ?? 0) * 100, 0)} of hours (median); the cheapest venue changed{" "}
+          {f.persistence.market.median_changes} times (median).
+        </p>
+      )}
+
+      <h2>4. Problems in CMC&apos;s own data</h2>
+      <p className="small">Offered as feedback; each item links to the evidence. Snapshot {utc(di.snapshot)}.</p>
+      <ul>
+        <li>
+          <b>
+            Fees reported as 0/0 on {di.fees.notReported.length} of {di.fees.total} derivatives exchanges
+          </b>
+          , including {di.fees.notReported.slice(0, 4).map((x: any) => `${x.name} (${compactUsd(x.oiUsd)} OI)`).join(", ")}. A cost tool cannot tell a free venue from a missing value.
+        </li>
+        {di.fees.suspectFraction.length > 0 && (
+          <li>
+            <b>Fees that look like fractions, not percents</b>: {di.fees.suspectFraction.map((x: any) => `${x.name} maker ${x.maker} / taker ${x.taker}`).join(", ")}, about 100× lower than any
+            real venue.
+          </li>
+        )}
+        <li>
+          <b>
+            funding_rate missing on {di.missing_funding.missing} of {di.missing_funding.markets} perpetual markets
+          </b>
+          : {di.missing_funding.venues.map((v: any) => `${v.slug} ${v.missing}/${v.total}`).join(", ")}.
+        </li>
+        <li>
+          <b>{di.mismapped.length} markets mapped to the wrong coin</b>: same symbol and price as the main coin but another CMC id, e.g.{" "}
+          {di.mismapped.slice(0, 3).map((m: any) => `${m.venue} ${m.pair} (${compactUsd(m.oiUsd)} OI) → id ${m.mappedId}, not ${m.expectedId}`).join("; ")}. Those markets drop out of the
+          per-coin endpoint.
+        </li>
+        <li>
+          <b>No funding interval</b>: CMC returns a rate but not how often it is charged. From the venues&apos; own APIs, {pctA(di.interval_not_reported.not_8h_share * 100, 0)} of{" "}
+          {di.interval_not_reported.contracts.toLocaleString()} contracts are <i>not</i> on 8h ({Object.entries(di.interval_not_reported.mix).map(([k, v]) => `${k}: ${v}`).join(", ")}). Assuming 8h
+          misprices a 4h contract by half. <a href={`${REPO}/${di.interval_not_reported.source}`}>intervals</a>
+        </li>
+        <li>
+          <b>Validation against venue APIs</b> (<a href={`${REPO}/${di.validation.file}`}>{di.validation.file}</a>):{" "}
+          {di.validation.rows
+            .filter((r: any) => r.ratio != null)
+            .map((r: any) => `${r.venue} ${r.coin}: CMC/venue = ${r.ratio.toFixed(2)}`)
+            .join(", ")}
+          . A ratio away from 1 means CMC&apos;s figure differed from the venue&apos;s own at the time of the check (both are moving predicted rates, so small timing gaps are expected).{" "}
+          {di.validation.rows.filter((r: any) => r.error).length} rows could not be checked (venue API blocked from our region).
+        </li>
+      </ul>
 
       <h2>Method</h2>
       <div className="panel small">
         <ul style={{ margin: 0, paddingLeft: 18 }}>
+          {(f.method as string[]).map((m) => (
+            <li key={m}>{m}</li>
+          ))}
           <li>
-            Window: {snaps[0]?.run ?? "—"} → {snaps.at(-1)?.run ?? "—"} ({snaps.length} snapshots). Some hours were missed early on (before 2026-12-05 07:54 UTC); for each gap between snapshots we
-            assume the last recorded rate applied for the elapsed time.
-          </li>
-          <li>Funding accrued between snapshots = size × rate × (hours elapsed ÷ venue funding interval). Longs pay positive rates; shorts pay negative rates.</li>
-          <li>
-            This is an estimate. CMC&apos;s rate is each venue&apos;s current (predicted) rate, which moves during the interval; venues charge it only at fixed settlement times, so the amount
-            actually settled can differ from an hourly average. A short-lived spike can count here but never be settled.
-          </li>
-          <li>Fees = size × the venue&apos;s base taker fee (as reported to CMC) × 2.</li>
-          <li>
-            Venues compared: funding interval known, fee reported (not 0/0 or a suspected fraction), a rate in at least 80% of snapshots, and average open interest of at least $50M. Only pairs of venues
-            with similar liquidity (within 10× open interest) are compared for the gap.
-          </li>
-          <li>Each venue&apos;s best stablecoin-margined pair (USDT, then USDC, then USD) by open interest.</li>
-          <li>
-            Raw data: <code>data/archive/derivatives/*.jsonl.gz</code> in the repo, each line with the CMC request receipt and response hash. See <Link href="/receipts">receipts</Link>.
+            Code: {f.inputs.code.map((c: string) => <a key={c} href={`${REPO}/${c}`}>{c} </a>)}(tested in tests/findings.test.ts). Raw data: <code>data/archive/derivatives/*.jsonl.gz</code>, each
+            line with its CMC request receipt. See <Link href="/receipts">receipts</Link>.
           </li>
         </ul>
       </div>

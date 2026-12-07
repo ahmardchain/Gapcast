@@ -1,0 +1,2273 @@
+{
+ "generated_at": "2026-12-07T01:49:56.645Z",
+ "inputs": {
+  "archive": {
+   "files": [
+    "data/archive/derivatives/2026-12-04.jsonl.gz",
+    "data/archive/derivatives/2026-12-05.jsonl.gz",
+    "data/archive/derivatives/2026-12-06.jsonl.gz",
+    "data/archive/derivatives/2026-12-07.jsonl.gz"
+   ],
+   "snapshots": 47,
+   "first_run": "2026-12-04T22:53:29.153Z",
+   "latest_run": "2026-12-07T01:41:55.239Z"
+  },
+  "windows": {
+   "holding_and_persistence": {
+    "from": "2026-12-05T07:54:29.948Z",
+    "to": "2026-12-07T01:41:55.239Z",
+    "note": "the gap-free hourly stretch of the archive"
+   },
+   "market_spread": {
+    "from": "2026-12-07T01:41:55.239Z",
+    "to": "2026-12-07T01:41:55.239Z",
+    "note": "since we began recording every perp on the 10 rankable venues"
+   }
+  },
+  "size_usd": 1000,
+  "liquid": {
+   "minOiUsd": 10000000,
+   "minVolUsd": 10000000,
+   "minCoverage": 0.9
+  },
+  "spread_threshold_pct_a_year": 10,
+  "intervals": {
+   "file": "data/intervals/latest.json",
+   "generated_at": "2026-12-07T01:39:21.466Z"
+  },
+  "code": [
+   "lib/findings.ts",
+   "scripts/findings.ts"
+  ]
+ },
+ "method": [
+  "Funding is replayed at each venue's settlement times (every 1h, 4h or 8h on the UTC clock, per contract, read from the venue's own API). For each settlement we use the last archived reading in the 60 minutes before it; our readings are taken a few minutes before each hour.",
+  "A settlement with no reading in that hour is missing, not guessed. A venue needs 90% of its settlements; a few missing ones are scaled up from the ones we have.",
+  "Liquid = average open interest of at least $10M and average 24h volume of at least $10M on that venue's market, a funding interval we can verify, and a taker fee CMC reports as a percent.",
+  "Fees = size x the venue's base taker fee (as reported to CMC) x 2, for opening and closing. Funding = sum over settlements of size x rate; longs pay positive rates, shorts pay negative ones.",
+  "Each venue's market = its USDT pair, else USDC, else USD, else the one with the most open interest."
+ ],
+ "headline": {
+  "coin": "BTC",
+  "side": "short",
+  "sizeUsd": 1000,
+  "from": "2026-12-05T07:54:29.948Z",
+  "to": "2026-12-07T01:41:55.239Z",
+  "days": 1.7412649421296296,
+  "venues": [
+   {
+    "slug": "mexc",
+    "name": "MEXC",
+    "pair": "BTC/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.02,
+    "meanOiUsd": 2040367641.6209931,
+    "meanVolUsd": 5279493740.364576,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 0.4,
+    "funding": -0.138,
+    "total": 0.262,
+    "annualPct": -2.892724638353753
+   },
+   {
+    "slug": "binance",
+    "name": "Binance",
+    "pair": "BTC/USDT",
+    "intervalH": 8,
+    "intervalBasis": "consensus",
+    "takerPct": 0.04,
+    "meanOiUsd": 5132427010.755815,
+    "meanVolUsd": 33857184776.93525,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 0.8,
+    "funding": -0.13971999999999998,
+    "total": 0.6602800000000001,
+    "annualPct": -2.9287788874694654
+   },
+   {
+    "slug": "bingx",
+    "name": "BingX",
+    "pair": "BTC/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.05,
+    "meanOiUsd": 1028839783.9341283,
+    "meanVolUsd": 1628335317.7789574,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1,
+    "funding": -0.19999999999999998,
+    "total": 0.8,
+    "annualPct": -4.192354548338771
+   },
+   {
+    "slug": "kucoin",
+    "name": "KuCoin",
+    "pair": "XBT/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.06,
+    "meanOiUsd": 579210042.4655212,
+    "meanVolUsd": 1804742952.3694701,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1.2,
+    "funding": -0.29100000000000004,
+    "total": 0.9089999999999999,
+    "annualPct": -6.099875867832913
+   },
+   {
+    "slug": "gate",
+    "name": "Gate",
+    "pair": "BTC/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.05,
+    "meanOiUsd": 2954592657.2878313,
+    "meanVolUsd": 6464121869.509029,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1,
+    "funding": -0.045800000000000014,
+    "total": 0.9541999999999999,
+    "annualPct": -0.9600491915695791
+   },
+   {
+    "slug": "okx",
+    "name": "OKX",
+    "pair": "BTC/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.05,
+    "meanOiUsd": 1435415555.6778786,
+    "meanVolUsd": 17464478523.802265,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1,
+    "funding": 0.011582479553899995,
+    "total": 1.0115824795539,
+    "annualPct": 0.24278930419416736
+   },
+   {
+    "slug": "bybit",
+    "name": "Bybit",
+    "pair": "BTC/USDT",
+    "intervalH": 8,
+    "intervalBasis": "consensus",
+    "takerPct": 0.055,
+    "meanOiUsd": 1588329914.1767027,
+    "meanVolUsd": 11167828066.902773,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1.1,
+    "funding": 0.054,
+    "total": 1.1540000000000001,
+    "annualPct": 1.1319357280514684
+   },
+   {
+    "slug": "bitget",
+    "name": "Bitget",
+    "pair": "BTC/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.06,
+    "meanOiUsd": 792942431.851244,
+    "meanVolUsd": 6268179040.866587,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1.2,
+    "funding": -0.03900000000000001,
+    "total": 1.161,
+    "annualPct": -0.8175091369260605
+   },
+   {
+    "slug": "htx",
+    "name": "HTX",
+    "pair": "BTC/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.06,
+    "meanOiUsd": 29489180.237073403,
+    "meanVolUsd": 1333224124.683724,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1.2,
+    "funding": 0.9801663934540301,
+    "total": 2.18016639345403,
+    "annualPct": 20.546025188629066
+   }
+  ],
+  "cheapest": {
+   "slug": "mexc",
+   "name": "MEXC",
+   "pair": "BTC/USDT",
+   "intervalH": 8,
+   "intervalBasis": "venue_api",
+   "takerPct": 0.02,
+   "meanOiUsd": 2040367641.6209931,
+   "meanVolUsd": 5279493740.364576,
+   "settlements": 6,
+   "expected": 6,
+   "fees": 0.4,
+   "funding": -0.138,
+   "total": 0.262,
+   "annualPct": -2.892724638353753
+  },
+  "priciest": {
+   "slug": "htx",
+   "name": "HTX",
+   "pair": "BTC/USDT",
+   "intervalH": 8,
+   "intervalBasis": "venue_api",
+   "takerPct": 0.06,
+   "meanOiUsd": 29489180.237073403,
+   "meanVolUsd": 1333224124.683724,
+   "settlements": 6,
+   "expected": 6,
+   "fees": 1.2,
+   "funding": 0.9801663934540301,
+   "total": 2.18016639345403,
+   "annualPct": 20.546025188629066
+  },
+  "gap": 1.91816639345403,
+  "gapFunding": 1.1181663934540302,
+  "gapFees": 0.7999999999999999,
+  "skipped": {
+   "interval_unknown": {
+    "count": 110
+   },
+   "fee_not_ok": {
+    "count": 1,
+    "venues": [
+     "hyperliquid"
+    ]
+   }
+  }
+ },
+ "holding": [
+  {
+   "coin": "BTC",
+   "side": "long",
+   "sizeUsd": 1000,
+   "from": "2026-12-05T07:54:29.948Z",
+   "to": "2026-12-07T01:41:55.239Z",
+   "days": 1.7412649421296296,
+   "venues": [
+    {
+     "slug": "htx",
+     "name": "HTX",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 29489180.237073403,
+     "meanVolUsd": 1333224124.683724,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": -0.9801663934540301,
+     "total": 0.21983360654596984,
+     "annualPct": -20.546025188629066
+    },
+    {
+     "slug": "mexc",
+     "name": "MEXC",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.02,
+     "meanOiUsd": 2040367641.6209931,
+     "meanVolUsd": 5279493740.364576,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 0.4,
+     "funding": 0.138,
+     "total": 0.538,
+     "annualPct": 2.892724638353753
+    },
+    {
+     "slug": "binance",
+     "name": "Binance",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "consensus",
+     "takerPct": 0.04,
+     "meanOiUsd": 5132427010.755815,
+     "meanVolUsd": 33857184776.93525,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 0.8,
+     "funding": 0.13971999999999998,
+     "total": 0.93972,
+     "annualPct": 2.9287788874694654
+    },
+    {
+     "slug": "okx",
+     "name": "OKX",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 1435415555.6778786,
+     "meanVolUsd": 17464478523.802265,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": -0.011582479553899995,
+     "total": 0.9884175204461,
+     "annualPct": -0.24278930419416736
+    },
+    {
+     "slug": "gate",
+     "name": "Gate",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 2954592657.2878313,
+     "meanVolUsd": 6464121869.509029,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": 0.045800000000000014,
+     "total": 1.0458,
+     "annualPct": 0.9600491915695791
+    },
+    {
+     "slug": "bybit",
+     "name": "Bybit",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "consensus",
+     "takerPct": 0.055,
+     "meanOiUsd": 1588329914.1767027,
+     "meanVolUsd": 11167828066.902773,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.1,
+     "funding": -0.054,
+     "total": 1.046,
+     "annualPct": -1.1319357280514684
+    },
+    {
+     "slug": "bingx",
+     "name": "BingX",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 1028839783.9341283,
+     "meanVolUsd": 1628335317.7789574,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": 0.19999999999999998,
+     "total": 1.2,
+     "annualPct": 4.192354548338771
+    },
+    {
+     "slug": "bitget",
+     "name": "Bitget",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 792942431.851244,
+     "meanVolUsd": 6268179040.866587,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": 0.03900000000000001,
+     "total": 1.2389999999999999,
+     "annualPct": 0.8175091369260605
+    },
+    {
+     "slug": "kucoin",
+     "name": "KuCoin",
+     "pair": "XBT/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 579210042.4655212,
+     "meanVolUsd": 1804742952.3694701,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": 0.29100000000000004,
+     "total": 1.491,
+     "annualPct": 6.099875867832913
+    }
+   ],
+   "cheapest": {
+    "slug": "htx",
+    "name": "HTX",
+    "pair": "BTC/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.06,
+    "meanOiUsd": 29489180.237073403,
+    "meanVolUsd": 1333224124.683724,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1.2,
+    "funding": -0.9801663934540301,
+    "total": 0.21983360654596984,
+    "annualPct": -20.546025188629066
+   },
+   "priciest": {
+    "slug": "kucoin",
+    "name": "KuCoin",
+    "pair": "XBT/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.06,
+    "meanOiUsd": 579210042.4655212,
+    "meanVolUsd": 1804742952.3694701,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1.2,
+    "funding": 0.29100000000000004,
+    "total": 1.491,
+    "annualPct": 6.099875867832913
+   },
+   "gap": 1.2711663934540303,
+   "gapFunding": 1.2711663934540303,
+   "gapFees": 0,
+   "skipped": {
+    "interval_unknown": {
+     "count": 110
+    },
+    "fee_not_ok": {
+     "count": 1,
+     "venues": [
+      "hyperliquid"
+     ]
+    }
+   }
+  },
+  {
+   "coin": "BTC",
+   "side": "short",
+   "sizeUsd": 1000,
+   "from": "2026-12-05T07:54:29.948Z",
+   "to": "2026-12-07T01:41:55.239Z",
+   "days": 1.7412649421296296,
+   "venues": [
+    {
+     "slug": "mexc",
+     "name": "MEXC",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.02,
+     "meanOiUsd": 2040367641.6209931,
+     "meanVolUsd": 5279493740.364576,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 0.4,
+     "funding": -0.138,
+     "total": 0.262,
+     "annualPct": -2.892724638353753
+    },
+    {
+     "slug": "binance",
+     "name": "Binance",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "consensus",
+     "takerPct": 0.04,
+     "meanOiUsd": 5132427010.755815,
+     "meanVolUsd": 33857184776.93525,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 0.8,
+     "funding": -0.13971999999999998,
+     "total": 0.6602800000000001,
+     "annualPct": -2.9287788874694654
+    },
+    {
+     "slug": "bingx",
+     "name": "BingX",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 1028839783.9341283,
+     "meanVolUsd": 1628335317.7789574,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": -0.19999999999999998,
+     "total": 0.8,
+     "annualPct": -4.192354548338771
+    },
+    {
+     "slug": "kucoin",
+     "name": "KuCoin",
+     "pair": "XBT/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 579210042.4655212,
+     "meanVolUsd": 1804742952.3694701,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": -0.29100000000000004,
+     "total": 0.9089999999999999,
+     "annualPct": -6.099875867832913
+    },
+    {
+     "slug": "gate",
+     "name": "Gate",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 2954592657.2878313,
+     "meanVolUsd": 6464121869.509029,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": -0.045800000000000014,
+     "total": 0.9541999999999999,
+     "annualPct": -0.9600491915695791
+    },
+    {
+     "slug": "okx",
+     "name": "OKX",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 1435415555.6778786,
+     "meanVolUsd": 17464478523.802265,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": 0.011582479553899995,
+     "total": 1.0115824795539,
+     "annualPct": 0.24278930419416736
+    },
+    {
+     "slug": "bybit",
+     "name": "Bybit",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "consensus",
+     "takerPct": 0.055,
+     "meanOiUsd": 1588329914.1767027,
+     "meanVolUsd": 11167828066.902773,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.1,
+     "funding": 0.054,
+     "total": 1.1540000000000001,
+     "annualPct": 1.1319357280514684
+    },
+    {
+     "slug": "bitget",
+     "name": "Bitget",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 792942431.851244,
+     "meanVolUsd": 6268179040.866587,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": -0.03900000000000001,
+     "total": 1.161,
+     "annualPct": -0.8175091369260605
+    },
+    {
+     "slug": "htx",
+     "name": "HTX",
+     "pair": "BTC/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 29489180.237073403,
+     "meanVolUsd": 1333224124.683724,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": 0.9801663934540301,
+     "total": 2.18016639345403,
+     "annualPct": 20.546025188629066
+    }
+   ],
+   "cheapest": {
+    "slug": "mexc",
+    "name": "MEXC",
+    "pair": "BTC/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.02,
+    "meanOiUsd": 2040367641.6209931,
+    "meanVolUsd": 5279493740.364576,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 0.4,
+    "funding": -0.138,
+    "total": 0.262,
+    "annualPct": -2.892724638353753
+   },
+   "priciest": {
+    "slug": "htx",
+    "name": "HTX",
+    "pair": "BTC/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.06,
+    "meanOiUsd": 29489180.237073403,
+    "meanVolUsd": 1333224124.683724,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1.2,
+    "funding": 0.9801663934540301,
+    "total": 2.18016639345403,
+    "annualPct": 20.546025188629066
+   },
+   "gap": 1.91816639345403,
+   "gapFunding": 1.1181663934540302,
+   "gapFees": 0.7999999999999999,
+   "skipped": {
+    "interval_unknown": {
+     "count": 110
+    },
+    "fee_not_ok": {
+     "count": 1,
+     "venues": [
+      "hyperliquid"
+     ]
+    }
+   }
+  },
+  {
+   "coin": "ETH",
+   "side": "long",
+   "sizeUsd": 1000,
+   "from": "2026-12-05T07:54:29.948Z",
+   "to": "2026-12-07T01:41:55.239Z",
+   "days": 1.7412649421296296,
+   "venues": [
+    {
+     "slug": "mexc",
+     "name": "MEXC",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.02,
+     "meanOiUsd": 310124521.5912249,
+     "meanVolUsd": 1211296274.9992027,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 0.4,
+     "funding": 0.131,
+     "total": 0.531,
+     "annualPct": 2.7459922291618954
+    },
+    {
+     "slug": "gate",
+     "name": "Gate",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 1123764380.0467403,
+     "meanVolUsd": 5400173845.117734,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": -0.25670000000000004,
+     "total": 0.7433,
+     "annualPct": -5.380887062792815
+    },
+    {
+     "slug": "okx",
+     "name": "OKX",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 948988493.0607164,
+     "meanVolUsd": 10620224026.698578,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": -0.25239366132580004,
+     "total": 0.7476063386742,
+     "annualPct": -5.290618570155467
+    },
+    {
+     "slug": "binance",
+     "name": "Binance",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "consensus",
+     "takerPct": 0.04,
+     "meanOiUsd": 3710115360.0870337,
+     "meanVolUsd": 14828968851.89637,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 0.8,
+     "funding": 0.13287,
+     "total": 0.9328700000000001,
+     "annualPct": 2.785190744188863
+    },
+    {
+     "slug": "bitget",
+     "name": "Bitget",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 491660225.344714,
+     "meanVolUsd": 2309764904.2041354,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": -0.20400000000000001,
+     "total": 0.996,
+     "annualPct": -4.2762016393055475
+    },
+    {
+     "slug": "kucoin",
+     "name": "KuCoin",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 234487968.10993618,
+     "meanVolUsd": 974542489.9230279,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": -0.15400000000000003,
+     "total": 1.0459999999999998,
+     "annualPct": -3.2281130022208546
+    },
+    {
+     "slug": "bybit",
+     "name": "Bybit",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "consensus",
+     "takerPct": 0.055,
+     "meanOiUsd": 540596706.5332144,
+     "meanVolUsd": 3970649666.559452,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.1,
+     "funding": -0.013180000000000004,
+     "total": 1.0868200000000001,
+     "annualPct": -0.27627616473552513
+    },
+    {
+     "slug": "bingx",
+     "name": "BingX",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 462609145.6665724,
+     "meanVolUsd": 544422960.0041943,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": 0.237,
+     "total": 1.237,
+     "annualPct": 4.967940139781444
+    },
+    {
+     "slug": "htx",
+     "name": "HTX",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 22159840.281490427,
+     "meanVolUsd": 1116216304.2942996,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": 0.40391419227084,
+     "total": 1.60391419227084,
+     "annualPct": 8.466757505526187
+    }
+   ],
+   "cheapest": {
+    "slug": "mexc",
+    "name": "MEXC",
+    "pair": "ETH/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.02,
+    "meanOiUsd": 310124521.5912249,
+    "meanVolUsd": 1211296274.9992027,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 0.4,
+    "funding": 0.131,
+    "total": 0.531,
+    "annualPct": 2.7459922291618954
+   },
+   "priciest": {
+    "slug": "htx",
+    "name": "HTX",
+    "pair": "ETH/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.06,
+    "meanOiUsd": 22159840.281490427,
+    "meanVolUsd": 1116216304.2942996,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1.2,
+    "funding": 0.40391419227084,
+    "total": 1.60391419227084,
+    "annualPct": 8.466757505526187
+   },
+   "gap": 1.07291419227084,
+   "gapFunding": 0.27291419227084,
+   "gapFees": 0.7999999999999999,
+   "skipped": {
+    "interval_unknown": {
+     "count": 110
+    },
+    "fee_not_ok": {
+     "count": 1,
+     "venues": [
+      "hyperliquid"
+     ]
+    }
+   }
+  },
+  {
+   "coin": "ETH",
+   "side": "short",
+   "sizeUsd": 1000,
+   "from": "2026-12-05T07:54:29.948Z",
+   "to": "2026-12-07T01:41:55.239Z",
+   "days": 1.7412649421296296,
+   "venues": [
+    {
+     "slug": "mexc",
+     "name": "MEXC",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.02,
+     "meanOiUsd": 310124521.5912249,
+     "meanVolUsd": 1211296274.9992027,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 0.4,
+     "funding": -0.131,
+     "total": 0.269,
+     "annualPct": -2.7459922291618954
+    },
+    {
+     "slug": "binance",
+     "name": "Binance",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "consensus",
+     "takerPct": 0.04,
+     "meanOiUsd": 3710115360.0870337,
+     "meanVolUsd": 14828968851.89637,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 0.8,
+     "funding": -0.13287,
+     "total": 0.66713,
+     "annualPct": -2.785190744188863
+    },
+    {
+     "slug": "bingx",
+     "name": "BingX",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 462609145.6665724,
+     "meanVolUsd": 544422960.0041943,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": -0.237,
+     "total": 0.763,
+     "annualPct": -4.967940139781444
+    },
+    {
+     "slug": "htx",
+     "name": "HTX",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 22159840.281490427,
+     "meanVolUsd": 1116216304.2942996,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": -0.40391419227084,
+     "total": 0.7960858077291599,
+     "annualPct": -8.466757505526187
+    },
+    {
+     "slug": "bybit",
+     "name": "Bybit",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "consensus",
+     "takerPct": 0.055,
+     "meanOiUsd": 540596706.5332144,
+     "meanVolUsd": 3970649666.559452,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.1,
+     "funding": 0.013180000000000004,
+     "total": 1.11318,
+     "annualPct": 0.27627616473552513
+    },
+    {
+     "slug": "okx",
+     "name": "OKX",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 948988493.0607164,
+     "meanVolUsd": 10620224026.698578,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": 0.25239366132580004,
+     "total": 1.2523936613258,
+     "annualPct": 5.290618570155467
+    },
+    {
+     "slug": "gate",
+     "name": "Gate",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 1123764380.0467403,
+     "meanVolUsd": 5400173845.117734,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": 0.25670000000000004,
+     "total": 1.2567,
+     "annualPct": 5.380887062792815
+    },
+    {
+     "slug": "kucoin",
+     "name": "KuCoin",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 234487968.10993618,
+     "meanVolUsd": 974542489.9230279,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": 0.15400000000000003,
+     "total": 1.354,
+     "annualPct": 3.2281130022208546
+    },
+    {
+     "slug": "bitget",
+     "name": "Bitget",
+     "pair": "ETH/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 491660225.344714,
+     "meanVolUsd": 2309764904.2041354,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": 0.20400000000000001,
+     "total": 1.404,
+     "annualPct": 4.2762016393055475
+    }
+   ],
+   "cheapest": {
+    "slug": "mexc",
+    "name": "MEXC",
+    "pair": "ETH/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.02,
+    "meanOiUsd": 310124521.5912249,
+    "meanVolUsd": 1211296274.9992027,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 0.4,
+    "funding": -0.131,
+    "total": 0.269,
+    "annualPct": -2.7459922291618954
+   },
+   "priciest": {
+    "slug": "bitget",
+    "name": "Bitget",
+    "pair": "ETH/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.06,
+    "meanOiUsd": 491660225.344714,
+    "meanVolUsd": 2309764904.2041354,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1.2,
+    "funding": 0.20400000000000001,
+    "total": 1.404,
+    "annualPct": 4.2762016393055475
+   },
+   "gap": 1.1349999999999998,
+   "gapFunding": 0.335,
+   "gapFees": 0.7999999999999999,
+   "skipped": {
+    "interval_unknown": {
+     "count": 110
+    },
+    "fee_not_ok": {
+     "count": 1,
+     "venues": [
+      "hyperliquid"
+     ]
+    }
+   }
+  },
+  {
+   "coin": "SOL",
+   "side": "long",
+   "sizeUsd": 1000,
+   "from": "2026-12-05T07:54:29.948Z",
+   "to": "2026-12-07T01:41:55.239Z",
+   "days": 1.7412649421296296,
+   "venues": [
+    {
+     "slug": "mexc",
+     "name": "MEXC",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.02,
+     "meanOiUsd": 75579559.01025388,
+     "meanVolUsd": 564994467.7753205,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 0.4,
+     "funding": 0.10599999999999998,
+     "total": 0.506,
+     "annualPct": 2.2219479106195488
+    },
+    {
+     "slug": "okx",
+     "name": "OKX",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 149624176.55390254,
+     "meanVolUsd": 1465976733.0727034,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": -0.40742559695310004,
+     "total": 0.5925744030469,
+     "annualPct": -8.540362772479842
+    },
+    {
+     "slug": "gate",
+     "name": "Gate",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 511756193.2953191,
+     "meanVolUsd": 901112372.2224032,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": -0.3069,
+     "total": 0.6931,
+     "annualPct": -6.433168054425846
+    },
+    {
+     "slug": "bitget",
+     "name": "Bitget",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 117628292.7088434,
+     "meanVolUsd": 332661290.33630985,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": -0.405,
+     "total": 0.7949999999999999,
+     "annualPct": -8.489517960386014
+    },
+    {
+     "slug": "binance",
+     "name": "Binance",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "consensus",
+     "takerPct": 0.04,
+     "meanOiUsd": 600089509.0468384,
+     "meanVolUsd": 3149499144.3197474,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 0.8,
+     "funding": 0.10363999999999998,
+     "total": 0.90364,
+     "annualPct": 2.172478126949151
+    },
+    {
+     "slug": "bybit",
+     "name": "Bybit",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "consensus",
+     "takerPct": 0.055,
+     "meanOiUsd": 139923919.9601241,
+     "meanVolUsd": 1033484674.6208491,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.1,
+     "funding": -0.07537000000000002,
+     "total": 1.0246300000000002,
+     "annualPct": -1.5798888115414664
+    },
+    {
+     "slug": "kucoin",
+     "name": "KuCoin",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 67444617.53130426,
+     "meanVolUsd": 170474368.32161486,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": -0.16999999999999998,
+     "total": 1.03,
+     "annualPct": -3.563501366087955
+    },
+    {
+     "slug": "bingx",
+     "name": "BingX",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 113731176.46179888,
+     "meanVolUsd": 225673350.56758732,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": 0.189,
+     "total": 1.189,
+     "annualPct": 3.9617750481801393
+    },
+    {
+     "slug": "htx",
+     "name": "HTX",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 21384904.470054258,
+     "meanVolUsd": 67883864.9611635,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": 0.10068174620025401,
+     "total": 1.300681746200254,
+     "annualPct": 2.1104678830866237
+    }
+   ],
+   "cheapest": {
+    "slug": "mexc",
+    "name": "MEXC",
+    "pair": "SOL/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.02,
+    "meanOiUsd": 75579559.01025388,
+    "meanVolUsd": 564994467.7753205,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 0.4,
+    "funding": 0.10599999999999998,
+    "total": 0.506,
+    "annualPct": 2.2219479106195488
+   },
+   "priciest": {
+    "slug": "htx",
+    "name": "HTX",
+    "pair": "SOL/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.06,
+    "meanOiUsd": 21384904.470054258,
+    "meanVolUsd": 67883864.9611635,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1.2,
+    "funding": 0.10068174620025401,
+    "total": 1.300681746200254,
+    "annualPct": 2.1104678830866237
+   },
+   "gap": 0.794681746200254,
+   "gapFunding": -0.005318253799745973,
+   "gapFees": 0.7999999999999999,
+   "skipped": {
+    "interval_unknown": {
+     "count": 105
+    },
+    "fee_not_ok": {
+     "count": 1,
+     "venues": [
+      "hyperliquid"
+     ]
+    }
+   }
+  },
+  {
+   "coin": "SOL",
+   "side": "short",
+   "sizeUsd": 1000,
+   "from": "2026-12-05T07:54:29.948Z",
+   "to": "2026-12-07T01:41:55.239Z",
+   "days": 1.7412649421296296,
+   "venues": [
+    {
+     "slug": "mexc",
+     "name": "MEXC",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.02,
+     "meanOiUsd": 75579559.01025388,
+     "meanVolUsd": 564994467.7753205,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 0.4,
+     "funding": -0.10599999999999998,
+     "total": 0.29400000000000004,
+     "annualPct": -2.2219479106195488
+    },
+    {
+     "slug": "binance",
+     "name": "Binance",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "consensus",
+     "takerPct": 0.04,
+     "meanOiUsd": 600089509.0468384,
+     "meanVolUsd": 3149499144.3197474,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 0.8,
+     "funding": -0.10363999999999998,
+     "total": 0.6963600000000001,
+     "annualPct": -2.172478126949151
+    },
+    {
+     "slug": "bingx",
+     "name": "BingX",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 113731176.46179888,
+     "meanVolUsd": 225673350.56758732,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": -0.189,
+     "total": 0.8109999999999999,
+     "annualPct": -3.9617750481801393
+    },
+    {
+     "slug": "htx",
+     "name": "HTX",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 21384904.470054258,
+     "meanVolUsd": 67883864.9611635,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": -0.10068174620025401,
+     "total": 1.099318253799746,
+     "annualPct": -2.1104678830866237
+    },
+    {
+     "slug": "bybit",
+     "name": "Bybit",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "consensus",
+     "takerPct": 0.055,
+     "meanOiUsd": 139923919.9601241,
+     "meanVolUsd": 1033484674.6208491,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.1,
+     "funding": 0.07537000000000002,
+     "total": 1.17537,
+     "annualPct": 1.5798888115414664
+    },
+    {
+     "slug": "gate",
+     "name": "Gate",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 511756193.2953191,
+     "meanVolUsd": 901112372.2224032,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": 0.3069,
+     "total": 1.3069,
+     "annualPct": 6.433168054425846
+    },
+    {
+     "slug": "kucoin",
+     "name": "KuCoin",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 67444617.53130426,
+     "meanVolUsd": 170474368.32161486,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": 0.16999999999999998,
+     "total": 1.3699999999999999,
+     "annualPct": 3.563501366087955
+    },
+    {
+     "slug": "okx",
+     "name": "OKX",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.05,
+     "meanOiUsd": 149624176.55390254,
+     "meanVolUsd": 1465976733.0727034,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1,
+     "funding": 0.40742559695310004,
+     "total": 1.4074255969531,
+     "annualPct": 8.540362772479842
+    },
+    {
+     "slug": "bitget",
+     "name": "Bitget",
+     "pair": "SOL/USDT",
+     "intervalH": 8,
+     "intervalBasis": "venue_api",
+     "takerPct": 0.06,
+     "meanOiUsd": 117628292.7088434,
+     "meanVolUsd": 332661290.33630985,
+     "settlements": 6,
+     "expected": 6,
+     "fees": 1.2,
+     "funding": 0.405,
+     "total": 1.605,
+     "annualPct": 8.489517960386014
+    }
+   ],
+   "cheapest": {
+    "slug": "mexc",
+    "name": "MEXC",
+    "pair": "SOL/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.02,
+    "meanOiUsd": 75579559.01025388,
+    "meanVolUsd": 564994467.7753205,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 0.4,
+    "funding": -0.10599999999999998,
+    "total": 0.29400000000000004,
+    "annualPct": -2.2219479106195488
+   },
+   "priciest": {
+    "slug": "bitget",
+    "name": "Bitget",
+    "pair": "SOL/USDT",
+    "intervalH": 8,
+    "intervalBasis": "venue_api",
+    "takerPct": 0.06,
+    "meanOiUsd": 117628292.7088434,
+    "meanVolUsd": 332661290.33630985,
+    "settlements": 6,
+    "expected": 6,
+    "fees": 1.2,
+    "funding": 0.405,
+    "total": 1.605,
+    "annualPct": 8.489517960386014
+   },
+   "gap": 1.311,
+   "gapFunding": 0.511,
+   "gapFees": 0.7999999999999999,
+   "skipped": {
+    "interval_unknown": {
+     "count": 105
+    },
+    "fee_not_ok": {
+     "count": 1,
+     "venues": [
+      "hyperliquid"
+     ]
+    }
+   }
+  }
+ ],
+ "spread": {
+  "hours": 0,
+  "coins_compared": 0,
+  "over_threshold": 0,
+  "median_spread_pct": null,
+  "top": [],
+  "all": []
+ },
+ "persistence": {
+  "featured": [
+   {
+    "coin": "BTC",
+    "side": "long",
+    "hours": 43,
+    "counts": [
+     {
+      "name": "HTX",
+      "hours": 38
+     },
+     {
+      "name": "Gate",
+      "hours": 5
+     }
+    ],
+    "changes": 2
+   },
+   {
+    "coin": "BTC",
+    "side": "short",
+    "hours": 43,
+    "counts": [
+     {
+      "name": "KuCoin",
+      "hours": 21
+     },
+     {
+      "name": "Gate",
+      "hours": 13
+     },
+     {
+      "name": "BingX",
+      "hours": 7
+     },
+     {
+      "name": "MEXC",
+      "hours": 2
+     }
+    ],
+    "changes": 17
+   },
+   {
+    "coin": "ETH",
+    "side": "long",
+    "hours": 43,
+    "counts": [
+     {
+      "name": "Gate",
+      "hours": 17
+     },
+     {
+      "name": "OKX",
+      "hours": 11
+     },
+     {
+      "name": "Bitget",
+      "hours": 9
+     },
+     {
+      "name": "HTX",
+      "hours": 4
+     },
+     {
+      "name": "Bybit",
+      "hours": 1
+     },
+     {
+      "name": "KuCoin",
+      "hours": 1
+     }
+    ],
+    "changes": 13
+   },
+   {
+    "coin": "ETH",
+    "side": "short",
+    "hours": 43,
+    "counts": [
+     {
+      "name": "HTX",
+      "hours": 26
+     },
+     {
+      "name": "Binance",
+      "hours": 7
+     },
+     {
+      "name": "BingX",
+      "hours": 7
+     },
+     {
+      "name": "Bybit",
+      "hours": 2
+     },
+     {
+      "name": "MEXC",
+      "hours": 1
+     }
+    ],
+    "changes": 13
+   },
+   {
+    "coin": "SOL",
+    "side": "long",
+    "hours": 43,
+    "counts": [
+     {
+      "name": "OKX",
+      "hours": 13
+     },
+     {
+      "name": "Bitget",
+      "hours": 10
+     },
+     {
+      "name": "Gate",
+      "hours": 9
+     },
+     {
+      "name": "Bybit",
+      "hours": 7
+     },
+     {
+      "name": "HTX",
+      "hours": 3
+     },
+     {
+      "name": "KuCoin",
+      "hours": 1
+     }
+    ],
+    "changes": 18
+   },
+   {
+    "coin": "SOL",
+    "side": "short",
+    "hours": 43,
+    "counts": [
+     {
+      "name": "BingX",
+      "hours": 14
+     },
+     {
+      "name": "Bybit",
+      "hours": 9
+     },
+     {
+      "name": "HTX",
+      "hours": 9
+     },
+     {
+      "name": "Binance",
+      "hours": 9
+     },
+     {
+      "name": "Gate",
+      "hours": 2
+     }
+    ],
+    "changes": 14
+   }
+  ],
+  "market": {
+   "coins": 0,
+   "median_top_share": null,
+   "median_changes": null,
+   "hours_median": null
+  }
+ },
+ "data_issues": {
+  "snapshot": "2026-12-07T01:41:55.239Z",
+  "fees": {
+   "total": 122,
+   "notReported": [
+    {
+     "slug": "cofinex",
+     "name": "Cofinex",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 23111038495.37626
+    },
+    {
+     "slug": "hyperliquid",
+     "name": "Hyperliquid",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 4656449958.013515
+    },
+    {
+     "slug": "ceex-exchange",
+     "name": "CEEX exchange",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 2568435574.87674
+    },
+    {
+     "slug": "bitbabyexchange",
+     "name": "Bitbaby",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 941297322.9825422
+    },
+    {
+     "slug": "evedex",
+     "name": "EVEDEX",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 936246753.7653815
+    },
+    {
+     "slug": "onebullex",
+     "name": "OneBullEx",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 855638570.7196513
+    },
+    {
+     "slug": "variational",
+     "name": "Variational",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 555276413.853055
+    },
+    {
+     "slug": "aivora-exchange",
+     "name": "Aivora Exchange",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 543729308.005098
+    },
+    {
+     "slug": "bitfinex",
+     "name": "Bitfinex",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 498602913.3827205
+    },
+    {
+     "slug": "astx",
+     "name": "ASTX",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 405327487.43562084
+    },
+    {
+     "slug": "bitrue",
+     "name": "Bitrue",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 387771349.84440964
+    },
+    {
+     "slug": "coinbase-derivatives-exchange",
+     "name": "Coinbase Derivatives Exchange",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 346597597.65
+    },
+    {
+     "slug": "lighter",
+     "name": "Lighter",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 338523453.0955161
+    },
+    {
+     "slug": "xex",
+     "name": "BitxEX",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 321097510.46753746
+    },
+    {
+     "slug": "edgex",
+     "name": "EdgeX",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 215170962.2306347
+    },
+    {
+     "slug": "alphax",
+     "name": "AlphaX",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 209727353.8154688
+    },
+    {
+     "slug": "wisebitcoin",
+     "name": "Batonex",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 168905278.77582046
+    },
+    {
+     "slug": "websea",
+     "name": "Websea",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 142649566.34924006
+    },
+    {
+     "slug": "bittap",
+     "name": "BitTap",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 138945714.5566865
+    },
+    {
+     "slug": "b2z-exchange",
+     "name": "B2Z Exchange",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 137982154.34
+    },
+    {
+     "slug": "antarctic-exchange",
+     "name": "Antarctic",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 110318516.80633973
+    },
+    {
+     "slug": "hedgerx",
+     "name": "HedgerX",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 84900082.73171002
+    },
+    {
+     "slug": "apex-omni",
+     "name": "ApeX Omni",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 78226820.93644314
+    },
+    {
+     "slug": "pacifica",
+     "name": "Pacifica",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 64889670.62482637
+    },
+    {
+     "slug": "arcus",
+     "name": "Arcus",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 53792200.37979133
+    },
+    {
+     "slug": "ondoperps",
+     "name": "Ondo Perps",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 49126705.74
+    },
+    {
+     "slug": "idax-exchange",
+     "name": "idax exchange",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 34631490.80522651
+    },
+    {
+     "slug": "bitmarkets",
+     "name": "BITmarkets",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 31944009.30656632
+    },
+    {
+     "slug": "polymarket-perps",
+     "name": "Polymarket Perps",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 27546802.747372
+    },
+    {
+     "slug": "extended",
+     "name": "Extended",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 21302626.149593
+    },
+    {
+     "slug": "txflow",
+     "name": "TxFlow",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 17189424.0253811
+    },
+    {
+     "slug": "aevo",
+     "name": "Aevo",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 14873284.90248193
+    },
+    {
+     "slug": "orderly-network-evm",
+     "name": "Orderly",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 9652372.37127639
+    },
+    {
+     "slug": "paradex-trade",
+     "name": "Paradex",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 7977325.5655826
+    },
+    {
+     "slug": "aden-decentralized-derivatives-exchange",
+     "name": "ADEN",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 7553794.54914527
+    },
+    {
+     "slug": "sunperp",
+     "name": "SunX",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 6271076.39340933
+    },
+    {
+     "slug": "uzx",
+     "name": "UZX",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 3030865.16129151
+    },
+    {
+     "slug": "imbx",
+     "name": "IMBX",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 1213688.07941529
+    },
+    {
+     "slug": "gemini",
+     "name": "Gemini",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 786450.817708
+    },
+    {
+     "slug": "hashkey-global",
+     "name": "HashKey Global",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 621141.79981794
+    },
+    {
+     "slug": "fillx",
+     "name": "Fillx",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 557499.82854251
+    },
+    {
+     "slug": "ktx",
+     "name": "KTX",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 434252.81186
+    },
+    {
+     "slug": "bullbit",
+     "name": "Bullbit",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 326590.83735625
+    },
+    {
+     "slug": "mandala",
+     "name": "Mandala Exchange",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 280761.6635853
+    },
+    {
+     "slug": "hitbtc",
+     "name": "HitBTC",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 280552.08664234
+    },
+    {
+     "slug": "bitcastle",
+     "name": "Bitcastle",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 40778.01498229
+    },
+    {
+     "slug": "deriw",
+     "name": "DeriW",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 2943.26044899
+    },
+    {
+     "slug": "koinbay",
+     "name": "Koinbay",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 0
+    },
+    {
+     "slug": "bitflyer",
+     "name": "bitFlyer",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 0
+    },
+    {
+     "slug": "bibox",
+     "name": "Bibox",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 0
+    }
+   ],
+   "suspectFraction": [
+    {
+     "slug": "aeget",
+     "name": "AEGET",
+     "maker": 0.0004,
+     "taker": 0.0004,
+     "oiUsd": 74457611.54341768
+    }
+   ],
+   "missing": []
+  },
+  "missing_funding": {
+   "markets": 8752,
+   "missing": 23,
+   "venues": [
+    {
+     "slug": "dydx-v4",
+     "missing": 19,
+     "total": 19,
+     "oiUsd": 17993612.750416666
+    },
+    {
+     "slug": "xt",
+     "missing": 3,
+     "total": 36,
+     "oiUsd": 6918261.14789527
+    },
+    {
+     "slug": "bitflyer",
+     "missing": 1,
+     "total": 1,
+     "oiUsd": 0
+    }
+   ]
+  },
+  "mismapped": [
+   {
+    "venue": "gate",
+    "pair": "DOGE/USDT",
+    "mappedId": 32778,
+    "expectedId": 74,
+    "symbol": "DOGE",
+    "price": 0.04880294,
+    "referencePrice": 0.04881293,
+    "oiUsd": 125988470.7552
+   },
+   {
+    "venue": "gate",
+    "pair": "GOOGL/USDT",
+    "mappedId": 40757,
+    "expectedId": 39470,
+    "symbol": "GOOGL",
+    "price": 285.50471592,
+    "referencePrice": 285.30521926,
+    "oiUsd": 93766416.7152
+   },
+   {
+    "venue": "gate",
+    "pair": "QQQ/USDT",
+    "mappedId": 40686,
+    "expectedId": 39517,
+    "symbol": "QQQ",
+    "price": 653.73966322,
+    "referencePrice": 653.69970175,
+    "oiUsd": 48716879.274
+   },
+   {
+    "venue": "gate",
+    "pair": "TRUMP/USDT",
+    "mappedId": 27872,
+    "expectedId": 35336,
+    "symbol": "TRUMP",
+    "price": 0.72330259,
+    "referencePrice": 0.72330259,
+    "oiUsd": 15932627.84
+   },
+   {
+    "venue": "gate",
+    "pair": "AMZN/USDT",
+    "mappedId": 40718,
+    "expectedId": 39471,
+    "symbol": "AMZN",
+    "price": 254.30479892,
+    "referencePrice": 254.18491452,
+    "oiUsd": 4617892.537
+   },
+   {
+    "venue": "gate",
+    "pair": "SPY/USDT",
+    "mappedId": 40694,
+    "expectedId": 39732,
+    "symbol": "SPY",
+    "price": 728.06799572,
+    "referencePrice": 727.77827507,
+    "oiUsd": 2189330.997
+   },
+   {
+    "venue": "mexc",
+    "pair": "DOGE/USD",
+    "mappedId": 32778,
+    "expectedId": 74,
+    "symbol": "DOGE",
+    "price": 0.04880867,
+    "referencePrice": 0.04881293,
+    "oiUsd": 1341440
+   }
+  ],
+  "interval_not_reported": {
+   "contracts": 5868,
+   "mix": {
+    "4h": 2442,
+    "8h": 3354,
+    "1h": 70,
+    "2h": 1,
+    "24h": 1
+   },
+   "by_venue": {
+    "okx": {
+     "4h": 213,
+     "8h": 344,
+     "1h": 2
+    },
+    "gate": {
+     "8h": 669,
+     "4h": 363,
+     "1h": 5,
+     "2h": 1
+    },
+    "mexc": {
+     "8h": 671,
+     "4h": 500,
+     "1h": 11,
+     "24h": 1
+    },
+    "kucoin": {
+     "8h": 303,
+     "4h": 425,
+     "1h": 6
+    },
+    "bitget": {
+     "8h": 543,
+     "4h": 382,
+     "1h": 5
+    },
+    "bingx": {
+     "8h": 493,
+     "4h": 464,
+     "1h": 21
+    },
+    "htx": {
+     "8h": 331,
+     "4h": 95,
+     "1h": 20
+    }
+   },
+   "not_8h_share": 0.4284253578732107,
+   "source": "data/intervals/latest.json"
+  },
+  "validation": {
+   "file": "data/validation/funding-check-2026-12-05T02-12-52-194Z.json",
+   "rows": [
+    {
+     "venue": "binance",
+     "coin": "BTC",
+     "cmc": 0.00006695,
+     "venue_rate": null,
+     "ratio": null,
+     "error": "https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT -> HTTP 451"
+    },
+    {
+     "venue": "binance",
+     "coin": "ETH",
+     "cmc": 0.00009169,
+     "venue_rate": null,
+     "ratio": null,
+     "error": "https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ETHUSDT -> HTTP 451"
+    },
+    {
+     "venue": "binance",
+     "coin": "SOL",
+     "cmc": -0.00002175,
+     "venue_rate": null,
+     "ratio": null,
+     "error": "https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT -> HTTP 451"
+    },
+    {
+     "venue": "bybit",
+     "coin": "BTC",
+     "cmc": 0.0000896,
+     "venue_rate": null,
+     "ratio": null,
+     "error": "https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT -> HTTP 403"
+    },
+    {
+     "venue": "bybit",
+     "coin": "ETH",
+     "cmc": 0.0001,
+     "venue_rate": null,
+     "ratio": null,
+     "error": "https://api.bybit.com/v5/market/tickers?category=linear&symbol=ETHUSDT -> HTTP 403"
+    },
+    {
+     "venue": "bybit",
+     "coin": "SOL",
+     "cmc": -0.00000625,
+     "venue_rate": null,
+     "ratio": null,
+     "error": "https://api.bybit.com/v5/market/tickers?category=linear&symbol=SOLUSDT -> HTTP 403"
+    },
+    {
+     "venue": "okx",
+     "coin": "BTC",
+     "cmc": 0.0000202790598155,
+     "venue_rate": 0.0000270169989421,
+     "ratio": 0.7506037165326895,
+     "error": null
+    },
+    {
+     "venue": "okx",
+     "coin": "ETH",
+     "cmc": 0.0000812533863026,
+     "venue_rate": 0.0000930919597145,
+     "ratio": 0.8728292599252692,
+     "error": null
+    },
+    {
+     "venue": "okx",
+     "coin": "SOL",
+     "cmc": -0.0000739410809836,
+     "venue_rate": -0.0000727913444297,
+     "ratio": 1.0157949624767597,
+     "error": null
+    },
+    {
+     "venue": "hyperliquid",
+     "coin": "BTC",
+     "cmc": 0.0000125,
+     "venue_rate": 0.0000125,
+     "ratio": 1,
+     "error": null
+    },
+    {
+     "venue": "hyperliquid",
+     "coin": "ETH",
+     "cmc": 0.0000125,
+     "venue_rate": 0.0000125,
+     "ratio": 1,
+     "error": null
+    },
+    {
+     "venue": "hyperliquid",
+     "coin": "SOL",
+     "cmc": 0.0000125,
+     "venue_rate": 0.0000125,
+     "ratio": 1,
+     "error": null
+    },
+    {
+     "venue": "dydx-v4",
+     "coin": "BTC",
+     "cmc": null,
+     "venue_rate": 0,
+     "ratio": null,
+     "error": null
+    },
+    {
+     "venue": "dydx-v4",
+     "coin": "ETH",
+     "cmc": null,
+     "venue_rate": 0,
+     "ratio": null,
+     "error": null
+    },
+    {
+     "venue": "dydx-v4",
+     "coin": "SOL",
+     "cmc": null,
+     "venue_rate": 4.6153846153846e-7,
+     "ratio": null,
+     "error": null
+    }
+   ]
+  },
+  "liquidations_by_exchange": {
+   "venues": 9
+  }
+ }
+}

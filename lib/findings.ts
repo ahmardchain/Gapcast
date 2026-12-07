@@ -1,13 +1,18 @@
 /**
- * Realized holding cost from our own hourly archive (CMC has no funding history endpoint).
+ * Findings from our own hourly archive (CMC has no funding-rate history endpoint).
+ * Pure functions: scripts/findings.ts loads the archive, calls these and writes
+ * data/findings/findings.json; tests/findings.test.ts covers them.
  *
- * Method: between two consecutive snapshots we assume the earlier snapshot's rate applied for
- * the elapsed time, so funding accrued = size × rate × (Δhours / intervalHours). Fees are
- * taker on open and close at the venue's CMC base rate. Sign: long pays positive funding.
+ * Settlement replay. Venues charge funding only at settlement times: every `interval` hours
+ * on the UTC clock (00:00, 08:00, 16:00 for 8h; every 4h or 1h otherwise). The archive reads
+ * every venue's current rate each hour a few minutes before the hour, so for each settlement
+ * we take the last reading in the 60 minutes before it as the rate that was charged.
+ * A settlement with no reading in that hour is counted as missing, not guessed.
  */
-import type { Snapshot } from "./archive";
+import { bestPerVenue, exchangeSymbolOf, marketsFor, type Snapshot } from "./archive";
 import { feeCost, type Side } from "./cost";
-import type { PairRow } from "./markets";
+import type { IntervalLookup } from "./intervals";
+import type { ExchangeRow, PairRow } from "./markets";
 import { classifyFee, intervalFor } from "./venues";
 
 export interface Point {
@@ -15,107 +20,301 @@ export interface Point {
   rate: number;
 }
 
-export function realizedFunding(series: Point[], intervalHours: number, side: Side, sizeUsd: number): number {
-  let longPays = 0;
-  for (let i = 0; i + 1 < series.length; i++) {
-    const dh = (Date.parse(series[i + 1].t) - Date.parse(series[i].t)) / 3_600_000;
-    if (dh <= 0) continue;
-    longPays += sizeUsd * series[i].rate * (dh / intervalHours);
-  }
-  return side === "long" ? longPays : -longPays;
+const H = 3_600_000;
+
+/** Settlement times in (fromMs, toMs] for a venue that settles every `intervalH` hours on the UTC clock. */
+export function settlementTimes(fromMs: number, toMs: number, intervalH: number): number[] {
+  const step = intervalH * H;
+  const out: number[] = [];
+  for (let t = Math.floor(fromMs / step) * step + step; t <= toMs; t += step) out.push(t);
+  return out;
 }
 
-export interface VenueRealized {
+export interface Settled {
+  /** what a long paid in total (negative = a long was paid); a short gets the opposite */
+  longPays: number;
+  expected: number;
+  covered: number;
+  /** settlements with the rate used, for the evidence file */
+  payments: { at: string; rate: number; read_at: string }[];
+}
+
+/** Funding settled between fromMs and toMs, from readings taken at most `maxLagMin` before each settlement. */
+export function settledFunding(series: Point[], intervalH: number, sizeUsd: number, fromMs: number, toMs: number, maxLagMin = 60): Settled {
+  const pts = [...series].sort((a, b) => Date.parse(a.t) - Date.parse(b.t));
+  const times = settlementTimes(fromMs, toMs, intervalH);
+  let longPays = 0;
+  const payments: Settled["payments"] = [];
+  let j = -1;
+  for (const T of times) {
+    while (j + 1 < pts.length && Date.parse(pts[j + 1].t) <= T) j++;
+    if (j < 0) continue;
+    const p = pts[j];
+    if (T - Date.parse(p.t) > maxLagMin * 60_000) continue;
+    longPays += sizeUsd * p.rate;
+    payments.push({ at: new Date(T).toISOString(), rate: p.rate, read_at: p.t });
+  }
+  return { longPays, expected: times.length, covered: payments.length, payments };
+}
+
+export const sideSign = (side: Side) => (side === "long" ? 1 : -1);
+
+// ---------------------------------------------------------------- venue series for one coin
+
+export interface VenueSeries {
   slug: string;
   name: string;
+  quote: string;
+  xsym: string | null;
+  interval: IntervalLookup | null;
+  takerPct: number | null;
+  feeOk: boolean;
+  points: Point[];
   meanOiUsd: number;
-  coverage: number; // share of snapshots with a rate
-  fees: number;
-  funding: number;
-  total: number;
+  meanVolUsd: number;
 }
 
-export interface CoinSideResult {
+export type IntervalOf = (slug: string, base: string, quote: string, xsym?: string | null) => IntervalLookup | null;
+
+/** Each venue's best stablecoin market for a coin across snapshots, with its interval and fee. */
+export function venueSeries(snaps: Snapshot[], coin: { id: number; symbol: string }, exchanges: ExchangeRow[], intervalOf: IntervalOf = intervalFor): VenueSeries[] {
+  const ex = new Map(exchanges.map((e) => [e.slug, e]));
+  const by = new Map<string, { rows: { t: string; p: PairRow }[] }>();
+  for (const s of snaps) for (const [slug, p] of bestPerVenue(marketsFor(s, coin))) (by.get(slug) ?? by.set(slug, { rows: [] }).get(slug)!).rows.push({ t: s.run, p });
+  const out: VenueSeries[] = [];
+  for (const [slug, { rows }] of by) {
+    const ref = rows.at(-1)!.p;
+    const e = ex.get(slug);
+    const withRate = rows.filter((r) => r.p.funding_rate != null);
+    out.push({
+      slug,
+      name: e?.name ?? slug,
+      quote: ref.quote,
+      xsym: exchangeSymbolOf(ref),
+      interval: intervalOf(slug, coin.symbol, ref.quote, exchangeSymbolOf(ref)),
+      takerPct: e?.taker_fees ?? null,
+      feeOk: e ? classifyFee(e.maker_fees, e.taker_fees) === "ok" : false,
+      points: withRate.map((r) => ({ t: r.t, rate: r.p.funding_rate! })),
+      meanOiUsd: rows.reduce((a, r) => a + (r.p.oi_usd ?? 0), 0) / rows.length,
+      meanVolUsd: rows.reduce((a, r) => a + (r.p.vol_usd ?? 0), 0) / rows.length,
+    });
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- liquid venues + holding cost
+
+export interface Liquidity {
+  minOiUsd: number;
+  minVolUsd: number;
+  minCoverage: number;
+}
+export const LIQUID: Liquidity = { minOiUsd: 10_000_000, minVolUsd: 10_000_000, minCoverage: 0.9 };
+
+export interface VenueCostRealized {
+  slug: string;
+  name: string;
+  pair: string;
+  intervalH: number;
+  intervalBasis: string;
+  takerPct: number;
+  meanOiUsd: number;
+  meanVolUsd: number;
+  settlements: number;
+  expected: number;
+  fees: number;
+  funding: number; // for the side asked
+  total: number;
+  /** funding the side paid, as % a year of the position (negative = received) */
+  annualPct: number;
+}
+
+export type Skip = "interval_unknown" | "fee_not_ok" | "thin" | "missing_settlements";
+
+/** Realized cost of holding `side` on each liquid venue over [fromMs, toMs]; skipped venues with the reason. */
+export function realizedCosts(vs: VenueSeries[], side: Side, sizeUsd: number, fromMs: number, toMs: number, liq: Liquidity = LIQUID) {
+  const costs: VenueCostRealized[] = [];
+  const skipped: { slug: string; reason: Skip }[] = [];
+  for (const v of vs) {
+    if (!v.interval) { skipped.push({ slug: v.slug, reason: "interval_unknown" }); continue; }
+    if (!v.feeOk || v.takerPct == null) { skipped.push({ slug: v.slug, reason: "fee_not_ok" }); continue; }
+    if (v.meanOiUsd < liq.minOiUsd || v.meanVolUsd < liq.minVolUsd) { skipped.push({ slug: v.slug, reason: "thin" }); continue; }
+    const st = settledFunding(v.points, v.interval.hours, sizeUsd, fromMs, toMs);
+    if (!st.expected || st.covered / st.expected < liq.minCoverage) { skipped.push({ slug: v.slug, reason: "missing_settlements" }); continue; }
+    // scale to the full window when a few settlements are missing (coverage >= minCoverage)
+    const longPays = st.longPays * (st.expected / st.covered);
+    const funding = sideSign(side) * longPays;
+    const fees = feeCost(sizeUsd, v.takerPct);
+    const hours = (toMs - fromMs) / H;
+    costs.push({
+      slug: v.slug, name: v.name, pair: `${v.xsym ?? "?"}/${v.quote}`, intervalH: v.interval.hours, intervalBasis: v.interval.basis, takerPct: v.takerPct,
+      meanOiUsd: v.meanOiUsd, meanVolUsd: v.meanVolUsd, settlements: st.covered, expected: st.expected,
+      fees, funding, total: fees + funding, annualPct: (funding / sizeUsd) * (8760 / hours) * 100,
+    });
+  }
+  costs.sort((a, b) => a.total - b.total);
+  return { costs, skipped };
+}
+
+// ---------------------------------------------------------------- finding 1: same position, different bill
+
+export interface GapResult {
   coin: string;
   side: Side;
-  hours: number;
-  venues: VenueRealized[]; // cheapest first
-  cheapest: VenueRealized | null;
-  priciest: VenueRealized | null;
+  sizeUsd: number;
+  from: string;
+  to: string;
+  days: number;
+  venues: VenueCostRealized[];
+  skipped: { slug: string; reason: Skip }[];
+  cheapest: VenueCostRealized | null;
+  priciest: VenueCostRealized | null;
   gap: number | null;
+  gapFunding: number | null;
+  gapFees: number | null;
 }
 
-const pref = (q: string) => (q === "USDT" ? 0 : q === "USDC" ? 1 : q === "USD" ? 2 : 3);
-
-function bestPair(rows: PairRow[], ex: string): PairRow | undefined {
-  let best: PairRow | undefined;
-  for (const p of rows) if (p.ex === ex && (!best || pref(p.quote) < pref(best.quote) || (pref(p.quote) === pref(best.quote) && (p.oi_usd ?? 0) > (best.oi_usd ?? 0)))) best = p;
-  return best;
+export function holdingGap(vs: VenueSeries[], coin: string, side: Side, sizeUsd: number, fromMs: number, toMs: number, liq: Liquidity = LIQUID): GapResult {
+  const { costs, skipped } = realizedCosts(vs, side, sizeUsd, fromMs, toMs, liq);
+  const cheapest = costs[0] ?? null;
+  const priciest = costs.length > 1 ? costs.at(-1)! : null;
+  return {
+    coin, side, sizeUsd, from: new Date(fromMs).toISOString(), to: new Date(toMs).toISOString(), days: (toMs - fromMs) / (24 * H),
+    venues: costs, skipped, cheapest, priciest,
+    gap: cheapest && priciest ? priciest.total - cheapest.total : null,
+    gapFunding: cheapest && priciest ? priciest.funding - cheapest.funding : null,
+    gapFees: cheapest && priciest ? priciest.fees - cheapest.fees : null,
+  };
 }
 
-export interface FindingOptions {
-  sizeUsd?: number;
-  minOiUsd?: number; // both venues must have at least this mean open interest
-  maxOiRatio?: number; // "similar liquidity": larger OI / smaller OI ≤ this
-  minCoverage?: number;
+// ---------------------------------------------------------------- finding 2: spread across the market
+
+export interface SpreadRow {
+  coin: string;
+  id: number;
+  venues: number;
+  low: { name: string; annualPct: number };
+  high: { name: string; annualPct: number };
+  spreadPct: number; // high - low, % a year
 }
 
-export function realizedForCoin(snaps: Snapshot[], coin: string, side: Side, opts: FindingOptions = {}): CoinSideResult {
-  const size = opts.sizeUsd ?? 1000;
-  const minOi = opts.minOiUsd ?? 50_000_000;
-  const minCov = opts.minCoverage ?? 0.8;
-  const hours = snaps.length > 1 ? (Date.parse(snaps.at(-1)!.run) - Date.parse(snaps[0].run)) / 3_600_000 : 0;
-  const last = snaps.at(-1);
-  const exchanges = new Map((last?.exchanges ?? []).map((e) => [e.slug, e]));
-  const slugs = new Set<string>();
-  for (const s of snaps) for (const p of s.pairs[coin] ?? []) slugs.add(p.ex);
+/** Funding spread (% a year, realized) between the cheapest and dearest liquid venue for a long. */
+export function fundingSpread(vs: VenueSeries[], coin: { id: number; symbol: string }, fromMs: number, toMs: number, liq: Liquidity = LIQUID): SpreadRow | null {
+  const { costs } = realizedCosts(vs, "long", 1000, fromMs, toMs, liq);
+  if (costs.length < 2) return null;
+  const byFunding = [...costs].sort((a, b) => a.annualPct - b.annualPct);
+  const lo = byFunding[0], hi = byFunding.at(-1)!;
+  return { coin: coin.symbol, id: coin.id, venues: costs.length, low: { name: lo.name, annualPct: lo.annualPct }, high: { name: hi.name, annualPct: hi.annualPct }, spreadPct: hi.annualPct - lo.annualPct };
+}
 
-  const venues: VenueRealized[] = [];
-  for (const slug of slugs) {
-    let ref: PairRow | null = null;
-    for (const s of snaps) ref = bestPair(s.pairs[coin] ?? [], slug) ?? ref;
-    const iv = ref ? intervalFor(slug, coin, ref.quote, ref.base_xsym) : null;
-    const ex = exchanges.get(slug);
-    if (!iv || !ex || classifyFee(ex.maker_fees, ex.taker_fees) !== "ok") continue;
-    const series: Point[] = [];
-    let oiSum = 0;
-    for (const s of snaps) {
-      const p = bestPair(s.pairs[coin] ?? [], slug);
-      if (p?.funding_rate != null) {
-        series.push({ t: s.run, rate: p.funding_rate });
-        oiSum += p.oi_usd ?? 0;
-      }
+export function median(xs: number[]): number | null {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+// ---------------------------------------------------------------- finding 3: does the cheapest venue stay cheapest?
+
+export interface Persistence {
+  coin: string;
+  side: Side;
+  hours: number; // hourly readings compared
+  counts: { name: string; hours: number }[]; // cheapest-venue counts, most first
+  changes: number; // times the cheapest venue changed between consecutive readings
+}
+
+/**
+ * At each hourly reading, which liquid venue had the cheapest current rate for `side`
+ * (rates put on an 8h basis so 1h, 4h and 8h venues compare)? Fees are left out: they don't
+ * change hour to hour, so this isolates whether the funding ranking is stable.
+ */
+export function cheapestPersistence(vs: VenueSeries[], coin: string, side: Side, fromMs: number, toMs: number, liq: Liquidity = LIQUID): Persistence {
+  const ok = vs.filter((v) => v.interval && v.feeOk && v.meanOiUsd >= liq.minOiUsd && v.meanVolUsd >= liq.minVolUsd);
+  const times = [...new Set(ok.flatMap((v) => v.points.map((p) => p.t)))].filter((t) => Date.parse(t) >= fromMs && Date.parse(t) <= toMs).sort();
+  const idx = new Map(ok.map((v) => [v.slug, new Map(v.points.map((p) => [p.t, p.rate]))]));
+  const counts = new Map<string, number>();
+  let prev: string | null = null;
+  let changes = 0;
+  let n = 0;
+  for (const t of times) {
+    let best: { name: string; cost: number } | null = null;
+    let present = 0;
+    for (const v of ok) {
+      const r = idx.get(v.slug)!.get(t);
+      if (r == null) continue;
+      present++;
+      const cost = sideSign(side) * r * (8 / v.interval!.hours);
+      if (!best || cost < best.cost) best = { name: v.name, cost };
     }
-    const coverage = snaps.length ? series.length / snaps.length : 0;
-    if (series.length < 2 || coverage < minCov) continue;
-    const meanOiUsd = oiSum / series.length;
-    if (meanOiUsd < minOi) continue;
-    const fees = feeCost(size, ex.taker_fees!);
-    const funding = realizedFunding(series, iv.hours, side, size);
-    venues.push({ slug, name: ex.name, meanOiUsd, coverage, fees, funding, total: fees + funding });
+    if (!best || present < 2) continue;
+    n++;
+    counts.set(best.name, (counts.get(best.name) ?? 0) + 1);
+    if (prev && prev !== best.name) changes++;
+    prev = best.name;
   }
-  venues.sort((a, b) => a.total - b.total);
-
-  // biggest gap among pairs of venues with similar liquidity
-  const ratio = opts.maxOiRatio ?? 10;
-  let cheapest: VenueRealized | null = null;
-  let priciest: VenueRealized | null = null;
-  for (let i = 0; i < venues.length; i++)
-    for (let j = venues.length - 1; j > i; j--) {
-      const a = venues[i], b = venues[j];
-      const r = Math.max(a.meanOiUsd, b.meanOiUsd) / Math.min(a.meanOiUsd, b.meanOiUsd);
-      if (r > ratio) continue;
-      if (!cheapest || b.total - a.total > priciest!.total - cheapest.total) [cheapest, priciest] = [a, b];
-    }
-  return { coin, side, hours, venues, cheapest, priciest, gap: cheapest && priciest ? priciest.total - cheapest.total : null };
+  return { coin, side, hours: n, counts: [...counts].map(([name, hours]) => ({ name, hours })).sort((a, b) => b.hours - a.hours), changes };
 }
 
-export function headline(snaps: Snapshot[], coins: string[], opts: FindingOptions = {}): CoinSideResult | null {
-  let best: CoinSideResult | null = null;
-  for (const coin of coins)
-    for (const side of ["long", "short"] as Side[]) {
-      const r = realizedForCoin(snaps, coin, side, opts);
-      if (r.gap != null && (!best || r.gap > best.gap!)) best = r;
-    }
-  return best;
+// ---------------------------------------------------------------- finding 4: issues in CMC's data
+
+export interface FeeIssue {
+  slug: string;
+  name: string;
+  maker: number | null;
+  taker: number | null;
+  oiUsd: number | null;
+}
+
+export function feeIssues(exchanges: ExchangeRow[]) {
+  const by = (k: string) => exchanges.filter((e) => classifyFee(e.maker_fees, e.taker_fees) === k).map((e) => ({ slug: e.slug, name: e.name, maker: e.maker_fees, taker: e.taker_fees, oiUsd: e.oi_usd })).sort((a, b) => (b.oiUsd ?? 0) - (a.oiUsd ?? 0));
+  return { total: exchanges.length, notReported: by("not_reported"), suspectFraction: by("suspect_fraction"), missing: by("missing") };
+}
+
+/** Perp markets with no funding rate, grouped by venue (most first). */
+export function missingFunding(rows: PairRow[]) {
+  const by = new Map<string, { missing: number; total: number; oiUsd: number }>();
+  for (const p of rows) {
+    const v = by.get(p.ex) ?? { missing: 0, total: 0, oiUsd: 0 };
+    v.total++;
+    if (p.funding_rate == null) { v.missing++; v.oiUsd += p.oi_usd ?? 0; }
+    by.set(p.ex, v);
+  }
+  const venues = [...by].map(([slug, v]) => ({ slug, ...v })).filter((v) => v.missing > 0).sort((a, b) => b.missing - a.missing);
+  return { markets: rows.length, missing: venues.reduce((a, v) => a + v.missing, 0), venues };
+}
+
+export interface Mismap {
+  venue: string;
+  pair: string;
+  mappedId: number;
+  expectedId: number;
+  symbol: string;
+  price: number;
+  referencePrice: number;
+  oiUsd: number;
+}
+
+/**
+ * Markets whose base symbol and price match one coin but which CMC maps to a different coin id.
+ * The expected id for a symbol is the one carrying the most open interest across venues; a row
+ * counts only if its price is within `tol` of that coin's median price (so genuinely different
+ * coins that share a ticker are not flagged).
+ */
+export function likelyMismapped(rows: PairRow[], tol = 0.03, minOiUsd = 1_000_000): Mismap[] {
+  const bySym = new Map<string, PairRow[]>();
+  for (const p of rows) if (p.base && p.base_id != null && p.price) (bySym.get(p.base.toUpperCase()) ?? bySym.set(p.base.toUpperCase(), []).get(p.base.toUpperCase())!).push(p);
+  const out: Mismap[] = [];
+  for (const [sym, ps] of bySym) {
+    const oiById = new Map<number, number>();
+    for (const p of ps) oiById.set(p.base_id!, (oiById.get(p.base_id!) ?? 0) + (p.oi_usd ?? 0));
+    if (oiById.size < 2) continue;
+    const expectedId = [...oiById].sort((a, b) => b[1] - a[1])[0][0];
+    const ref = median(ps.filter((p) => p.base_id === expectedId).map((p) => p.price!));
+    if (!ref) continue;
+    for (const p of ps)
+      if (p.base_id !== expectedId && (p.oi_usd ?? 0) >= minOiUsd && Math.abs(p.price! / ref - 1) <= tol)
+        out.push({ venue: p.ex, pair: p.pair, mappedId: p.base_id!, expectedId, symbol: sym, price: p.price!, referencePrice: ref, oiUsd: p.oi_usd ?? 0 });
+  }
+  return out.sort((a, b) => b.oiUsd - a.oiUsd);
 }

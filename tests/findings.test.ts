@@ -1,52 +1,149 @@
 import { describe, expect, it } from "vitest";
 import type { Snapshot } from "../lib/archive";
-import { headline, realizedForCoin, realizedFunding } from "../lib/findings";
+import {
+  cheapestPersistence, feeIssues, fundingSpread, holdingGap, likelyMismapped, median, missingFunding, settledFunding, settlementTimes, venueSeries,
+  type IntervalOf,
+} from "../lib/findings";
 import type { ExchangeRow, PairRow } from "../lib/markets";
 
-describe("realizedFunding", () => {
-  const s = [
-    { t: "2026-12-05T00:00:00Z", rate: 0.0001 },
-    { t: "2026-12-05T08:00:00Z", rate: 0.0002 },
-    { t: "2026-12-05T16:00:00Z", rate: -0.0001 },
-  ];
-  it("accrues the earlier rate over each gap", () => expect(realizedFunding(s, 8, "long", 1000)).toBeCloseTo(0.3));
-  it("short is mirrored", () => expect(realizedFunding(s, 8, "short", 1000)).toBeCloseTo(-0.3));
-  it("hourly venue accrues 8x per 8h for the same rate", () => expect(realizedFunding(s.slice(0, 2), 1, "long", 1000)).toBeCloseTo(0.8));
-  it("missed hours still count elapsed time", () => {
-    expect(realizedFunding([{ t: "2026-12-05T00:00:00Z", rate: 0.0001 }, { t: "2026-12-05T03:00:00Z", rate: 0 }], 1, "long", 1000)).toBeCloseTo(0.3);
+const H = 3_600_000;
+const T0 = Date.parse("2026-12-05T00:00:00Z");
+const iso = (h: number) => new Date(T0 + h * H - 6 * 60_000).toISOString(); // reading at (h-1):54
+
+describe("settlementTimes", () => {
+  it("8h settlements on the UTC clock", () => {
+    expect(settlementTimes(T0 - 1, T0 + 24 * H, 8).map((t) => new Date(t).toISOString().slice(11, 16))).toEqual(["00:00", "08:00", "16:00", "00:00"]);
   });
-  it("single point = 0", () => expect(realizedFunding(s.slice(0, 1), 8, "long", 1000)).toBe(0));
+  it("window start is exclusive, end inclusive", () => expect(settlementTimes(T0, T0 + 8 * H, 8)).toEqual([T0 + 8 * H]));
+  it("4h and 1h", () => {
+    expect(settlementTimes(T0, T0 + 24 * H, 4)).toHaveLength(6);
+    expect(settlementTimes(T0, T0 + 24 * H, 1)).toHaveLength(24);
+  });
 });
 
-const ex = (slug: string, taker = 0.05, maker = 0.02): ExchangeRow => ({ id: 1, slug, name: slug.toUpperCase(), maker_fees: maker, taker_fees: taker, oi_usd: 1e9, liquidity_score: 800 });
-const pr = (exSlug: string, rate: number | null, oi: number, quote = "USDT"): PairRow => ({ ex: exSlug, ex_id: 1, pair: `SOL/${quote}`, quote, funding_rate: rate, oi_usd: oi, vol_usd: 1e8, exclusions: [], outlier: false, last_updated: null });
-const snap = (run: string, pairs: PairRow[]): Snapshot => ({
-  run, exchanges: [ex("binance", 0.04), ex("okx"), ex("bybit", 0.055), ex("hyperliquid", 0, 0), ex("websea")], pairs: { SOL: pairs }, coinSlugs: { SOL: "solana" }, coinIds: { SOL: 5426 }, venuePairs: {}, liqCrypto: [], receipts: [],
+describe("settledFunding", () => {
+  // hourly readings at :54; 0.01%/8h except a spike between settlements (10:54-14:54)
+  const pts = Array.from({ length: 24 }, (_, i) => ({ t: iso(i + 1), rate: i >= 10 && i <= 14 ? -0.002 : 0.0001 }));
+  it("uses the reading just before each settlement, so a spike between settlements is never charged", () => {
+    const s = settledFunding(pts, 8, 1000, T0, T0 + 24 * H);
+    expect(s.expected).toBe(3);
+    expect(s.covered).toBe(3);
+    expect(s.longPays).toBeCloseTo(0.3); // 3 x $1000 x 0.01%
+    expect(s.payments.map((p) => p.read_at.slice(11, 16))).toEqual(["07:54", "15:54", "23:54"]);
+  });
+  it("a settlement with no reading in the hour before it is missing, not guessed", () => {
+    const gappy = pts.filter((p) => !p.t.startsWith("2026-12-05T15"));
+    const s = settledFunding(gappy, 8, 1000, T0, T0 + 24 * H);
+    expect(s.covered).toBe(2);
+    expect(s.longPays).toBeCloseTo(0.2);
+  });
+  it("4h contract charges twice as often", () => expect(settledFunding(pts.map((p) => ({ ...p, rate: 0.0001 })), 4, 1000, T0, T0 + 24 * H).longPays).toBeCloseTo(0.6));
+  it("empty series", () => expect(settledFunding([], 8, 1000, T0, T0 + 24 * H)).toMatchObject({ covered: 0, longPays: 0 }));
 });
 
-describe("realizedForCoin", () => {
-  const snaps = [0, 1, 2, 3].map((h) =>
-    snap(`2026-12-05T0${h}:00:00Z`, [
-      pr("binance", 0.0001, 5e8),
-      pr("okx", -0.0002, 2e8),
-      pr("bybit", 0.0008, 1e7), // too thin
-      pr("hyperliquid", 0.00005, 3e8), // fee not reported
-      pr("websea", -0.01, 9e8), // interval unknown
-    ]),
-  );
-  const r = realizedForCoin(snaps, "SOL", "long");
-  it("covers 3 hours", () => expect(r.hours).toBe(3));
-  it("keeps only liquid venues with known interval and reported fees", () => expect(r.venues.map((v) => v.slug)).toEqual(["binance", "okx"]));
-  it("gap between cheapest and priciest", () => {
-    // binance: fees 0.80 + funding 1000*0.0001*3/8 = 0.8375 ; okx: fees 1.00 - 1000*0.0002*3/8 = 0.925
-    expect(r.cheapest!.slug).toBe("binance");
-    expect(r.priciest!.slug).toBe("okx");
-    expect(r.gap).toBeCloseTo(0.0875);
+// ---- a small synthetic archive: 4 venues x 25 hourly readings (00:54 on the day before .. 23:54)
+const ex = (slug: string, taker: number | null, maker = 0.02): ExchangeRow => ({ id: 1, slug, name: slug.toUpperCase(), maker_fees: maker, taker_fees: taker, oi_usd: 1e9, liquidity_score: 1 });
+const EXCHANGES = [ex("aaa", 0.02), ex("bbb", 0.05), ex("ccc", 0.04), ex("ddd", 0, 0)];
+const row = (exSlug: string, rate: number | null, oi = 5e7, vol = 5e7, extra: Partial<PairRow> = {}): PairRow => ({
+  ex: exSlug, ex_id: 1, pair: "ETH/USDT", quote: "USDT", base: "ETH", base_xsym: "ETH", base_id: 1027, funding_rate: rate, oi_usd: oi, vol_usd: vol, exclusions: [], outlier: false, last_updated: null, ...extra,
+});
+const snap = (h: number, rows: PairRow[]): Snapshot => ({ run: iso(h), exchanges: EXCHANGES, pairs: {}, coinSlugs: {}, coinIds: {}, venuePairs: { 1027: rows }, liqCrypto: [], receipts: [] });
+const SNAPS = Array.from({ length: 25 }, (_, h) =>
+  snap(h, [
+    row("aaa", 0.0001), // steady 0.01%/8h
+    row("bbb", h < 12 ? -0.0001 : 0.0003), // flips at 11:54
+    row("ccc", 0.00005, 5e6), // thin
+    row("ddd", 0.0001), // fee reported as 0/0
+  ]),
+);
+const IV: IntervalOf = () => ({ hours: 8, basis: "venue_api", source: "test" });
+const ETH = { id: 1027, symbol: "ETH" };
+const FROM = T0 - 1; // includes the 00:00 settlement (reading at the previous 23:54)
+const TO = T0 + 24 * H;
+
+describe("venueSeries + holdingGap", () => {
+  const vs = venueSeries(SNAPS, ETH, EXCHANGES, IV);
+  it("one series per venue with fee status", () => {
+    expect(vs.map((v) => v.slug).sort()).toEqual(["aaa", "bbb", "ccc", "ddd"]);
+    expect(vs.find((v) => v.slug === "ddd")!.feeOk).toBe(false);
   });
-  it("respects similar-liquidity ratio", () => expect(realizedForCoin(snaps, "SOL", "long", { maxOiRatio: 2 }).gap).toBeNull());
-  it("headline picks the larger gap side", () => {
-    const h = headline(snaps, ["SOL"]);
-    expect(h).not.toBeNull();
-    expect(h!.gap).toBeGreaterThan(0);
+  it("same $1,000 long, different bill; thin and fee-less venues are skipped with a reason", () => {
+    const g = holdingGap(vs, "ETH", "long", 1000, FROM, TO);
+    expect(g.venues.map((v) => v.slug)).toEqual(["aaa", "bbb"]);
+    expect(g.skipped).toEqual(expect.arrayContaining([{ slug: "ccc", reason: "thin" }, { slug: "ddd", reason: "fee_not_ok" }]));
+    const [a, b] = g.venues;
+    expect(a.settlements).toBe(4); // 00:00, 08:00, 16:00, 00:00
+    expect(a.fees).toBeCloseTo(0.4);
+    expect(a.funding).toBeCloseTo(0.4); // 4 x $0.10
+    expect(b.funding).toBeCloseTo(-0.1 - 0.1 + 0.3 + 0.3); // 00:00, 08:00 at -0.01%; 16:00, 00:00 at +0.03%
+    expect(b.fees).toBeCloseTo(1.0);
+    expect(g.gap).toBeCloseTo(b.total - a.total);
+    expect(g.gapFees).toBeCloseTo(0.6);
+    expect(g.days).toBeCloseTo(1, 3);
+  });
+  it("short side flips the funding sign", () => {
+    const fa = (side: "long" | "short") => holdingGap(vs, "ETH", side, 1000, FROM, TO).venues.find((v) => v.slug === "aaa")!.funding;
+    expect(fa("short")).toBeCloseTo(-fa("long"));
+  });
+  it("unknown interval is skipped, no gap", () => {
+    const g = holdingGap(venueSeries(SNAPS, ETH, EXCHANGES, () => null), "ETH", "long", 1000, FROM, TO);
+    expect(g.venues).toHaveLength(0);
+    expect(g.gap).toBeNull();
+  });
+});
+
+describe("fundingSpread", () => {
+  it("annualised spread between the cheapest and dearest liquid venue", () => {
+    const r = fundingSpread(venueSeries(SNAPS, ETH, EXCHANGES, IV), ETH, FROM, TO)!;
+    expect(r.venues).toBe(2);
+    // aaa: $0.40 per $1000 per day = 0.04%/day = 14.6%/yr ; bbb: $0.40 too -> spread 0
+    expect(r.low.annualPct).toBeCloseTo(14.6, 0);
+    expect(r.spreadPct).toBeCloseTo(r.high.annualPct - r.low.annualPct);
+  });
+  it("needs two liquid venues", () => {
+    const one = SNAPS.map((s) => ({ ...s, venuePairs: { 1027: s.venuePairs[1027].filter((p) => p.ex === "aaa") } }));
+    expect(fundingSpread(venueSeries(one, ETH, EXCHANGES, IV), ETH, FROM, TO)).toBeNull();
+  });
+});
+
+describe("cheapestPersistence", () => {
+  it("counts hours each venue was cheapest for a long and how often it changed", () => {
+    const p = cheapestPersistence(venueSeries(SNAPS, ETH, EXCHANGES, IV), "ETH", "long", FROM - 2 * H, TO);
+    expect(p.hours).toBe(25);
+    expect(p.counts).toEqual([
+      { name: "AAA", hours: 13 },
+      { name: "BBB", hours: 12 },
+    ]);
+    expect(p.changes).toBe(1);
+  });
+});
+
+describe("data issues", () => {
+  it("fee issues", () => {
+    const f = feeIssues([...EXCHANGES, ex("frac", 0.0004, 0.0002), ex("none", null)]);
+    expect(f.notReported.map((x) => x.slug)).toEqual(["ddd"]);
+    expect(f.suspectFraction.map((x) => x.slug)).toEqual(["frac"]);
+    expect(f.missing.map((x) => x.slug)).toEqual(["none"]);
+  });
+  it("missing funding rates by venue", () => {
+    const m = missingFunding([row("aaa", null), row("aaa", 0.0001), row("bbb", null), row("aaa", null)]);
+    expect(m).toMatchObject({ markets: 4, missing: 3 });
+    expect(m.venues[0]).toMatchObject({ slug: "aaa", missing: 2, total: 3 });
+  });
+  it("mis-mapped markets: same symbol and price as the main coin, different id", () => {
+    const rows = [
+      row("aaa", 0, 2e9, 1e9, { base: "DOGE", base_id: 74, price: 0.1 }),
+      row("bbb", 0, 1e9, 1e9, { base: "DOGE", base_id: 74, price: 0.1002 }),
+      row("gate", 0, 1.26e8, 1e9, { base: "DOGE", base_id: 32778, price: 0.0999, pair: "DOGE/USDT" }),
+      row("zzz", 0, 5e7, 1e9, { base: "DOGE", base_id: 55555, price: 4.2 }), // a different coin sharing the ticker
+    ];
+    const m = likelyMismapped(rows);
+    expect(m).toHaveLength(1);
+    expect(m[0]).toMatchObject({ venue: "gate", mappedId: 32778, expectedId: 74, symbol: "DOGE" });
+  });
+  it("median", () => {
+    expect(median([3, 1, 2])).toBe(2);
+    expect(median([1, 2, 3, 4])).toBe(2.5);
+    expect(median([])).toBeNull();
   });
 });
