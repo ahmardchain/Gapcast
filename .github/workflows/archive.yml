@@ -1,0 +1,53 @@
+name: Hourly derivatives archive
+
+# Appends one snapshot of funding, open interest, fees and liquidations (CMC) to
+# data/archive/derivatives/YYYY-MM-DD.jsonl.gz every hour and commits it.
+# The CMC key lives only in the CMC_API_KEY Actions secret.
+# Runs from main (GitHub schedules workflows only on the default branch) and commits to main.
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive
+  cancel-in-progress: false
+
+env:
+  DATA_BRANCH: main
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.DATA_BRANCH }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Archive snapshot
+        env:
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
+        run: |
+          if [ -z "$CMC_API_KEY" ]; then echo "::error::CMC_API_KEY secret is not set"; exit 1; fi
+          npx tsx scripts/archive-derivatives.ts
+      - name: Commit
+        run: |
+          git config user.name "gapcast-archiver"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/archive/derivatives
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "archive: hourly derivatives snapshot $(date -u +%Y-%m-%dT%H:%MZ) (GitHub Actions)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "$DATA_BRANCH" && git push origin "HEAD:$DATA_BRANCH" && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

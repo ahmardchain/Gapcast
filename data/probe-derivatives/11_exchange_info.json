@@ -1,0 +1,688 @@
+{
+ "receipt": {
+  "endpoint": "/v1/exchange/info",
+  "params": {
+   "slug": "binance,bybit,okx"
+  },
+  "url": "https://pro-api.coinmarketcap.com/v1/exchange/info?slug=binance%2Cbybit%2Cokx",
+  "requested_at": "2026-12-04T22:52:15.859Z",
+  "http_status": 200,
+  "error_code": 0,
+  "error_message": null,
+  "credit_count": 1,
+  "elapsed_ms": 104,
+  "attempts": 1
+ },
+ "body": {
+  "data": {
+   "binance": {
+    "id": 270,
+    "name": "Binance",
+    "slug": "binance",
+    "logo": "https://s2.coinmarketcap.com/static/img/exchanges/64x64/270.png",
+    "description": "## What Is Binance?\n\nBinance is the world’s largest cryptocurrency exchange by user count and trading volume, with over $217 billion in daily volume across spot and futures markets as of June 2025. Serving 280+ million of users globally, Binance offers access to 500+ cryptocurrencies and more than 1,500 trading pairs. Beyond trading, Binance has evolved into a comprehensive ecosystem that includes Binance Exchange, Binance Wallet, Binance Earn, Binance Pay, Binance Square, Binance Academy, Binance Research, and more. Whether users are looking to trade, invest, learn, or build, Binance provides a secure and feature-rich platform to do so.\n\n## Who Are the Binance Founders?\n\nBinance was co-founded by Changpeng Zhao (CZ) and Yi He in 2017. CZ, a Chinese-Canadian software developer and former CEO of Binance, brought experience from previous roles at Bloomberg and Blockchain.com. Yi He, also a seasoned entrepreneur, was a co-founder of OKEX and an early executive in the digital-asset space. Since November 2023, the CEO of Binance has been Richard Teng. With over 25 years of experience in the financial services industry, Richard has held senior leadership roles at major global firms, bringing deep expertise in payments, banking, and technology to drive Binance’s continued growth and innovation.\n\n## When Did Binance Launch?\n\nBinance officially launched in June 2017 and rapidly grew into the largest cryptocurrency exchange in the world within just six months.\n\n## Binance Restricted Countries\n\nUnder Binance’s [Terms of Use](https://www.binance.com/en/terms), access to Binance services is restricted in certain jurisdictions, including the United States, Canada (Ontario), Iran, Cuba, Crimea Region, and North Korea. Access may also be limited in jurisdictions where Binance is not authorized to operate, or where regulatory restrictions apply. Always consult Binance's official terms and compliance updates to confirm eligibility in your country.\n\n## How Much Are Binance Fees?\n\nBinance offers a competitive, tiered fee structure for both spot and futures trading. For regular users, spot trading fees start at 0.1% for both maker and taker. Users can receive additional discounts by paying fees in BNB or increasing their trading volume to qualify for VIP levels. Binance also offers zero-fee trading on select BTC and FDUSD spot pairs.\n\nFor the most accurate and up-to-date fee schedule, see the official Binance [Fee Structure page](https://www.binance.com/en/fee/schedule).\n\n## Is It Possible To Use Leverage or Margin Trading on Binance?\n\nYes, Binance offers both margin trading and derivatives with flexible leverage. On Binance Margin, users can trade a wide range of cryptocurrencies with up to 10x leverage, depending on the asset and market conditions. On Binance Futures, users can trade USDT- or coin-margined perpetual contracts with leverage up to 125x on certain pairs. The platform also features cross and isolated margin modes, auto-deleveraging, and a robust risk engine to support advanced strategies.\n\nYou can review the latest margin and leverage rules on the official [Futures Trading Rules page](https://www.binance.com/en/futures/trading-rules/perpetual/leverage-margin).",
+    "notice": "",
+    "countries": [
+     "GLOBAL"
+    ],
+    "fiats": [
+     "EUR",
+     " GBP",
+     " BRL",
+     " AUD",
+     " UAH",
+     " RUB",
+     " TRY",
+     " ZAR",
+     " PLN",
+     " NGN",
+     " RON"
+    ],
+    "urls": {
+     "website": [
+      "https://www.binance.com/"
+     ],
+     "actual": [
+      "https://www.binance.com/?ref=40896146"
+     ],
+     "blog": [
+      "https://www.binance.com/en/blog"
+     ],
+     "chat": [
+      "https://t.me/binanceexchange"
+     ],
+     "fee": [
+      "https://www.binance.com/en/fee/schedule"
+     ],
+     "twitter": [
+      "https://twitter.com/binance"
+     ],
+     "register": [
+      "https://accounts.binance.com/en/register?ref=40896146"
+     ]
+    },
+    "algorithm": null,
+    "type": "",
+    "tags": [
+     {
+      "name": "[Internal] Order book Exchange",
+      "slug": "order-book-exchange",
+      "group": "PROPERTY"
+     },
+     {
+      "name": "[Internal] Auto Order Book Exchange",
+      "slug": "auto-order-book-exchange",
+      "group": "PROPERTY"
+     }
+    ],
+    "walletSourceStatus": 0,
+    "porStatus": 1,
+    "porAuditStatus": 0,
+    "porSwitch": "{\"totalAssetSwitch\":1,\"auditSwitch\":0,\"walletAddressSwitch\":1,\"tokenSwitch\":1}",
+    "alertLink": "",
+    "alertType": 2,
+    "gifLogoTag": 0,
+    "profileCompletionScore": {
+     "hiddenPcs": false,
+     "point": 100,
+     "percentage": 100,
+     "pcsResultUpdateTime": "2026-12-04T01:08:14.217Z",
+     "detailList": [
+      {
+       "item": "name",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "homepageUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "registerUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "dateLaunched",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "description",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "blogUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "chatUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "feeUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "twitterUsername",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "isActive",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "isVerified",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "country",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "fiat",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "makerFee",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "takerFee",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "porWalletLastUpdate",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "onOffRamp",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "porUsdValue",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "annualFeeStatus",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "cmcaStatus",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      }
+     ]
+    },
+    "date_launched": "2017-07-14T00:00:00.000Z",
+    "is_redistributable": 1,
+    "maker_fee": 0.02,
+    "taker_fee": 0.04,
+    "spot_volume_usd": 17188203448.193623,
+    "spot_volume_last_updated": "2026-12-04T22:50:17.099Z",
+    "weekly_visits": 7200882,
+    "is_hidden": 0,
+    "on_ramp_direct_deposit": "ARS, AUD, BRL, CHF, CZK, DKK, EUR, HUF, MXN, PLN, RON, SEK, TRY, UAH, UZS, ZAR",
+    "on_ramp_card_visa_mastercard": "AED, AMD, AUD, AZN, BGN, BHD, BRL, CAD, CHF, COP, CRC, CZK, DKK, DOP, ETB, GBP, GEL, GTQ, HKD, HNL, HUF, IDR, ILS, INR, ISK, JPY, KES, KWD, KYD, KZT, MNT, MXN, NZD, OMR, PAB, PEN, PHP, PLN, PYG, QAR, RON, SAR, SEK, SOS, TJS, TRY, TWD, UGX, USD, UYU, UZS, VND, XAF, ZAR",
+    "on_ramp_google_apple_pay": "AED, AMD, AUD, AZN, BGN, BHD, BRL, CHF, COP, CZK, DKK, EUR, GBP, GEL, HKD, HUF, INR, ISK, KES, KWD, KZT, MXN, NZD, OMR, PEN, PHP, PLN, QAR, RON, SAR, SEK, TRY, TWD, USD, UYU, VND, ZAR",
+    "on_ramp_third_party": "AUD, AZN, BGN, CAD, CHF, COP, CRC, CZK, DOP, GBP, GEL, HKD, HUF, INR, MAD, MXN, NAD, NZD, PEN, PHP, PLN, QAR, RON, SEK, UAH, UYU, VND, ZAR",
+    "on_ramp_p2p": "AMD, ARS, AUD, AZN, BDT, BIF, BND, BOB, BRL, BWP, CAD, CHF, CNY, COP, CZK, DOP, DZD, EGP, ETB, EUR, GBP, GEL, GHS, GMD, HKD, HNL, IDR, INR, IQD, KES, KGS, KHR, KWD, LAK, LKR, LRD, MAD, MDL, MGA, MOP, MXN, MZN, NIO, NPR, PAB, PEN, PGK, PHP, PKR, PLN, PYG, QAR, RWF, SAR, SLE, TJS, TRY, TZS, UAH, UGX, USD, UYU, UZS, VES, VND, XAF, XOF, ZAR, ZMW",
+    "off_ramp_direct_withdrawal": "ARS, AUD, BRL, CHF, CZK, DKK, EUR, HUF, MXN, PLN, RON, SEK, TRY, UAH, UZS, ZAR",
+    "off_ramp_p2p": "AMD, ARS, AUD, AZN, BDT, BIF, BND, BOB, BRL, BWP, CAD, CHF, CNY, COP, CZK, DOP, DZD, EGP, ETB, EUR, GBP, GEL, GHS, GMD, HKD, HNL, IDR, INR, IQD, KES, KGS, KHR, KWD, LAK, LKR, LRD, MAD, MDL, MGA, MOP, MXN, MZN, NIO, NPR, PAB, PEN, PHP, PKR, PLN, PYG, QAR, RWF, SAR, SLE, TJS, TRY, TZS, UAH, UGX, USD, UYU, UZS, VES, VND, XAF, XOF, ZAR, ZMW"
+   },
+   "bybit": {
+    "id": 521,
+    "name": "Bybit",
+    "slug": "bybit",
+    "logo": "https://s2.coinmarketcap.com/static/img/exchanges/64x64/521.png",
+    "description": "## What Is Bybit?\n\nBybit is the world’s second-largest cryptocurrency exchange by trading volume, serving a global community of over 60 million users. Founded in 2018, Bybit is redefining openness in the decentralized world by creating a simpler, open and equal ecosystem for everyone. With a strong focus on Web3, Bybit partners strategically with leading blockchain protocols to provide robust infrastructure and drive on-chain innovation. Renowned for its secure custody, diverse marketplaces, intuitive user experience, and advanced blockchain tools, Bybit bridges the gap between TradFi and DeFi, empowering builders, creators, and enthusiasts to unlock the full potential of Web3. Discover the future of decentralized finance at Bybit.com.\n\nThe platform offers the following products: [Spot](https://coinmarketcap.com/alexandria/glossary/spot), Derivatives (USDT [perpetuals](https://coinmarketcap.com/alexandria/glossary/perpetual-contracts), USDC perps, inverse perps, [futures](https://coinmarketcap.com/alexandria/glossary/futures), USDC [options](https://coinmarketcap.com/alexandria/glossary/options-market), [leveraged tokens](https://coinmarketcap.com/alexandria/glossary/leveraged-tokens)), [NFT](https://coinmarketcap.com/alexandria/glossary/non-fungible-token) marketplace, Bybit Earn, Buy Crypto and Options. \n\n\n## Who Are the Bybit Founders?\n\nIt was established by founder and CEO Ben Zhou. After graduating from The University of Pennsylvania, Zhou returned to China and worked for 7 years at XM, one of the largest forex brokerage companies in China. In 2018, he co-founded the crypto derivatives exchange Bybit.\n\n\n## When Did Bybit Launch?\n\nBybit was launched in March 2018.\n\n\n## Where Is Bybit Located?\n\nThe company is registered in the British Virgin Islands as Bybit Fintech Limited, and is headquartered in Dubai, UAE, under Bybit Fintech FZE.\n\n\n## Bybit Restricted Countries\n\nThe global platform is available to customers worldwide, except for countries with service restrictions such as the United States, the United Kingdom, mainland China, Hong Kong, Singapore, Canada, North Korea, Cuba, Iran, Uzbekistan, Russian-controlled regions of Ukraine (currently including the Crimea, Donetsk, and Luhansk regions), Syria.\n\n\n## What Coins Are Supported on Bybit?\n\nBybit has over 100 crypto tokens listed and over 300 spot trading pairs, including major coins like: [BTC](https://coinmarketcap.com/currencies/bitcoin/), [ETH](https://coinmarketcap.com/currencies/ethereum/), [BIT](https://coinmarketcap.com/currencies/bitdao/), [SOL](https://coinmarketcap.com/currencies/solana/), [APE](https://coinmarketcap.com/currencies/apecoin-ape/), [DYDX](https://coinmarketcap.com/currencies/dydx/), [LTC](https://coinmarketcap.com/currencies/litecoin/), [DOGE](https://coinmarketcap.com/currencies/dogecoin/), [AVAX](https://coinmarketcap.com/currencies/avalanche/), [MATIC](https://coinmarketcap.com/currencies/polygon/), [DOT](https://coinmarketcap.com/currencies/polkadot-new/) and more.\n\n\n## How Much Are Bybit Fees?\n\nBybit charges a tiered fee structure based on a [maker-taker](https://coinmarketcap.com/alexandria/glossary/market-maker-market-taker) model. Tier levels include: non-VIP, VIP 1, VIP 2, VIP 3, Pro 1, Pro 2 and Pro 3. For non-VIP level users, maker and taker fees are 0.10% for spot trading, and 0.06% (taker) and 0.01% (maker) fee for perpetual and futures trading. For Pro 3, spot trading fees are 0.02% (taker) and 0% (maker), and derivatives trading fees are 0.03% (taker) and 0% (maker).\n\n\n## Is It Possible To Use Leverage or Margin Trading on Bybit?\n\nThe exchange also offers trading with up to 100X [leverage](https://coinmarketcap.com/alexandria/glossary/leverage) on crypto derivatives products. Available products include BTC/USD, ETH/USD, XRP/USD, EOS/USD, and more perpetual contracts. Users can use [isolated margin](https://coinmarketcap.com/alexandria/glossary/isolated-margin) and [cross margin](https://coinmarketcap.com/alexandria/glossary/cross-margin) as well. Customers have access to Inverse perpetuals, crypto futures, crypto options and leveraged tokens.",
+    "notice": "",
+    "countries": [],
+    "fiats": [
+     "USD",
+     " EUR",
+     " GBP",
+     " AUD",
+     " CAD",
+     " AED"
+    ],
+    "urls": {
+     "website": [
+      "http://www.bybit.com/"
+     ],
+     "actual": [],
+     "blog": [
+      "https://blog.bybit.com/"
+     ],
+     "chat": [
+      "https://t.me/BybitEnglish"
+     ],
+     "fee": [],
+     "twitter": [
+      "https://twitter.com/Bybit_Official"
+     ],
+     "register": [
+      "https://partner.bybit.com/b/157132"
+     ]
+    },
+    "algorithm": null,
+    "type": "",
+    "tags": [
+     {
+      "name": "[Internal] Order book Exchange",
+      "slug": "order-book-exchange",
+      "group": "PROPERTY"
+     },
+     {
+      "name": "[Internal] Auto Order Book Exchange",
+      "slug": "auto-order-book-exchange",
+      "group": "PROPERTY"
+     }
+    ],
+    "walletSourceStatus": 0,
+    "porStatus": 1,
+    "porAuditStatus": 0,
+    "porSwitch": "{\"totalAssetSwitch\":1,\"auditSwitch\":1,\"walletAddressSwitch\":1,\"tokenSwitch\":1}",
+    "alertLink": "",
+    "alertType": 2,
+    "gifLogoTag": 0,
+    "profileCompletionScore": {
+     "hiddenPcs": false,
+     "point": 80,
+     "percentage": 80,
+     "pcsResultUpdateTime": "2026-12-04T01:08:15.793Z",
+     "detailList": [
+      {
+       "item": "name",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "homepageUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "registerUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "dateLaunched",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "description",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "blogUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "chatUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "feeUrl",
+       "finished": false,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "twitterUsername",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "isActive",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "isVerified",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "country",
+       "finished": false,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "fiat",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "makerFee",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "takerFee",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "porWalletLastUpdate",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "onOffRamp",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "porUsdValue",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "annualFeeStatus",
+       "finished": false,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "cmcaStatus",
+       "finished": false,
+       "point": 5,
+       "percentage": 5
+      }
+     ]
+    },
+    "date_launched": "2018-03-01T00:00:00.000Z",
+    "is_redistributable": 1,
+    "maker_fee": 0.02,
+    "taker_fee": 0.055,
+    "spot_volume_usd": 3870689677.125386,
+    "spot_volume_last_updated": "2026-12-04T22:50:17.099Z",
+    "weekly_visits": 2520101,
+    "is_hidden": 0,
+    "on_ramp_direct_deposit": "BRL, CHF, CZK, EUR, GBP, IDR, MXN, PLN, RON, VND",
+    "on_ramp_card_visa_mastercard": "AED, ARS, AUD, AZN, BDT, BGN, BRL, BYN, CAD, CHF, CLP, COP, CZK, DKK, DOP, DZD, EGP, EUR, GBP, GEL, GHS, HKD, HUF, IDR, ILS, INR, ISK, JOD, JPY, KES, KGS, KWD, KZT, LBP, LKR, MAD, MDL, MKD, MXN, MYR, NGN, NOK, NPR, NZD, OMR, PEN, PHP, PKR, PLN, QAR, RON, RSD, RUB, SAR, SEK, TJS, TRY, TWD, UAH, USD, UYU, VES, VND, ZAR",
+    "on_ramp_google_apple_pay": "",
+    "on_ramp_third_party": "",
+    "on_ramp_p2p": "HKD, MYR, VND, INR, PHP, RUB, UAH, AUD, IDR, NGN, ARS, EUR, PKR, GHS, KES, USD, COP, KZT, JPY, TRY, MXN, KGS, EGP, VES, GBP, BYN, CAD, SAR, BDT, ZAR, BRL, PLN, GEL, LKR, MAD, PEN, AMD, SEK, RON, NPR, DZD, CZK, ILS, MDL, BGN, NOK, CLP, HUF, RSD, LBP, NZD, BSD, KWD, TJS, AZN, KHR, MNT, JOD, TND, MMK, AED, IQD, ETB, XAF, XOF, DOP, BOB",
+    "off_ramp_direct_withdrawal": "BRL, CHF, CZK, EUR, GBP, IDR, MXN, PLN, RON, VND",
+    "off_ramp_p2p": "HKD, MYR, VND, INR, PHP, RUB, UAH, AUD, IDR, NGN, ARS, EUR, PKR, GHS, KES, USD, COP, KZT, JPY, TRY, MXN, KGS, EGP, VES, GBP, BYN, CAD, SAR, BDT, ZAR, BRL, PLN, GEL, LKR, MAD, PEN, AMD, SEK, RON, NPR, DZD, CZK, ILS, MDL, BGN, NOK, CLP, HUF, RSD, LBP, NZD, BSD, KWD, TJS, AZN, KHR, MNT, JOD, TND, MMK, AED, IQD, ETB, XAF, XOF, DOP, BOB"
+   },
+   "okx": {
+    "id": 294,
+    "name": "OKX",
+    "slug": "okx",
+    "logo": "https://s2.coinmarketcap.com/static/img/exchanges/64x64/294.png",
+    "description": "## What Is OKX?\n\nOKX is a global company offering exchange and Web3 services with offices in Hong Kong, Singapore, the UAE, Silicon Valley, and the Bahamas. OKX exchange services are offered by its Seychelles-incorporated and Bahamas-registered entities. OKX offers Web3 services in the United States and has an office in Silicon Valley, but it does not offer exchange services in the United States. The exchange offers basic trading including [spot](https://coinmarketcap.com/alexandria/glossary/spot-trading) and simple [options](https://coinmarketcap.com/alexandria/glossary/options-market), and [derivatives](https://coinmarketcap.com/alexandria/glossary/derivatives-market) including [margin](https://coinmarketcap.com/alexandria/glossary/margin-trading), [futures](https://coinmarketcap.com/alexandria/glossary/futures), [perpetual](https://coinmarketcap.com/alexandria/glossary/perpetual-contracts) swaps and [options](https://coinmarketcap.com/alexandria/article/what-is-options-trading-in-crypto-the-most-important-terms-explained). Other products include: trading bots, block trading, OKX Earn (savings, [stablecoins](https://coinmarketcap.com/alexandria/glossary/stablecoin), [DeFi](https://coinmarketcap.com/alexandria/glossary/defi), [staking](https://coinmarketcap.com/alexandria/article/crypto-staking-guide-2021), ETH 2.0 and more), [crypto loans](https://coinmarketcap.com/alexandria/glossary/crypto-loan) and Jumpstart, the exchange’s [launchpad](https://coinmarketcap.com/alexandria/article/the-best-ieo-launchpads).\n\nOKX wallet claims to be the “portal to [Web3](https://coinmarketcap.com/alexandria/glossary/web-3-0),” offering a crypto [hot wallet](https://coinmarketcap.com/alexandria/glossary/hot-wallet), [decentralized exchange](https://coinmarketcap.com/alexandria/glossary/decentralized-exchange-dex) (DEX), a [NFT](https://coinmarketcap.com/alexandria/glossary/non-fungible-token) marketplace and [decentralized applications](https://coinmarketcap.com/alexandria/glossary/decentralized-applications-dapps) (DApps). The wallet supports over 30 networks, including major blockchains like [Bitcoin](https://coinmarketcap.com/currencies/bitcoin/), [Ethereum](https://coinmarketcap.com/currencies/ethereum/), [BNB Chain](https://coinmarketcap.com/currencies/bnb/), [Solana](https://coinmarketcap.com/currencies/solana/), [Polygon](https://coinmarketcap.com/currencies/polygon/), [Avalanche](https://coinmarketcap.com/currencies/avalanche/), [Fantom](https://coinmarketcap.com/currencies/fantom/) and more. \n\nOKX also has its own native blockchain — X Layer and native token — [OKB](https://coinmarketcap.com/currencies/okb/), which allows builders and projects to deploy DApps and developers to use infrastructure like OKX [Oracle](https://coinmarketcap.com/alexandria/glossary/oracles) and more. \n\nIn January 2022, OKEx was rebranded as OKX,  with a new branding and roadmap.\n\n\n## Who Are the OKX Founders?\n\nOKX (formerly OKEx) is owned by OK Group. \n\nThe company was founded by Mingxing \"Star\" Xu back in 2013 in China. Xu is a Chinese entrepreneur. He holds a Bachelor's degree in Applied Physics from the University of Science and Technology Beijing. Star Xu is CEO of OK Group.\n\nThe present CEO of OKX is Star Xu.\n\n\n## When Did OKX Launch?\n\nThe exchange, formerly known as OKEX, was launched in 2017.\n\n\n## OKX Restricted Countries\n\nThe project is supported in over 200 countries. However, residents of the United States don’t have access to the platform's services.\n\n\n## What Coins Are Supported on OKX?\n\nThe exchange lists over 350 cryptocurrencies and supports more than 500 trading pairs. The platform lists major tokens including [BTC](https://coinmarketcap.com/currencies/bitcoin/), [ETH](https://coinmarketcap.com/currencies/ethereum/), [OKB](https://coinmarketcap.com/currencies/okb/), [AAVE](https://coinmarketcap.com/currencies/aave/), [SOL](https://coinmarketcap.com/currencies/solana/), [MATIC](https://coinmarketcap.com/currencies/polygon/), [XRP](https://coinmarketcap.com/currencies/xrp/), [DOGE](https://coinmarketcap.com/currencies/dogecoin/), [SHIB](https://coinmarketcap.com/currencies/shiba-inu/), and [DOT](https://coinmarketcap.com/currencies/polkadot-new/).\n\n\n## How Much Are OKX Fees?\n\nThe fee structure is based on [market taker and maker](https://coinmarketcap.com/alexandria/glossary/market-maker-market-taker) model. Trading fees on the platform start at 0.10% and decrease as trading volume increases. For regular users, fees depend on the number of OKB (native currency) in the OKX ecosystem, while for advanced users, fees are based on their 30-day trading volumes.\n\n\n## Is It Possible To Use Leverage or Margin Trading on OKX?\n\nOKX offers margin trading with [leverage](https://coinmarketcap.com/alexandria/glossary/leverage) up to 10X. For derivatives, OKX also offers futures trading and perpetual swaps with up to 125X leverage. Traders can also leverage through crypto options, including BTC, ETH and more.",
+    "notice": "",
+    "countries": [
+     "SC"
+    ],
+    "fiats": [
+     "AED",
+     " ARS",
+     " AUD",
+     " AZN",
+     " BRL",
+     " CAD",
+     " CHF",
+     " CLP",
+     " COP",
+     " CZK",
+     " EGP",
+     " EUR",
+     " GBP",
+     " GHS",
+     " HKD",
+     " HRK",
+     " HUF",
+     "IDR",
+     "ILS",
+     "INR",
+     "ISK",
+     "JPY",
+     "KES",
+     "KRW",
+     "KZT",
+     "MXN",
+     "NGN",
+     "NOK",
+     "NZD",
+     "PEN",
+     "PHP",
+     "PLN",
+     "RON",
+     "RUB",
+     "SAR",
+     "SEK",
+     "SGD",
+     "THB",
+     "TRY",
+     "TWD",
+     "UAH",
+     "UGX",
+     "USD",
+     "UYU",
+     "VND",
+     "ZAR"
+    ],
+    "urls": {
+     "website": [
+      "https://www.okx.com/"
+     ],
+     "actual": [],
+     "blog": [
+      "https://www.okx.com/learn"
+     ],
+     "chat": [
+      "https://www.okx.com/community"
+     ],
+     "fee": [
+      "https://www.okx.com/fees"
+     ],
+     "twitter": [
+      "https://twitter.com/OKX"
+     ],
+     "register": [
+      "https://www.okx.com/account/register?channelid=35427002"
+     ]
+    },
+    "algorithm": null,
+    "type": "",
+    "tags": [
+     {
+      "name": "Centralized Exchange (CEX) Token",
+      "slug": "centralized-exchange",
+      "group": "PROPERTY"
+     },
+     {
+      "name": "[Internal] Order book Exchange",
+      "slug": "order-book-exchange",
+      "group": "PROPERTY"
+     },
+     {
+      "name": "[Internal] Auto Order Book Exchange",
+      "slug": "auto-order-book-exchange",
+      "group": "PROPERTY"
+     }
+    ],
+    "walletSourceStatus": 0,
+    "porStatus": 1,
+    "porAuditStatus": 0,
+    "porSwitch": "{\"totalAssetSwitch\":1,\"auditSwitch\":1,\"walletAddressSwitch\":1,\"tokenSwitch\":1}",
+    "alertLink": "",
+    "alertType": 2,
+    "gifLogoTag": 0,
+    "profileCompletionScore": {
+     "hiddenPcs": false,
+     "point": 90,
+     "percentage": 90,
+     "pcsResultUpdateTime": "2026-12-04T01:08:14.354Z",
+     "detailList": [
+      {
+       "item": "name",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "homepageUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "registerUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "dateLaunched",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "description",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "blogUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "chatUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "feeUrl",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "twitterUsername",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "isActive",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "isVerified",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "country",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "fiat",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "makerFee",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "takerFee",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "porWalletLastUpdate",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "onOffRamp",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "porUsdValue",
+       "finished": true,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "annualFeeStatus",
+       "finished": false,
+       "point": 5,
+       "percentage": 5
+      },
+      {
+       "item": "cmcaStatus",
+       "finished": false,
+       "point": 5,
+       "percentage": 5
+      }
+     ]
+    },
+    "date_launched": "2017-01-03T00:00:00.000Z",
+    "is_redistributable": 1,
+    "maker_fee": 0.02,
+    "taker_fee": 0.05,
+    "spot_volume_usd": 4577928768.658532,
+    "spot_volume_last_updated": "2026-12-04T22:50:17.099Z",
+    "weekly_visits": 1935514,
+    "is_hidden": 0,
+    "on_ramp_direct_deposit": "",
+    "on_ramp_card_visa_mastercard": "EUR, BRL, AUD, AED, SGD, USD",
+    "on_ramp_google_apple_pay": "",
+    "on_ramp_third_party": "",
+    "on_ramp_p2p": "",
+    "off_ramp_direct_withdrawal": "",
+    "off_ramp_p2p": ""
+   }
+  },
+  "status": {
+   "timestamp": "2026-12-04T22:52:15.943Z",
+   "error_code": 0,
+   "error_message": null,
+   "elapsed": 7,
+   "credit_count": 1,
+   "notice": null
+  }
+ }
+}

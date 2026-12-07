@@ -1,0 +1,41 @@
+{
+ "receipt": {
+  "endpoint": "/v5/derivatives/liquidations/quotes/latest",
+  "params": {},
+  "url": "https://pro-api.coinmarketcap.com/v5/derivatives/liquidations/quotes/latest",
+  "requested_at": "2026-12-04T22:52:15.377Z",
+  "http_status": 200,
+  "error_code": 0,
+  "error_message": null,
+  "credit_count": 1,
+  "elapsed_ms": 99,
+  "attempts": 1
+ },
+ "body": {
+  "data": {
+   "quotes": [
+    {
+     "symbol": "USD",
+     "crypto_id": 2781,
+     "total_liquidations_1h": 1272465200.9672372,
+     "long_liquidations_1h": 1156356275.7547827,
+     "short_liquidations_1h": 116108925.21245459,
+     "total_liquidations_4h": 1979323861.64924,
+     "long_liquidations_4h": 1820666389.1999297,
+     "short_liquidations_4h": 158657472.44931033,
+     "total_liquidations_24h": 2813231954.226288,
+     "long_liquidations_24h": 2471204602.723253,
+     "short_liquidations_24h": 342027351.5030347,
+     "last_updated": "2026-12-04T22:49:00.000Z"
+    }
+   ]
+  },
+  "status": {
+   "timestamp": "2026-12-04T22:52:15.454Z",
+   "error_code": "0",
+   "error_message": "",
+   "elapsed": 2,
+   "credit_count": 1
+  }
+ }
+}
