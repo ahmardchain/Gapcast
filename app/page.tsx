@@ -2,7 +2,8 @@ import Link from "next/link";
 import { catalog, seriesFor } from "@/lib/derived";
 import { buildBill, crowdedSide, type Exclusion, type Side, type VenueCost } from "@/lib/cost";
 import { age, compactUsd, holdLabel, pct, usd } from "@/lib/format";
-import { liveInputs, resolveLive, type Coin, type LiveInputs } from "@/lib/live";
+import { longShare } from "@/lib/context";
+import { contextInputs, liveInputs, resolveLive, type Coin, type LiveInputs } from "@/lib/live";
 import { Sparkline, ReceiptLine } from "./components";
 
 export const dynamic = "force-dynamic";
@@ -56,7 +57,10 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
       : `No archived funding history for ${coin?.label ?? q} yet: we record every perp on the ranked venues each hour, and this coin isn't among them`;
 
   if (!coin || !live) return <NoCoin q={q} res={res} side={side} size={size} holdHours={holdHours} fee={fee} suggestions={suggestions} />;
+  const ctx = await contextInputs(coin, bill.ranked.map((c) => c.market.exchangeSlug));
   const liq = live.liq;
+  const mkt = ctx.marketLiq;
+  const mktLong24 = mkt ? longShare(mkt.long24h, mkt.short24h) : null;
   const crowd = liq ? crowdedSide({ long: liq.long24h, short: liq.short24h }, "24h", coin.label) : null;
   const crowd1h = liq ? crowdedSide({ long: liq.long1h, short: liq.short1h }, "1h", coin.label) : null;
   const fundingVsFees = bill.ranked.filter((c) => Math.abs(c.funding!) > c.fees!).length;
@@ -104,10 +108,22 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
         <button className="go wide" type="submit">
           Show the bill
         </button>
-        <p className="hint">Leave the fee empty to use each exchange&apos;s base taker fee as reported to CMC. If you pay a VIP or discounted rate, enter it — it then applies to every venue.</p>
+        <p className="hint">Leave the fee empty to use each exchange&apos;s base taker fee as reported to CMC. If you pay a VIP or discounted rate, enter it — it then applies to every venue. Each venue links to its own fee schedule.</p>
       </form>
 
-      {live.errors.map((e) => (
+      <div className="coinbar">
+        {ctx.logo && <img src={ctx.logo} alt="" width={28} height={28} />}
+        <b>{coin.name}</b> <span className="dim">{coin.label}</span>
+        {ctx.spot && (
+          <a className="r" href={`#r-${ctx.calls.spot.id}`}>
+            {usd(ctx.spot.price, ctx.spot.price < 1 ? 4 : 2)}
+          </a>
+        )}
+        {ctx.spot?.change24hPct != null && <span className={ctx.spot.change24hPct < 0 ? "bad" : "good"}>{ctx.spot.change24hPct >= 0 ? "+" : ""}{ctx.spot.change24hPct.toFixed(2)}% 24h</span>}
+        <span className="dim small">CMC id {coin.id}</span>
+      </div>
+
+      {[...live.errors, ...ctx.errors].map((e) => (
         <div className="alert err" key={e.what}>
           CoinMarketCap request for {e.what} failed: HTTP {e.call.receipt.http_status}
           {e.call.receipt.error_code ? `, error ${e.call.receipt.error_code}` : ""}
@@ -144,6 +160,16 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
             ? `${crowd1h.side && crowd1h.side !== crowd.side ? "The last hour went the other way" : "Last hour"}: ${crowd1h.sentence.replace(/^[^:]+: /, "")}`
             : ""}{" "}
           {crowd.side === side ? `You're opening a ${side} into that.` : ""} <a href={`#r-${live.calls.liq.id}`} className="r">source</a>
+          {mktLong24 != null && (
+            <>
+              {" "}
+              Market-wide, {(mktLong24 * 100).toFixed(0)}% of the last 24h&apos;s {compactUsd(mkt!.long24h + mkt!.short24h)} of liquidations were longs
+              {crowd.longShare != null && Math.abs(mktLong24 - crowd.longShare) < 0.1 ? ", so this is the whole market, not just " + coin.label : ""}.{" "}
+              <a href={`#r-${ctx.calls.marketLiq.id}`} className="r">
+                source
+              </a>
+            </>
+          )}
         </div>
       )}
 
@@ -167,9 +193,18 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
           <div key={c.market.exchangeSlug} className={`vrow ${i === 0 ? "best" : i === bill.ranked.length - 1 ? "worst" : ""}`}>
             <div className="rank">{i + 1}</div>
             <div className="name">
+              {ctx.venues[c.market.exchangeSlug]?.logo && <img className="vlogo" src={ctx.venues[c.market.exchangeSlug].logo!} alt="" width={18} height={18} />}
               {c.market.exchangeName}
               <small>
                 {c.market.pair} · OI {compactUsd(c.market.oiUsd)} · {age(c.ageMinutes)}
+                {ctx.venues[c.market.exchangeSlug]?.feeUrl && (
+                  <>
+                    {" · "}
+                    <a href={ctx.venues[c.market.exchangeSlug].feeUrl!} target="_blank" rel="noreferrer nofollow">
+                      fee schedule
+                    </a>
+                  </>
+                )}
               </small>
             </div>
             <div className="num">
@@ -302,6 +337,10 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
         <ReceiptLine call={live.calls.pairs} label="Perp markets + funding rates" />
         <ReceiptLine call={live.calls.exchanges} label="Exchange fees + open interest" />
         <ReceiptLine call={live.calls.liq} label="Liquidations" />
+        <ReceiptLine call={ctx.calls.marketLiq} label="Market-wide liquidations" />
+        <ReceiptLine call={ctx.calls.spot} label="Spot price" />
+        <ReceiptLine call={ctx.calls.logo} label="Coin info (logo)" />
+        {ctx.calls.venues && <ReceiptLine call={ctx.calls.venues} label="Exchange info (logos, fee-schedule links)" />}
         {res.calls.map((c) => (
           <ReceiptLine key={c.id} call={c} label="Coin lookup (0 credits)" />
         ))}

@@ -9,6 +9,7 @@ import { createClient, curlFor, type CmcResult, type Params, type Receipt } from
 import { perpIds } from "./derived";
 import { ALIASES, normalizeQuery, resolveCoin, type MapRow } from "./resolve";
 import { onePerExchange, type VenueMarket } from "./cost";
+import { parseCoinLogo, parseExchangeInfo, parseMarketLiq, parseQuote, type MarketLiq, type SpotQuote, type VenueInfo } from "./context";
 import { exchangeRowFromCmc, pairRowFromCmc, toVenueMarkets } from "./markets";
 
 export const TTL_MS = 60_000;
@@ -37,6 +38,10 @@ export const ALLOWED = new Set([
   "/v5/derivatives/liquidations/cryptocurrency/list/latest",
   "/v1/key/info",
   "/v1/cryptocurrency/map",
+  "/v1/exchange/info",
+  "/v2/cryptocurrency/quotes/latest",
+  "/v2/cryptocurrency/info",
+  "/v5/derivatives/liquidations/quotes/latest",
 ]);
 
 export const DAY_MS = 24 * 3_600_000;
@@ -152,6 +157,42 @@ export async function liveInputs(coin: Coin): Promise<LiveInputs> {
         }
       : null,
     calls: { pairs: pairs.call, exchanges: exchanges.call, liq: liq.call },
+    errors,
+  };
+}
+
+export interface ContextInputs {
+  venues: Record<string, VenueInfo>;
+  spot: SpotQuote | null;
+  logo: string | null;
+  marketLiq: MarketLiq | null;
+  calls: { venues: Call | null; spot: Call; logo: Call; marketLiq: Call };
+  errors: { what: string; call: Call }[];
+}
+
+/**
+ * Context around the bill: each ranked venue's logo and own fee-schedule page (for VIP rates CMC
+ * doesn't carry), the coin's spot price and logo, and market-wide liquidations to tell a crowded
+ * coin from a market-wide flush. One credit each; venue and coin info cached 24h.
+ */
+export async function contextInputs(coin: Coin, venueSlugs: string[]): Promise<ContextInputs> {
+  const slugs = [...new Set(venueSlugs)].sort();
+  const [venues, spot, logo, marketLiq] = await Promise.all([
+    slugs.length ? cmcGet("/v1/exchange/info", { slug: slugs.join(",") }, DAY_MS) : Promise.resolve(null),
+    cmcGet("/v2/cryptocurrency/quotes/latest", { id: coin.id }),
+    cmcGet("/v2/cryptocurrency/info", { id: coin.id }, DAY_MS),
+    cmcGet("/v5/derivatives/liquidations/quotes/latest", {}),
+  ]);
+  const errors: ContextInputs["errors"] = [];
+  if (venues && !venues.r.ok) errors.push({ what: "exchange info (fee-schedule links)", call: venues.call });
+  if (!spot.r.ok) errors.push({ what: "spot price", call: spot.call });
+  if (!marketLiq.r.ok) errors.push({ what: "market-wide liquidations", call: marketLiq.call });
+  return {
+    venues: venues?.r.ok ? parseExchangeInfo(venues.r.data) : {},
+    spot: spot.r.ok ? parseQuote(spot.r.data, coin.id) : null,
+    logo: logo.r.ok ? parseCoinLogo(logo.r.data, coin.id) : null,
+    marketLiq: marketLiq.r.ok ? parseMarketLiq(marketLiq.r.data) : null,
+    calls: { venues: venues?.call ?? null, spot: spot.call, logo: logo.call, marketLiq: marketLiq.call },
     errors,
   };
 }
