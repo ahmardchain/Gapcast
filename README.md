@@ -97,8 +97,17 @@ total    = fees + funding                               (negative = you are paid
 
 The calculator projects funding **if the current rate holds** for the whole hold time. The findings don't project; they replay what each venue actually charged at each settlement.
 
-**Worked example** (from the live page on 2026-12-07, $1,000 SOL long, 7 days = 168 hours): Bybit's rate was −0.0101% per 8h and its base taker fee 0.055%.
-Fees = 1,000 × 0.055% × 2 = **$1.10**. Funding = 1,000 × −0.000101 × 168 ÷ 8 = **−$2.13** (longs are paid). Total = **−$1.03**, i.e. $1.03 paid to you. HTX on the same position: **$3.30**. Gap: **$4.33**.
+<!-- example:start -->
+**Worked example**: the [calculator screenshot](docs/screenshots/calculator-desktop.png), taken 2026-12-07 02:51:57 UTC ($1,000 SOL long, 7 days = 168 hours; CMC data requested 2026-12-07 02:51:16 UTC). Inputs and receipts: [docs/screenshots/calculator-desktop.json](docs/screenshots/calculator-desktop.json).
+
+**MEXC** (SOL/USDT): CMC funding_rate −0.000052 per 8h (shown as −0.0052%), base taker fee 0.02%.  
+Fees = 1,000 × 0.02% × 2 = **$0.40**. Funding = 1,000 × −0.000052 × 168 ÷ 8 = −1.092 ≈ **−$1.09** (longs are paid). Total = 0.4 + (−1.092) = −0.692 ≈ **−$0.69**, i.e. $0.69 paid to you.
+
+**HTX** (SOL/USDT): CMC funding_rate 0.0001 per 8h (shown as 0.01%), base taker fee 0.06%.  
+Fees = 1,000 × 0.06% × 2 = **$1.20**. Funding = 1,000 × 0.0001 × 168 ÷ 8 = 2.1 ≈ **$2.10** (longs pay). Total = 1.2 + (2.1) = 3.3 ≈ **$3.30**.
+
+Gap = 3.3 − (−0.692) = 3.992 ≈ **$3.99**. The page's verdict line: “$1,000 SOL long, 7 days: holding it on HTX costs $3.99 more than on MEXC.”
+<!-- example:end -->
 
 A venue is **ranked** when it has a funding rate, an interval we can verify, a fee reported as a percent and at least $1M open interest (top 15 by open interest). Others are listed under *thin liquidity* or *not ranked* with the reason in plain words. Enter your own taker fee to apply a VIP rate to every venue. The math is in [`lib/cost.ts`](lib/cost.ts) ([tests](tests/cost.test.ts)).
 

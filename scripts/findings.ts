@@ -9,7 +9,7 @@
  * (what /findings and the README show) and data/findings/headline-settlements.json (every
  * settlement behind the headline number).
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { archiveFiles, loadSnapshots, readLines, type Snapshot } from "../lib/archive";
 import {
@@ -18,7 +18,7 @@ import {
 } from "../lib/findings";
 import { intervalMix } from "../lib/intervals";
 import type { PairRow } from "../lib/markets";
-import { renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, SUB_END, SUB_START } from "../lib/readmeBlock";
+import { EX_END, EX_START, renderBlock, renderExample, renderSubmissionBlock, replaceBetween, replaceBlock, SUB_END, SUB_START } from "../lib/readmeBlock";
 import { INTERVALS } from "../lib/venues";
 
 const OUT = join(process.cwd(), "data", "findings");
@@ -168,7 +168,10 @@ console.log(`issues: fees 0/0 ${dataIssues.fees.notReported.length}/${dataIssues
 // README "What it found" block, rendered from the same file
 const readmePath = join(process.cwd(), "README.md");
 const readme = readFileSync(readmePath, "utf8");
-const next = replaceBlock(readme, renderBlock(JSON.parse(JSON.stringify(findings))));
+let next = replaceBlock(readme, renderBlock(JSON.parse(JSON.stringify(findings))));
+// worked example, from the inputs saved with docs/screenshots/calculator-desktop.png
+const examplePath = join(process.cwd(), "docs", "screenshots", "calculator-desktop.json");
+if (next != null && existsSync(examplePath)) next = replaceBetween(next, renderExample(JSON.parse(readFileSync(examplePath, "utf8"))), EX_START, EX_END) ?? next;
 if (next == null) console.log("README has no findings markers; not updated");
 else if (next !== readme) {
   writeFileSync(readmePath, next);

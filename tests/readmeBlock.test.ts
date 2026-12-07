@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { END, gapClaim, headlineDollars, headlineQuote, headlineSentence, renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, START, SUB_END, SUB_START } from "../lib/readmeBlock";
+import { END, EX_END, EX_START, exampleLeg, gapClaim, renderExample, headlineDollars, headlineQuote, headlineSentence, renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, START, SUB_END, SUB_START } from "../lib/readmeBlock";
 
 const f = JSON.parse(readFileSync("data/findings/findings.json", "utf8"));
 
@@ -44,5 +44,24 @@ describe("README findings block", () => {
   it("the committed README quotes findings.json", () => {
     const q = headlineQuote(f);
     if (q) expect(readFileSync("README.md", "utf8")).toContain(q);
+  });
+  it("worked example: exact arithmetic reproduces what the screenshot's page showed", () => {
+    const ex = JSON.parse(readFileSync("docs/screenshots/calculator-desktop.json", "utf8"));
+    const money = (x: number) => (x < 0 ? "−$" : "$") + Math.abs(x).toFixed(2);
+    for (const leg of [ex.cheapest, ex.priciest]) {
+      const c = exampleLeg(leg, ex.position);
+      expect(money(c.fees)).toBe(leg.shown.fees);
+      expect(money(c.funding)).toBe(leg.shown.funding);
+      expect(money(c.total)).toBe(leg.shown.total);
+    }
+    const gap = exampleLeg(ex.priciest, ex.position).total - exampleLeg(ex.cheapest, ex.position).total;
+    expect(ex.verdict).toContain(`$${gap.toFixed(2)} more`);
+    expect(ex.verdict).toContain(ex.priciest.name);
+    expect(ex.verdict).toContain(ex.cheapest.name);
+  });
+  it("the committed README worked example matches calculator-desktop.json", () => {
+    const ex = JSON.parse(readFileSync("docs/screenshots/calculator-desktop.json", "utf8"));
+    const readme = readFileSync("README.md", "utf8");
+    expect(replaceBetween(readme, renderExample(ex), EX_START, EX_END)).toBe(readme);
   });
 });

@@ -190,3 +190,48 @@ export function replaceBetween(text: string, block: string, start: string, end: 
   if (a < 0 || b < a) return null;
   return text.slice(0, a) + block + text.slice(b + end.length);
 }
+
+export const EX_START = "<!-- example:start -->";
+export const EX_END = "<!-- example:end -->";
+
+/** Exact cost of one leg of the worked example, from CMC's unrounded inputs (same formula as lib/cost.ts). */
+export function exampleLeg(leg: any, pos: { size_usd: number; hold_hours: number; side: string }) {
+  const sign = pos.side === "long" ? 1 : -1;
+  const fees = pos.size_usd * (leg.taker_fee_pct / 100) * 2;
+  const funding = sign * pos.size_usd * leg.funding_rate * (pos.hold_hours / leg.interval_h);
+  return { fees, funding, total: fees + funding };
+}
+
+const num = (x: number) => (x < 0 ? "−" : "") + Number(Math.abs(x).toFixed(10)).toString();
+const money = (x: number) => (x < 0 ? "−$" : "$") + Math.abs(x).toFixed(2);
+const r6 = (x: number) => Math.round(x * 1e6) / 1e6;
+
+/** The README "Worked example", rendered from docs/screenshots/calculator-desktop.json (saved with the screenshot). */
+export function renderExample(ex: any): string {
+  const p = ex.position;
+  const size = p.size_usd.toLocaleString("en-US");
+  const line = (l: any) => {
+    const c = exampleLeg(l, p);
+    const paid = p.side === "long" ? (c.funding < 0 ? " (longs are paid)" : " (longs pay)") : c.funding < 0 ? " (shorts are paid)" : " (shorts pay)";
+    return (
+      `**${l.name}** (${l.pair}): CMC funding_rate ${num(l.funding_rate)} per ${l.interval_h}h (shown as ${num(l.funding_rate * 100)}%), base taker fee ${l.taker_fee_pct}%.  \n` +
+      `Fees = ${size} × ${l.taker_fee_pct}% × 2 = **${money(c.fees)}**. ` +
+      `Funding = ${size} × ${num(l.funding_rate)} × ${p.hold_hours} ÷ ${l.interval_h} = ${num(r6(c.funding))} ≈ **${money(c.funding)}**${paid}. ` +
+      `Total = ${num(r6(c.fees))} + (${num(r6(c.funding))}) = ${num(r6(c.total))} ≈ **${money(c.total)}**${c.total < 0 ? `, i.e. ${money(-c.total)} paid to you` : ""}.`
+    );
+  };
+  const lo = exampleLeg(ex.cheapest, p), hi = exampleLeg(ex.priciest, p);
+  const gap = hi.total - lo.total;
+  const t = (s: string) => s.slice(0, 19).replace("T", " ") + " UTC";
+  return [
+    EX_START,
+    `**Worked example**: the [calculator screenshot](docs/screenshots/calculator-desktop.png), taken ${t(ex.taken_at)} ($${size} ${p.coin} ${p.side}, ${p.hold_hours / 24} days = ${p.hold_hours} hours; CMC data requested ${t(ex.receipts.pairs.requested_at)}). Inputs and receipts: [docs/screenshots/calculator-desktop.json](docs/screenshots/calculator-desktop.json).`,
+    "",
+    line(ex.cheapest),
+    "",
+    line(ex.priciest),
+    "",
+    `Gap = ${num(r6(hi.total))} − (${num(r6(lo.total))}) = ${num(r6(gap))} ≈ **${money(gap)}**. The page's verdict line: “${ex.verdict}”`,
+    EX_END,
+  ].join("\n");
+}
