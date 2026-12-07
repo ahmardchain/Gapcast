@@ -1,0 +1,52 @@
+{
+ "checked_at": "2026-12-07T02:56:11.821Z",
+ "note": "credit_count is CMC's own status.credit_count for each call. usage = /v1/key/info credits_used before the map calls and 20 s after.",
+ "calls": [
+  {
+   "endpoint": "/v1/key/info",
+   "params": {},
+   "http_status": 200,
+   "credit_count": 0,
+   "requested_at": "2026-12-07T02:55:50.356Z"
+  },
+  {
+   "endpoint": "/v1/cryptocurrency/map",
+   "params": {
+    "symbol": "BTC"
+   },
+   "http_status": 200,
+   "credit_count": 0,
+   "requested_at": "2026-12-07T02:55:50.930Z"
+  },
+  {
+   "endpoint": "/v1/cryptocurrency/map",
+   "params": {
+    "listing_status": "active",
+    "start": "1",
+    "limit": "5000"
+   },
+   "http_status": 200,
+   "credit_count": 0,
+   "requested_at": "2026-12-07T02:55:51.037Z"
+  },
+  {
+   "endpoint": "/v1/key/info",
+   "params": {},
+   "http_status": 200,
+   "credit_count": 0,
+   "requested_at": "2026-12-07T02:56:11.585Z"
+  }
+ ],
+ "usage_before": {
+  "day": 461,
+  "month": 1521
+ },
+ "usage_after": {
+  "day": 461,
+  "month": 1521
+ },
+ "credits": {
+  "/v1/cryptocurrency/map": 0,
+  "/v1/key/info": 0
+ }
+}

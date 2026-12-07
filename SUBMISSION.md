@@ -52,7 +52,7 @@ Every number links to its receipt: endpoint, params, time, credits and a SHA-256
 | `/v1/exchange/info` | venue logos and fee-schedule links |
 | `/v1/key/info` | live credit usage on /receipts |
 
-The hourly archive costs 57 credits a run, about 42,400 a month: 9.4% of the 450,000-credit plan.
+<!-- budget:start -->The hourly archive costs 57 credits a run (summed from its receipts), about 41,600 a month: 9.3% of the 450,000-credit plan.<!-- budget:end -->
 
 ## How it's built
 

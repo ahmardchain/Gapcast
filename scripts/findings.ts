@@ -18,11 +18,14 @@ import {
 } from "../lib/findings";
 import { intervalMix } from "../lib/intervals";
 import type { PairRow } from "../lib/markets";
-import { EX_END, EX_START, renderBlock, renderExample, renderVerdict, V_END, V_START, renderSubmissionBlock, replaceBetween, replaceBlock, SUB_END, SUB_START } from "../lib/readmeBlock";
+import { B_END, B_START, EX_END, EX_START, renderBlock, renderBudget, renderBudgetShort, renderExample, renderVerdict, V_END, V_START, renderSubmissionBlock, replaceBetween, replaceBlock, SUB_END, SUB_START } from "../lib/readmeBlock";
 import { INTERVALS } from "../lib/venues";
 
 const OUT = join(process.cwd(), "data", "findings");
 const SIZE = 1000;
+const MAX_GAP_MIN = 70; // readings further apart than this break the gap-free stretch
+const PLAN_CREDITS = 450_000; // monthly credits on the hackathon plan
+const RUNS_PER_MONTH = 24 * 30.4375; // hourly
 const SPREAD_THRESHOLD_PCT = 10; // "% a year" threshold for finding 2, fixed before looking at the data
 const FEATURED = [
   { id: 1, symbol: "BTC" },
@@ -37,7 +40,7 @@ const t = (s: Snapshot) => Date.parse(s.run);
 
 // longest gap-free stretch at the end of the archive (readings at most 70 minutes apart)
 let contIdx = snaps.length - 1;
-while (contIdx > 0 && t(snaps[contIdx]) - t(snaps[contIdx - 1]) <= 70 * 60_000) contIdx--;
+while (contIdx > 0 && t(snaps[contIdx]) - t(snaps[contIdx - 1]) <= MAX_GAP_MIN * 60_000) contIdx--;
 const contFrom = t(snaps[contIdx]);
 const to = t(last);
 const venueFromIdx = snaps.findIndex((s) => Object.keys(s.venuePairs).length > 0);
@@ -71,7 +74,9 @@ const latestFile = archiveFiles().at(-1)!;
 const fullLatest = readLines(latestFile).filter((d) => d.run === last.run && d.ok);
 const latestRows: PairRow[] = fullLatest.filter((d) => d.kind === "pairs" || d.kind === "venue_pairs").flatMap((d) => d.pairs);
 const venueRows: PairRow[] = fullLatest.filter((d) => d.kind === "venue_pairs").flatMap((d) => d.pairs);
-const validationFile = readdirSync(join(process.cwd(), "data", "validation")).filter((f) => f.endsWith(".json")).sort().at(-1)!;
+const validationFile = readdirSync(join(process.cwd(), "data", "validation")).filter((f) => f.startsWith("funding-check-") && f.endsWith(".json")).sort().at(-1)!;
+const creditFile = readdirSync(join(process.cwd(), "data", "validation")).filter((f) => f.startsWith("credit-check-") && f.endsWith(".json")).sort().at(-1);
+const creditCheck = creditFile ? JSON.parse(readFileSync(join(process.cwd(), "data", "validation", creditFile), "utf8")) : null;
 const validation = JSON.parse(readFileSync(join(process.cwd(), "data", "validation", validationFile), "utf8"));
 const mix = intervalMix(INTERVALS);
 const mixTotals = Object.values(mix).reduce(
@@ -83,6 +88,10 @@ const mixTotals = Object.values(mix).reduce(
 );
 const contracts = Object.values(mixTotals).reduce((a, b) => a + b, 0);
 const liqExchange = fullLatest.find((d) => d.kind === "liq_exchange");
+// credits of the latest archive run, from CMC's credit_count on each receipt
+const creditsByKind: Record<string, number> = {};
+for (const d of readLines(latestFile).filter((d) => d.run === last.run)) creditsByKind[d.kind] = (creditsByKind[d.kind] ?? 0) + (d.receipt?.credit_count ?? 0);
+const creditsPerRun = Object.values(creditsByKind).reduce((a, b) => a + b, 0);
 
 const dataIssues = {
   snapshot: last.run,
@@ -110,9 +119,19 @@ mkdirSync(OUT, { recursive: true });
 const findings = {
   generated_at: new Date().toISOString(),
   inputs: {
-    archive: { files: archiveFiles().map((f) => f.replace(process.cwd() + "/", "")), snapshots: snaps.length, first_run: snaps[0].run, latest_run: last.run },
+    archive: {
+      files: archiveFiles().map((f) => f.replace(process.cwd() + "/", "")), snapshots: snaps.length, first_run: snaps[0].run, latest_run: last.run,
+      credits_per_run: { run: last.run, total: creditsPerRun, by_kind: creditsByKind, plan_monthly: PLAN_CREDITS, runs_per_month: RUNS_PER_MONTH },
+    },
+    credit_check: creditCheck && { file: `data/validation/${creditFile}`, checked_at: creditCheck.checked_at, credits: creditCheck.credits, usage_before: creditCheck.usage_before, usage_after: creditCheck.usage_after },
     windows: {
-      holding_and_persistence: { from: new Date(contFrom).toISOString(), to: last.run, note: "the gap-free hourly stretch of the archive" },
+      holding_and_persistence: {
+        from: new Date(contFrom).toISOString(), to: last.run, note: "the gap-free hourly stretch of the archive",
+        // why it doesn't start at the archive's first run: the reading before it is more than 70 minutes earlier
+        previous_run: contIdx > 0 ? snaps[contIdx - 1].run : null,
+        gap_before_minutes: contIdx > 0 ? Math.round((contFrom - t(snaps[contIdx - 1])) / 60_000) : null,
+        max_gap_minutes: MAX_GAP_MIN,
+      },
       market_spread: { from: new Date(venueFrom).toISOString(), to: last.run, note: "since we began recording every perp on the 10 rankable venues" },
     },
     size_usd: SIZE,
@@ -171,6 +190,7 @@ const readme = readFileSync(readmePath, "utf8");
 let next = replaceBlock(readme, renderBlock(JSON.parse(JSON.stringify(findings))));
 // worked example, from the inputs saved with docs/screenshots/calculator-desktop.png
 const examplePath = join(process.cwd(), "docs", "screenshots", "calculator-desktop.json");
+if (next != null) next = replaceBetween(next, renderBudget(JSON.parse(JSON.stringify(findings))), B_START, B_END) ?? next;
 if (next != null && existsSync(examplePath)) {
   const ex = JSON.parse(readFileSync(examplePath, "utf8"));
   next = replaceBetween(next, renderExample(ex), EX_START, EX_END) ?? next;
@@ -185,7 +205,8 @@ else if (next !== readme) {
 // SUBMISSION.md bullets, same source
 const subPath = join(process.cwd(), "SUBMISSION.md");
 const sub = readFileSync(subPath, "utf8");
-const subNext = replaceBetween(sub, renderSubmissionBlock(JSON.parse(JSON.stringify(findings))), SUB_START, SUB_END);
+let subNext = replaceBetween(sub, renderSubmissionBlock(JSON.parse(JSON.stringify(findings))), SUB_START, SUB_END);
+if (subNext) subNext = replaceBetween(subNext, renderBudgetShort(JSON.parse(JSON.stringify(findings))), B_START, B_END) ?? subNext;
 if (subNext && subNext !== sub) {
   writeFileSync(subPath, subNext);
   console.log("SUBMISSION findings updated");

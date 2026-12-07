@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { RANKABLE_VENUES } from "../lib/venues";
 import { describe, expect, it } from "vitest";
-import { END, EX_END, EX_START, exampleLeg, gapClaim, renderExample, renderVerdict, V_END, V_START, headlineDollars, headlineQuote, headlineSentence, renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, START, SUB_END, SUB_START } from "../lib/readmeBlock";
+import { B_END, B_START, END, EX_END, renderBudget, renderBudgetShort, windowNote, EX_START, exampleLeg, gapClaim, renderExample, renderVerdict, V_END, V_START, headlineDollars, headlineQuote, headlineSentence, renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, START, SUB_END, SUB_START } from "../lib/readmeBlock";
 
 const f = JSON.parse(readFileSync("data/findings/findings.json", "utf8"));
 
@@ -75,5 +75,25 @@ describe("README findings block", () => {
     expect(replaceBetween(readme, renderVerdict(ex), V_START, V_END)).toBe(readme);
     expect(readme).not.toContain("$X");
     expect(readme).not.toMatch(/\bTODO\b/);
+  });
+  it("budget line comes from the latest run's receipts and the credit check", () => {
+    const b = renderBudget(f);
+    expect(b).toContain(`**${f.inputs.archive.credits_per_run.total} credits**`);
+    const readme = readFileSync("README.md", "utf8");
+    expect(replaceBetween(readme, b, B_START, B_END)).toBe(readme);
+    // the endpoint table's free rows agree with the committed check
+    const cc = f.inputs.credit_check;
+    expect(readme).toMatch(new RegExp(`\\| \`/v1/cryptocurrency/map\` \\|.*\\| ${cc.credits["/v1/cryptocurrency/map"]} \\|`));
+    expect(readme).toMatch(new RegExp(`\\| \`/v1/key/info\` \\|.*\\| ${cc.credits["/v1/key/info"]} \\|`));
+  });
+  it("window note explains a late start", () => {
+    const g = { inputs: { windows: { holding_and_persistence: { from: "2026-12-05T07:54:00Z", previous_run: "2026-12-04T23:53:00Z", gap_before_minutes: 481, max_gap_minutes: 70 } } } };
+    expect(windowNote(g)).toContain("the run before it (2026-12-04 23:53 UTC) is 8 h 1 min earlier, more than 70 min");
+    expect(windowNote({ inputs: { windows: { holding_and_persistence: { previous_run: null } } } })).toBe("");
+  });
+  it("SUBMISSION.md budget line matches findings.json", () => {
+    const sub = readFileSync("SUBMISSION.md", "utf8");
+    expect(sub).toContain(B_START);
+    expect(replaceBetween(sub, renderBudgetShort(f), B_START, B_END)).toBe(sub);
   });
 });

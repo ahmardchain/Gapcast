@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T02:55:13.296Z",
+ "generated_at": "2026-12-07T02:57:18.652Z",
  "inputs": {
   "archive": {
    "files": [
@@ -10,13 +10,45 @@
    ],
    "snapshots": 49,
    "first_run": "2026-12-04T22:53:29.153Z",
-   "latest_run": "2026-12-07T02:26:56.851Z"
+   "latest_run": "2026-12-07T02:26:56.851Z",
+   "credits_per_run": {
+    "run": "2026-12-07T02:26:56.851Z",
+    "total": 57,
+    "by_kind": {
+     "exchanges": 1,
+     "pairs": 20,
+     "venue_pairs": 34,
+     "liq_crypto": 1,
+     "liq_exchange": 1
+    },
+    "plan_monthly": 450000,
+    "runs_per_month": 730.5
+   }
+  },
+  "credit_check": {
+   "file": "data/validation/credit-check-2026-12-07T02-56-11-821Z.json",
+   "checked_at": "2026-12-07T02:56:11.821Z",
+   "credits": {
+    "/v1/cryptocurrency/map": 0,
+    "/v1/key/info": 0
+   },
+   "usage_before": {
+    "day": 461,
+    "month": 1521
+   },
+   "usage_after": {
+    "day": 461,
+    "month": 1521
+   }
   },
   "windows": {
    "holding_and_persistence": {
     "from": "2026-12-05T07:54:29.948Z",
     "to": "2026-12-07T02:26:56.851Z",
-    "note": "the gap-free hourly stretch of the archive"
+    "note": "the gap-free hourly stretch of the archive",
+    "previous_run": "2026-12-05T02:54:26.353Z",
+    "gap_before_minutes": 300,
+    "max_gap_minutes": 70
    },
    "market_spread": {
     "from": "2026-12-07T01:41:55.239Z",

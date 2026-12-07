@@ -124,7 +124,7 @@ export function renderBlock(f: any): string {
     START,
     q ? `> **${q}**\n>\n> ${headlineDollars(f)}` : hs ? `> **${hs}**` : "",
     "",
-    `From ${f.inputs.archive.snapshots} hourly snapshots of CoinMarketCap's derivatives data (${day(f.inputs.archive.first_run)} → ${day(f.inputs.archive.latest_run)}). Recompute with \`npm run findings\`.`,
+    `From ${f.inputs.archive.snapshots} hourly snapshots of CoinMarketCap's derivatives data (${day(f.inputs.archive.first_run)} → ${day(f.inputs.archive.latest_run)}). Recompute with \`npm run findings\`.${windowNote(f)}`,
     "",
     "| Finding | Result | Window | Data |",
     "| --- | --- | --- | --- |",
@@ -242,4 +242,44 @@ export const V_END = "<!-- verdict:end -->";
 /** The verdict line quoted in "Try it", from the same capture as the calculator screenshot. */
 export function renderVerdict(ex: any): string {
   return `${V_START}“${ex.verdict}” (when the screenshot was taken, ${String(ex.taken_at).slice(0, 16).replace("T", " ")} UTC)${V_END}`;
+}
+
+/** Half a line on why the holding window starts after the archive's first run. */
+export function windowNote(f: any): string {
+  const w = f.inputs.windows.holding_and_persistence;
+  if (!w.previous_run || w.gap_before_minutes == null) return "";
+  const h = Math.floor(w.gap_before_minutes / 60), m = w.gap_before_minutes % 60;
+  return ` Holding costs and persistence start at ${day(w.from)}, where the archive's gap-free hourly stretch begins: the run before it (${day(w.previous_run)}) is ${[h ? `${h} h` : "", m ? `${m} min` : ""].filter(Boolean).join(" ")} earlier, more than ${w.max_gap_minutes} min, so settlements in between would have no reading.`;
+}
+
+export const B_START = "<!-- budget:start -->";
+export const B_END = "<!-- budget:end -->";
+
+/** The budget line, from the latest archive run's receipts and the committed credit check. */
+const perMonth = (c: any) => {
+  const m = c.total * c.runs_per_month;
+  return { m, txt: m >= 1000 ? (Math.round(m / 100) * 100).toLocaleString("en-US") : String(Math.round(m)), pct: ((m / c.plan_monthly) * 100).toFixed(1) };
+};
+
+/** The BUIDL text's one-line budget, same source as the README's. */
+export function renderBudgetShort(f: any): string {
+  const c = f.inputs.archive.credits_per_run;
+  const pm = perMonth(c);
+  return `${B_START}The hourly archive costs ${c.total} credits a run (summed from its receipts), about ${pm.txt} a month: ${pm.pct}% of the ${c.plan_monthly.toLocaleString("en-US")}-credit plan.${B_END}`;
+}
+
+export function renderBudget(f: any): string {
+  const c = f.inputs.archive.credits_per_run;
+  const k = c.by_kind;
+  const parts = [
+    k.venue_pairs != null ? `${k.venue_pairs} per-venue` : null,
+    k.pairs != null ? `${k.pairs} per-coin` : null,
+    k.exchanges != null ? `${k.exchanges} fees` : null,
+    (k.liq_crypto ?? 0) + (k.liq_exchange ?? 0) ? `${(k.liq_crypto ?? 0) + (k.liq_exchange ?? 0)} liquidations` : null,
+  ].filter(Boolean);
+  const cc = f.inputs.credit_check;
+  const free = cc
+    ? ` \`/v1/cryptocurrency/map\` and \`/v1/key/info\` cost ${cc.credits["/v1/cryptocurrency/map"]} and ${cc.credits["/v1/key/info"]} credits by CMC's own \`credit_count\`, and the account's usage didn't move across the check (${cc.usage_before.day} → ${cc.usage_after.day} credits used that day; [${cc.file.split("/").at(-1)}](${cc.file}), \`npm run credit:check\`).`
+    : "";
+  return `${B_START}**Budget** (${c.plan_monthly.toLocaleString("en-US")} credits a month): the latest hourly archive run (${day(c.run)}) cost **${c.total} credits** by the \`credit_count\` on its receipts (${parts.join(" + ")}), about **${perMonth(c).txt} a month, ${perMonth(c).pct}% of the plan**.${free}${B_END}`;
 }

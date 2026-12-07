@@ -8,6 +8,8 @@
 
 Gapcast prices a perpetual-futures position (fees plus funding, for your size and hold time) on every major exchange CoinMarketCap lists for that perp: up to 10 ranked cheapest first, every other venue shown with the reason it isn't ranked. Underneath is an hourly archive of CMC's derivatives data, which CMC itself does not keep.
 
+[![Live app](https://img.shields.io/badge/Live%20app-gapcast.vercel.app-f5b83d?style=for-the-badge)](https://gapcast.vercel.app)
+[![Demo video](https://img.shields.io/badge/Demo%20video-watch-3fcf8e?style=for-the-badge)](#demo-video)
 [![CI](https://github.com/ahmardchain/Gapcast/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmardchain/Gapcast/actions/workflows/ci.yml)
 [![Hourly archive](https://github.com/ahmardchain/Gapcast/actions/workflows/archive.yml/badge.svg)](https://github.com/ahmardchain/Gapcast/actions/workflows/archive.yml)
 ![Endpoints](https://img.shields.io/badge/CMC%20endpoints-11-f5b83d)
@@ -21,8 +23,8 @@ Gapcast prices a perpetual-futures position (fees plus funding, for your size an
 | **Findings** | [gapcast.vercel.app/findings](https://gapcast.vercel.app/findings) · [data/findings/findings.json](data/findings/findings.json) |
 | **Receipts** | [gapcast.vercel.app/receipts](https://gapcast.vercel.app/receipts): every CMC call with its params, credits and response hash |
 | **Archive** | [data/archive/derivatives/](data/archive/derivatives) (hourly, gzip JSONL) |
-| **Demo video** | _added at submission_ |
-| **Track** | CoinMarketCap API hackathon, **Markets and Trading Tools** |
+| <a id="demo-video"></a>**Demo video** | _added at submission_ |
+| **Track** | [CoinMarketCap API hackathon](https://dorahacks.io/hackathon/coinmarketcap-api-202611/detail), **Markets and Trading Tools** |
 
 ## What it found
 
@@ -31,7 +33,7 @@ Gapcast prices a perpetual-futures position (fees plus funding, for your size an
 >
 > HTX $2.18, MEXC $0.26: $1.92 more on $1,000. At 10× leverage (an example), that gap is 1.9% of the $100 margin.
 
-From 49 hourly snapshots of CoinMarketCap's derivatives data (2026-12-04 22:53 UTC → 2026-12-07 02:26 UTC). Recompute with `npm run findings`.
+From 49 hourly snapshots of CoinMarketCap's derivatives data (2026-12-04 22:53 UTC → 2026-12-07 02:26 UTC). Recompute with `npm run findings`. Holding costs and persistence start at 2026-12-05 07:54 UTC, where the archive's gap-free hourly stretch begins: the run before it (2026-12-05 02:54 UTC) is 5 h earlier, more than 70 min, so settlements in between would have no reading.
 
 | Finding | Result | Window | Data |
 | --- | --- | --- | --- |
@@ -113,7 +115,7 @@ A venue is **ranked** when it has a funding rate, an interval we can verify, a f
 
 ## CMC endpoints used
 
-| # | Endpoint | Params | Purpose | Credits per call |
+| # | Endpoint | Params | Purpose | Credits per call (CMC's `credit_count`) |
 | --- | --- | --- | --- | --- |
 | 1 | `/v5/cryptocurrency/derivatives/market-pairs/list/latest` | `crypto_id`, `category=perpetual`, `limit=1000` | Every perp market for a coin: venue, pair, funding rate, open interest, volume. The core of the bill (live) and of the 20-coin archive. | 1 |
 | 2 | `/v5/exchange/derivatives/market-pairs/list/latest` | `exchange_slug`, `category=perpetual`, `limit=1000`, `start` | Every perp on one venue, paged. Archives all ~6,700 contracts on the 10 ranked venues each hour. | 2–4 per venue (34 for all 10) |
@@ -127,7 +129,7 @@ A venue is **ranked** when it has a funding rate, an interval we can verify, a f
 | 10 | `/v1/exchange/info` | `slug=binance,bybit,…` | Venue logos and each venue's own fee-schedule page, for VIP rates CMC doesn't carry. | 1 (cached 24h) |
 | 11 | `/v1/key/info` | none | Live credit usage on `/receipts`. | 0 |
 
-**Budget** (450,000 credits a month): an hourly archive run costs **57 credits** (34 per-venue + 20 per-coin + 1 fees + 2 liquidations), about **42,400 a month, 9.4% of the plan**. A calculator view costs at most 7 credits and is cached for 60 seconds. All calls are server-side; the key never reaches the browser, the archive or the repo.
+<!-- budget:start -->**Budget** (450,000 credits a month): the latest hourly archive run (2026-12-07 02:26 UTC) cost **57 credits** by the `credit_count` on its receipts (34 per-venue + 20 per-coin + 1 fees + 2 liquidations), about **41,600 a month, 9.3% of the plan**. `/v1/cryptocurrency/map` and `/v1/key/info` cost 0 and 0 credits by CMC's own `credit_count`, and the account's usage didn't move across the check (461 → 461 credits used that day; [credit-check-2026-12-07T02-56-11-821Z.json](data/validation/credit-check-2026-12-07T02-56-11-821Z.json), `npm run credit:check`).<!-- budget:end --> A calculator view costs at most 7 credits and is cached for 60 seconds. All calls are server-side; the key never reaches the browser, the archive or the repo.
 
 ## Proof of a real API call
 
