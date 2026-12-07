@@ -25,7 +25,7 @@
     "vitest": "^3.2.7"
   },
   "dependencies": {
-    "next": "^15.5.4",
+    "next": "^15.5.29",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "server-only": "^0.0.1"
