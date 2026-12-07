@@ -18,7 +18,7 @@ import {
 } from "../lib/findings";
 import { intervalMix } from "../lib/intervals";
 import type { PairRow } from "../lib/markets";
-import { renderBlock, replaceBlock } from "../lib/readmeBlock";
+import { renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, SUB_END, SUB_START } from "../lib/readmeBlock";
 import { INTERVALS } from "../lib/venues";
 
 const OUT = join(process.cwd(), "data", "findings");
@@ -173,4 +173,13 @@ if (next == null) console.log("README has no findings markers; not updated");
 else if (next !== readme) {
   writeFileSync(readmePath, next);
   console.log("README findings block updated");
+}
+
+// SUBMISSION.md bullets, same source
+const subPath = join(process.cwd(), "SUBMISSION.md");
+const sub = readFileSync(subPath, "utf8");
+const subNext = replaceBetween(sub, renderSubmissionBlock(JSON.parse(JSON.stringify(findings))), SUB_START, SUB_END);
+if (subNext && subNext !== sub) {
+  writeFileSync(subPath, subNext);
+  console.log("SUBMISSION findings updated");
 }

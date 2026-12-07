@@ -6,7 +6,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { createClient, curlFor, type CmcResult, type Params, type Receipt } from "./cmc";
-import { perpIds } from "./derived";
+import { catalog, perpIds } from "./derived";
 import { ALIASES, normalizeQuery, resolveCoin, type MapRow } from "./resolve";
 import { onePerExchange, type VenueMarket } from "./cost";
 import { parseCoinLogo, parseExchangeInfo, parseMarketLiq, parseQuote, type MarketLiq, type SpotQuote, type VenueInfo } from "./context";
@@ -75,7 +75,10 @@ export async function resolveLive(q: string): Promise<Resolution> {
   const ids = perpIds();
   const toCoin = (r: MapRow): Coin => ({ id: r.id, slug: r.slug, symbol: r.symbol, name: r.name, label: LABELS[r.id] ?? r.symbol });
 
-  if (/^[A-Za-z0-9.$]{1,15}$/.test(query) && !ALIASES[query.toUpperCase()]) {
+  // Fast path: a ticker we already know has perps. Anything else goes to the full list, which
+  // also matches tickers, so CMC never sees a name like "ethena" sent as a symbol (it answers 400).
+  const known = new Set((catalog()?.coins ?? []).map((c) => c.symbol.toUpperCase()));
+  if (/^[A-Za-z0-9.$]{1,15}$/.test(query) && !ALIASES[query.toUpperCase()] && known.has(query.toUpperCase())) {
     const bySym = await cmcGet("/v1/cryptocurrency/map", { symbol: query.toUpperCase() }, DAY_MS);
     calls.push(bySym.call);
     const hit = bySym.r.ok ? resolveCoin(query, bySym.r.data ?? [], ids) : null;

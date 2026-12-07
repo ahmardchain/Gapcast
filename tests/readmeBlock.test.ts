@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { END, headlineSentence, renderBlock, replaceBlock, START } from "../lib/readmeBlock";
+import { END, headlineSentence, renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, START, SUB_END, SUB_START } from "../lib/readmeBlock";
 
 const f = JSON.parse(readFileSync("data/findings/findings.json", "utf8"));
 
@@ -24,5 +24,10 @@ describe("README findings block", () => {
   it("the committed README matches findings.json", () => {
     const readme = readFileSync("README.md", "utf8");
     if (readme.includes(START)) expect(replaceBlock(readme, renderBlock(f))).toBe(readme);
+  });
+  it("the committed SUBMISSION.md matches findings.json", () => {
+    const sub = readFileSync("SUBMISSION.md", "utf8");
+    expect(sub).toContain(SUB_START);
+    expect(replaceBetween(sub, renderSubmissionBlock(f), SUB_START, SUB_END)).toBe(sub);
   });
 });

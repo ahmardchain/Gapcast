@@ -91,3 +91,43 @@ export function replaceBlock(readme: string, block: string): string | null {
   if (a < 0 || b < a) return null;
   return readme.slice(0, a) + block + readme.slice(b + END.length);
 }
+
+export const SUB_START = "<!-- submission-findings:start -->";
+export const SUB_END = "<!-- submission-findings:end -->";
+
+/** The BUIDL text's "What it found" bullets, from the same findings.json. */
+export function renderSubmissionBlock(f: any): string {
+  const h = f.headline;
+  const di = f.data_issues;
+  const sp = f.spread;
+  const out: string[] = [SUB_START];
+  const hs = headlineSentence(f);
+  if (hs) out.push(`- **Same position, different bill.** ${hs} Both are liquid venues; ${usd(h.gapFunding)} of the gap is funding charged at ${h.priciest.settlements} real settlements.`);
+  if (sp.coins_compared > 0)
+    out.push(
+      `- **Spread across the market.** On **${sp.over_threshold} of ${sp.coins_compared}** coins listed on two or more liquid venues, the cheapest and most expensive venue differed by more than ${f.inputs.spread_threshold_pct_a_year}% a year in funding (median ${sp.median_spread_pct?.toFixed(1)}% a year, over ${Math.round(sp.hours)} hours).`,
+    );
+  const pf = (f.persistence.featured as any[]).filter((p) => p.hours > 0);
+  if (pf.length) {
+    const most = [...pf].sort((a, b) => b.counts[0].hours / b.hours - a.counts[0].hours / a.hours)[0];
+    const churn = [...pf].sort((a, b) => b.changes - a.changes)[0];
+    out.push(
+      `- **Does the cheapest venue stay cheapest?** Sometimes: ${most.counts[0].name} was the cheapest place to hold a ${LABEL[most.coin] ?? most.coin} ${most.side} ${most.counts[0].hours} of ${most.hours} hours, but for a ${LABEL[churn.coin] ?? churn.coin} ${churn.side} the cheapest venue changed ${churn.changes} times.`,
+    );
+  }
+  const mm = di.mismapped[0];
+  out.push(
+    `- **Problems in CMC's own data, offered as feedback:** ${di.fees.notReported.length} of ${di.fees.total} derivatives exchanges report fees as 0/0; ${di.mismapped.length} markets are mapped to the wrong coin${
+      mm ? ` (${mm.venue} ${mm.pair}, about $${Math.round(mm.oiUsd / 1e6)}M open interest, sits under id ${mm.mappedId} instead of ${mm.expectedId})` : ""
+    }; ${di.missing_funding.missing} of ${di.missing_funding.markets.toLocaleString("en-US")} perp markets have no funding rate; and CMC doesn't report funding intervals, though ${Math.round(di.interval_not_reported.not_8h_share * 100)}% of contracts aren't on 8 hours.`,
+  );
+  out.push("", `_Archive: ${f.inputs.archive.snapshots} hourly snapshots, ${day(f.inputs.archive.first_run)} → ${day(f.inputs.archive.latest_run)}._`, SUB_END);
+  return out.join("\n");
+}
+
+export function replaceBetween(text: string, block: string, start: string, end: string): string | null {
+  const a = text.indexOf(start);
+  const b = text.indexOf(end);
+  if (a < 0 || b < a) return null;
+  return text.slice(0, a) + block + text.slice(b + end.length);
+}

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T02:00:32.346Z",
+ "generated_at": "2026-12-07T02:36:23.480Z",
  "inputs": {
   "archive": {
    "files": [
@@ -8,19 +8,19 @@
     "data/archive/derivatives/2026-12-06.jsonl.gz",
     "data/archive/derivatives/2026-12-07.jsonl.gz"
    ],
-   "snapshots": 47,
+   "snapshots": 49,
    "first_run": "2026-12-04T22:53:29.153Z",
-   "latest_run": "2026-12-07T01:41:55.239Z"
+   "latest_run": "2026-12-07T02:26:56.851Z"
   },
   "windows": {
    "holding_and_persistence": {
     "from": "2026-12-05T07:54:29.948Z",
-    "to": "2026-12-07T01:41:55.239Z",
+    "to": "2026-12-07T02:26:56.851Z",
     "note": "the gap-free hourly stretch of the archive"
    },
    "market_spread": {
     "from": "2026-12-07T01:41:55.239Z",
-    "to": "2026-12-07T01:41:55.239Z",
+    "to": "2026-12-07T02:26:56.851Z",
     "note": "since we began recording every perp on the 10 rankable venues"
    }
   },
@@ -52,8 +52,8 @@
   "side": "short",
   "sizeUsd": 1000,
   "from": "2026-12-05T07:54:29.948Z",
-  "to": "2026-12-07T01:41:55.239Z",
-  "days": 1.7412649421296296,
+  "to": "2026-12-07T02:26:56.851Z",
+  "days": 1.772533599537037,
   "venues": [
    {
     "slug": "mexc",
@@ -62,14 +62,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.02,
-    "meanOiUsd": 2040367641.6209931,
-    "meanVolUsd": 5279493740.364576,
+    "meanOiUsd": 2049075198.775578,
+    "meanVolUsd": 5213083202.512659,
     "settlements": 6,
     "expected": 6,
     "fees": 0.4,
     "funding": -0.138,
     "total": 0.262,
-    "annualPct": -2.892724638353753
+    "annualPct": -2.8416950749568866
    },
    {
     "slug": "binance",
@@ -78,14 +78,14 @@
     "intervalH": 8,
     "intervalBasis": "consensus",
     "takerPct": 0.04,
-    "meanOiUsd": 5132427010.755815,
-    "meanVolUsd": 33857184776.93525,
+    "meanOiUsd": 5133551841.602235,
+    "meanVolUsd": 33242372877.651535,
     "settlements": 6,
     "expected": 6,
     "fees": 0.8,
     "funding": -0.13971999999999998,
     "total": 0.6602800000000001,
-    "annualPct": -2.9287788874694654
+    "annualPct": -2.877113303427363
    },
    {
     "slug": "bingx",
@@ -94,14 +94,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.05,
-    "meanOiUsd": 1028839783.9341283,
-    "meanVolUsd": 1628335317.7789574,
+    "meanOiUsd": 1025644364.3203613,
+    "meanVolUsd": 1607796776.520523,
     "settlements": 6,
     "expected": 6,
     "fees": 1,
     "funding": -0.19999999999999998,
     "total": 0.8,
-    "annualPct": -4.192354548338771
+    "annualPct": -4.118398659357806
    },
    {
     "slug": "kucoin",
@@ -110,14 +110,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 579210042.4655212,
-    "meanVolUsd": 1804742952.3694701,
+    "meanOiUsd": 581365417.9894347,
+    "meanVolUsd": 1766869060.8595412,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
     "funding": -0.29100000000000004,
     "total": 0.9089999999999999,
-    "annualPct": -6.099875867832913
+    "annualPct": -5.992270049365608
    },
    {
     "slug": "gate",
@@ -126,14 +126,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.05,
-    "meanOiUsd": 2954592657.2878313,
-    "meanVolUsd": 6464121869.509029,
+    "meanOiUsd": 2951752246.146293,
+    "meanVolUsd": 6349165545.448339,
     "settlements": 6,
     "expected": 6,
     "fees": 1,
     "funding": -0.045800000000000014,
     "total": 0.9541999999999999,
-    "annualPct": -0.9600491915695791
+    "annualPct": -0.9431132929929378
    },
    {
     "slug": "okx",
@@ -142,14 +142,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.05,
-    "meanOiUsd": 1435415555.6778786,
-    "meanVolUsd": 17464478523.802265,
+    "meanOiUsd": 1435345211.5953774,
+    "meanVolUsd": 17150256333.28535,
     "settlements": 6,
     "expected": 6,
     "fees": 1,
     "funding": 0.011582479553899995,
     "total": 1.0115824795539,
-    "annualPct": 0.24278930419416736
+    "annualPct": 0.2385063413341047
    },
    {
     "slug": "bybit",
@@ -158,14 +158,14 @@
     "intervalH": 8,
     "intervalBasis": "consensus",
     "takerPct": 0.055,
-    "meanOiUsd": 1588329914.1767027,
-    "meanVolUsd": 11167828066.902773,
+    "meanOiUsd": 1589446085.2620296,
+    "meanVolUsd": 10951083883.02517,
     "settlements": 6,
     "expected": 6,
     "fees": 1.1,
     "funding": 0.054,
     "total": 1.1540000000000001,
-    "annualPct": 1.1319357280514684
+    "annualPct": 1.1119676380266075
    },
    {
     "slug": "bitget",
@@ -174,14 +174,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 792942431.851244,
-    "meanVolUsd": 6268179040.866587,
+    "meanOiUsd": 795054348.592712,
+    "meanVolUsd": 6146022242.318779,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
     "funding": -0.03900000000000001,
     "total": 1.161,
-    "annualPct": -0.8175091369260605
+    "annualPct": -0.8030877385747722
    },
    {
     "slug": "htx",
@@ -190,14 +190,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 29489180.237073403,
-    "meanVolUsd": 1333224124.683724,
+    "meanOiUsd": 29412097.138233673,
+    "meanVolUsd": 1302924487.1430523,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
     "funding": 0.9801663934540301,
     "total": 2.18016639345403,
-    "annualPct": 20.546025188629066
+    "annualPct": 20.183579803743267
    }
   ],
   "cheapest": {
@@ -207,14 +207,14 @@
    "intervalH": 8,
    "intervalBasis": "venue_api",
    "takerPct": 0.02,
-   "meanOiUsd": 2040367641.6209931,
-   "meanVolUsd": 5279493740.364576,
+   "meanOiUsd": 2049075198.775578,
+   "meanVolUsd": 5213083202.512659,
    "settlements": 6,
    "expected": 6,
    "fees": 0.4,
    "funding": -0.138,
    "total": 0.262,
-   "annualPct": -2.892724638353753
+   "annualPct": -2.8416950749568866
   },
   "priciest": {
    "slug": "htx",
@@ -223,14 +223,14 @@
    "intervalH": 8,
    "intervalBasis": "venue_api",
    "takerPct": 0.06,
-   "meanOiUsd": 29489180.237073403,
-   "meanVolUsd": 1333224124.683724,
+   "meanOiUsd": 29412097.138233673,
+   "meanVolUsd": 1302924487.1430523,
    "settlements": 6,
    "expected": 6,
    "fees": 1.2,
    "funding": 0.9801663934540301,
    "total": 2.18016639345403,
-   "annualPct": 20.546025188629066
+   "annualPct": 20.183579803743267
   },
   "gap": 1.91816639345403,
   "gapFunding": 1.1181663934540302,
@@ -253,8 +253,8 @@
    "side": "long",
    "sizeUsd": 1000,
    "from": "2026-12-05T07:54:29.948Z",
-   "to": "2026-12-07T01:41:55.239Z",
-   "days": 1.7412649421296296,
+   "to": "2026-12-07T02:26:56.851Z",
+   "days": 1.772533599537037,
    "venues": [
     {
      "slug": "htx",
@@ -263,14 +263,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 29489180.237073403,
-     "meanVolUsd": 1333224124.683724,
+     "meanOiUsd": 29412097.138233673,
+     "meanVolUsd": 1302924487.1430523,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": -0.9801663934540301,
      "total": 0.21983360654596984,
-     "annualPct": -20.546025188629066
+     "annualPct": -20.183579803743267
     },
     {
      "slug": "mexc",
@@ -279,14 +279,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.02,
-     "meanOiUsd": 2040367641.6209931,
-     "meanVolUsd": 5279493740.364576,
+     "meanOiUsd": 2049075198.775578,
+     "meanVolUsd": 5213083202.512659,
      "settlements": 6,
      "expected": 6,
      "fees": 0.4,
      "funding": 0.138,
      "total": 0.538,
-     "annualPct": 2.892724638353753
+     "annualPct": 2.8416950749568866
     },
     {
      "slug": "binance",
@@ -295,14 +295,14 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.04,
-     "meanOiUsd": 5132427010.755815,
-     "meanVolUsd": 33857184776.93525,
+     "meanOiUsd": 5133551841.602235,
+     "meanVolUsd": 33242372877.651535,
      "settlements": 6,
      "expected": 6,
      "fees": 0.8,
      "funding": 0.13971999999999998,
      "total": 0.93972,
-     "annualPct": 2.9287788874694654
+     "annualPct": 2.877113303427363
     },
     {
      "slug": "okx",
@@ -311,14 +311,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 1435415555.6778786,
-     "meanVolUsd": 17464478523.802265,
+     "meanOiUsd": 1435345211.5953774,
+     "meanVolUsd": 17150256333.28535,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": -0.011582479553899995,
      "total": 0.9884175204461,
-     "annualPct": -0.24278930419416736
+     "annualPct": -0.2385063413341047
     },
     {
      "slug": "gate",
@@ -327,14 +327,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 2954592657.2878313,
-     "meanVolUsd": 6464121869.509029,
+     "meanOiUsd": 2951752246.146293,
+     "meanVolUsd": 6349165545.448339,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": 0.045800000000000014,
      "total": 1.0458,
-     "annualPct": 0.9600491915695791
+     "annualPct": 0.9431132929929378
     },
     {
      "slug": "bybit",
@@ -343,14 +343,14 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.055,
-     "meanOiUsd": 1588329914.1767027,
-     "meanVolUsd": 11167828066.902773,
+     "meanOiUsd": 1589446085.2620296,
+     "meanVolUsd": 10951083883.02517,
      "settlements": 6,
      "expected": 6,
      "fees": 1.1,
      "funding": -0.054,
      "total": 1.046,
-     "annualPct": -1.1319357280514684
+     "annualPct": -1.1119676380266075
     },
     {
      "slug": "bingx",
@@ -359,14 +359,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 1028839783.9341283,
-     "meanVolUsd": 1628335317.7789574,
+     "meanOiUsd": 1025644364.3203613,
+     "meanVolUsd": 1607796776.520523,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": 0.19999999999999998,
      "total": 1.2,
-     "annualPct": 4.192354548338771
+     "annualPct": 4.118398659357806
     },
     {
      "slug": "bitget",
@@ -375,14 +375,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 792942431.851244,
-     "meanVolUsd": 6268179040.866587,
+     "meanOiUsd": 795054348.592712,
+     "meanVolUsd": 6146022242.318779,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": 0.03900000000000001,
      "total": 1.2389999999999999,
-     "annualPct": 0.8175091369260605
+     "annualPct": 0.8030877385747722
     },
     {
      "slug": "kucoin",
@@ -391,14 +391,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 579210042.4655212,
-     "meanVolUsd": 1804742952.3694701,
+     "meanOiUsd": 581365417.9894347,
+     "meanVolUsd": 1766869060.8595412,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": 0.29100000000000004,
      "total": 1.491,
-     "annualPct": 6.099875867832913
+     "annualPct": 5.992270049365608
     }
    ],
    "cheapest": {
@@ -408,14 +408,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 29489180.237073403,
-    "meanVolUsd": 1333224124.683724,
+    "meanOiUsd": 29412097.138233673,
+    "meanVolUsd": 1302924487.1430523,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
     "funding": -0.9801663934540301,
     "total": 0.21983360654596984,
-    "annualPct": -20.546025188629066
+    "annualPct": -20.183579803743267
    },
    "priciest": {
     "slug": "kucoin",
@@ -424,14 +424,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 579210042.4655212,
-    "meanVolUsd": 1804742952.3694701,
+    "meanOiUsd": 581365417.9894347,
+    "meanVolUsd": 1766869060.8595412,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
     "funding": 0.29100000000000004,
     "total": 1.491,
-    "annualPct": 6.099875867832913
+    "annualPct": 5.992270049365608
    },
    "gap": 1.2711663934540303,
    "gapFunding": 1.2711663934540303,
@@ -453,8 +453,8 @@
    "side": "short",
    "sizeUsd": 1000,
    "from": "2026-12-05T07:54:29.948Z",
-   "to": "2026-12-07T01:41:55.239Z",
-   "days": 1.7412649421296296,
+   "to": "2026-12-07T02:26:56.851Z",
+   "days": 1.772533599537037,
    "venues": [
     {
      "slug": "mexc",
@@ -463,14 +463,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.02,
-     "meanOiUsd": 2040367641.6209931,
-     "meanVolUsd": 5279493740.364576,
+     "meanOiUsd": 2049075198.775578,
+     "meanVolUsd": 5213083202.512659,
      "settlements": 6,
      "expected": 6,
      "fees": 0.4,
      "funding": -0.138,
      "total": 0.262,
-     "annualPct": -2.892724638353753
+     "annualPct": -2.8416950749568866
     },
     {
      "slug": "binance",
@@ -479,14 +479,14 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.04,
-     "meanOiUsd": 5132427010.755815,
-     "meanVolUsd": 33857184776.93525,
+     "meanOiUsd": 5133551841.602235,
+     "meanVolUsd": 33242372877.651535,
      "settlements": 6,
      "expected": 6,
      "fees": 0.8,
      "funding": -0.13971999999999998,
      "total": 0.6602800000000001,
-     "annualPct": -2.9287788874694654
+     "annualPct": -2.877113303427363
     },
     {
      "slug": "bingx",
@@ -495,14 +495,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 1028839783.9341283,
-     "meanVolUsd": 1628335317.7789574,
+     "meanOiUsd": 1025644364.3203613,
+     "meanVolUsd": 1607796776.520523,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": -0.19999999999999998,
      "total": 0.8,
-     "annualPct": -4.192354548338771
+     "annualPct": -4.118398659357806
     },
     {
      "slug": "kucoin",
@@ -511,14 +511,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 579210042.4655212,
-     "meanVolUsd": 1804742952.3694701,
+     "meanOiUsd": 581365417.9894347,
+     "meanVolUsd": 1766869060.8595412,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": -0.29100000000000004,
      "total": 0.9089999999999999,
-     "annualPct": -6.099875867832913
+     "annualPct": -5.992270049365608
     },
     {
      "slug": "gate",
@@ -527,14 +527,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 2954592657.2878313,
-     "meanVolUsd": 6464121869.509029,
+     "meanOiUsd": 2951752246.146293,
+     "meanVolUsd": 6349165545.448339,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": -0.045800000000000014,
      "total": 0.9541999999999999,
-     "annualPct": -0.9600491915695791
+     "annualPct": -0.9431132929929378
     },
     {
      "slug": "okx",
@@ -543,14 +543,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 1435415555.6778786,
-     "meanVolUsd": 17464478523.802265,
+     "meanOiUsd": 1435345211.5953774,
+     "meanVolUsd": 17150256333.28535,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": 0.011582479553899995,
      "total": 1.0115824795539,
-     "annualPct": 0.24278930419416736
+     "annualPct": 0.2385063413341047
     },
     {
      "slug": "bybit",
@@ -559,14 +559,14 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.055,
-     "meanOiUsd": 1588329914.1767027,
-     "meanVolUsd": 11167828066.902773,
+     "meanOiUsd": 1589446085.2620296,
+     "meanVolUsd": 10951083883.02517,
      "settlements": 6,
      "expected": 6,
      "fees": 1.1,
      "funding": 0.054,
      "total": 1.1540000000000001,
-     "annualPct": 1.1319357280514684
+     "annualPct": 1.1119676380266075
     },
     {
      "slug": "bitget",
@@ -575,14 +575,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 792942431.851244,
-     "meanVolUsd": 6268179040.866587,
+     "meanOiUsd": 795054348.592712,
+     "meanVolUsd": 6146022242.318779,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": -0.03900000000000001,
      "total": 1.161,
-     "annualPct": -0.8175091369260605
+     "annualPct": -0.8030877385747722
     },
     {
      "slug": "htx",
@@ -591,14 +591,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 29489180.237073403,
-     "meanVolUsd": 1333224124.683724,
+     "meanOiUsd": 29412097.138233673,
+     "meanVolUsd": 1302924487.1430523,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": 0.9801663934540301,
      "total": 2.18016639345403,
-     "annualPct": 20.546025188629066
+     "annualPct": 20.183579803743267
     }
    ],
    "cheapest": {
@@ -608,14 +608,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.02,
-    "meanOiUsd": 2040367641.6209931,
-    "meanVolUsd": 5279493740.364576,
+    "meanOiUsd": 2049075198.775578,
+    "meanVolUsd": 5213083202.512659,
     "settlements": 6,
     "expected": 6,
     "fees": 0.4,
     "funding": -0.138,
     "total": 0.262,
-    "annualPct": -2.892724638353753
+    "annualPct": -2.8416950749568866
    },
    "priciest": {
     "slug": "htx",
@@ -624,14 +624,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 29489180.237073403,
-    "meanVolUsd": 1333224124.683724,
+    "meanOiUsd": 29412097.138233673,
+    "meanVolUsd": 1302924487.1430523,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
     "funding": 0.9801663934540301,
     "total": 2.18016639345403,
-    "annualPct": 20.546025188629066
+    "annualPct": 20.183579803743267
    },
    "gap": 1.91816639345403,
    "gapFunding": 1.1181663934540302,
@@ -653,8 +653,8 @@
    "side": "long",
    "sizeUsd": 1000,
    "from": "2026-12-05T07:54:29.948Z",
-   "to": "2026-12-07T01:41:55.239Z",
-   "days": 1.7412649421296296,
+   "to": "2026-12-07T02:26:56.851Z",
+   "days": 1.772533599537037,
    "venues": [
     {
      "slug": "mexc",
@@ -663,14 +663,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.02,
-     "meanOiUsd": 310124521.5912249,
-     "meanVolUsd": 1211296274.9992027,
+     "meanOiUsd": 312060723.72200364,
+     "meanVolUsd": 1194341158.7090044,
      "settlements": 6,
      "expected": 6,
      "fees": 0.4,
      "funding": 0.131,
      "total": 0.531,
-     "annualPct": 2.7459922291618954
+     "annualPct": 2.6975511218793633
     },
     {
      "slug": "gate",
@@ -679,14 +679,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 1123764380.0467403,
-     "meanVolUsd": 5400173845.117734,
+     "meanOiUsd": 1124647250.757159,
+     "meanVolUsd": 5321340993.5806465,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": -0.25670000000000004,
      "total": 0.7433,
-     "annualPct": -5.380887062792815
+     "annualPct": -5.285964679285746
     },
     {
      "slug": "okx",
@@ -695,14 +695,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 948988493.0607164,
-     "meanVolUsd": 10620224026.698578,
+     "meanOiUsd": 950506620.0199172,
+     "meanVolUsd": 10463773327.024908,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": -0.25239366132580004,
      "total": 0.7476063386742,
-     "annualPct": -5.290618570155467
+     "annualPct": -5.197288582172916
     },
     {
      "slug": "binance",
@@ -711,14 +711,14 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.04,
-     "meanOiUsd": 3710115360.0870337,
-     "meanVolUsd": 14828968851.89637,
+     "meanOiUsd": 3716435216.111874,
+     "meanVolUsd": 14575833477.115509,
      "settlements": 6,
      "expected": 6,
      "fees": 0.8,
      "funding": 0.13287,
      "total": 0.9328700000000001,
-     "annualPct": 2.785190744188863
+     "annualPct": 2.736058149344358
     },
     {
      "slug": "bitget",
@@ -727,14 +727,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 491660225.344714,
-     "meanVolUsd": 2309764904.2041354,
+     "meanOiUsd": 493007026.49827266,
+     "meanVolUsd": 2262139040.3631954,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": -0.20400000000000001,
      "total": 0.996,
-     "annualPct": -4.2762016393055475
+     "annualPct": -4.200766632544963
     },
     {
      "slug": "kucoin",
@@ -743,14 +743,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 234487968.10993618,
-     "meanVolUsd": 974542489.9230279,
+     "meanOiUsd": 234453919.51631224,
+     "meanVolUsd": 958602268.7892926,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": -0.15400000000000003,
      "total": 1.0459999999999998,
-     "annualPct": -3.2281130022208546
+     "annualPct": -3.171166967705511
     },
     {
      "slug": "bybit",
@@ -759,14 +759,14 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.055,
-     "meanOiUsd": 540596706.5332144,
-     "meanVolUsd": 3970649666.559452,
+     "meanOiUsd": 540552010.8540616,
+     "meanVolUsd": 3892663252.9552193,
      "settlements": 6,
      "expected": 6,
      "fees": 1.1,
      "funding": -0.013180000000000004,
      "total": 1.0868200000000001,
-     "annualPct": -0.27627616473552513
+     "annualPct": -0.27140247165167947
     },
     {
      "slug": "bingx",
@@ -775,14 +775,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 462609145.6665724,
-     "meanVolUsd": 544422960.0041943,
+     "meanOiUsd": 457250834.3038066,
+     "meanVolUsd": 538139006.582185,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": 0.237,
      "total": 1.237,
-     "annualPct": 4.967940139781444
+     "annualPct": 4.880302411339
     },
     {
      "slug": "htx",
@@ -791,14 +791,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 22159840.281490427,
-     "meanVolUsd": 1116216304.2942996,
+     "meanOiUsd": 22174447.298561227,
+     "meanVolUsd": 1094844221.8716488,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": 0.40391419227084,
      "total": 1.60391419227084,
-     "annualPct": 8.466757505526187
+     "annualPct": 8.317398339719094
     }
    ],
    "cheapest": {
@@ -808,14 +808,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.02,
-    "meanOiUsd": 310124521.5912249,
-    "meanVolUsd": 1211296274.9992027,
+    "meanOiUsd": 312060723.72200364,
+    "meanVolUsd": 1194341158.7090044,
     "settlements": 6,
     "expected": 6,
     "fees": 0.4,
     "funding": 0.131,
     "total": 0.531,
-    "annualPct": 2.7459922291618954
+    "annualPct": 2.6975511218793633
    },
    "priciest": {
     "slug": "htx",
@@ -824,14 +824,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 22159840.281490427,
-    "meanVolUsd": 1116216304.2942996,
+    "meanOiUsd": 22174447.298561227,
+    "meanVolUsd": 1094844221.8716488,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
     "funding": 0.40391419227084,
     "total": 1.60391419227084,
-    "annualPct": 8.466757505526187
+    "annualPct": 8.317398339719094
    },
    "gap": 1.07291419227084,
    "gapFunding": 0.27291419227084,
@@ -853,8 +853,8 @@
    "side": "short",
    "sizeUsd": 1000,
    "from": "2026-12-05T07:54:29.948Z",
-   "to": "2026-12-07T01:41:55.239Z",
-   "days": 1.7412649421296296,
+   "to": "2026-12-07T02:26:56.851Z",
+   "days": 1.772533599537037,
    "venues": [
     {
      "slug": "mexc",
@@ -863,14 +863,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.02,
-     "meanOiUsd": 310124521.5912249,
-     "meanVolUsd": 1211296274.9992027,
+     "meanOiUsd": 312060723.72200364,
+     "meanVolUsd": 1194341158.7090044,
      "settlements": 6,
      "expected": 6,
      "fees": 0.4,
      "funding": -0.131,
      "total": 0.269,
-     "annualPct": -2.7459922291618954
+     "annualPct": -2.6975511218793633
     },
     {
      "slug": "binance",
@@ -879,14 +879,14 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.04,
-     "meanOiUsd": 3710115360.0870337,
-     "meanVolUsd": 14828968851.89637,
+     "meanOiUsd": 3716435216.111874,
+     "meanVolUsd": 14575833477.115509,
      "settlements": 6,
      "expected": 6,
      "fees": 0.8,
      "funding": -0.13287,
      "total": 0.66713,
-     "annualPct": -2.785190744188863
+     "annualPct": -2.736058149344358
     },
     {
      "slug": "bingx",
@@ -895,14 +895,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 462609145.6665724,
-     "meanVolUsd": 544422960.0041943,
+     "meanOiUsd": 457250834.3038066,
+     "meanVolUsd": 538139006.582185,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": -0.237,
      "total": 0.763,
-     "annualPct": -4.967940139781444
+     "annualPct": -4.880302411339
     },
     {
      "slug": "htx",
@@ -911,14 +911,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 22159840.281490427,
-     "meanVolUsd": 1116216304.2942996,
+     "meanOiUsd": 22174447.298561227,
+     "meanVolUsd": 1094844221.8716488,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": -0.40391419227084,
      "total": 0.7960858077291599,
-     "annualPct": -8.466757505526187
+     "annualPct": -8.317398339719094
     },
     {
      "slug": "bybit",
@@ -927,14 +927,14 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.055,
-     "meanOiUsd": 540596706.5332144,
-     "meanVolUsd": 3970649666.559452,
+     "meanOiUsd": 540552010.8540616,
+     "meanVolUsd": 3892663252.9552193,
      "settlements": 6,
      "expected": 6,
      "fees": 1.1,
      "funding": 0.013180000000000004,
      "total": 1.11318,
-     "annualPct": 0.27627616473552513
+     "annualPct": 0.27140247165167947
     },
     {
      "slug": "okx",
@@ -943,14 +943,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 948988493.0607164,
-     "meanVolUsd": 10620224026.698578,
+     "meanOiUsd": 950506620.0199172,
+     "meanVolUsd": 10463773327.024908,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": 0.25239366132580004,
      "total": 1.2523936613258,
-     "annualPct": 5.290618570155467
+     "annualPct": 5.197288582172916
     },
     {
      "slug": "gate",
@@ -959,14 +959,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 1123764380.0467403,
-     "meanVolUsd": 5400173845.117734,
+     "meanOiUsd": 1124647250.757159,
+     "meanVolUsd": 5321340993.5806465,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": 0.25670000000000004,
      "total": 1.2567,
-     "annualPct": 5.380887062792815
+     "annualPct": 5.285964679285746
     },
     {
      "slug": "kucoin",
@@ -975,14 +975,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 234487968.10993618,
-     "meanVolUsd": 974542489.9230279,
+     "meanOiUsd": 234453919.51631224,
+     "meanVolUsd": 958602268.7892926,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": 0.15400000000000003,
      "total": 1.354,
-     "annualPct": 3.2281130022208546
+     "annualPct": 3.171166967705511
     },
     {
      "slug": "bitget",
@@ -991,14 +991,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 491660225.344714,
-     "meanVolUsd": 2309764904.2041354,
+     "meanOiUsd": 493007026.49827266,
+     "meanVolUsd": 2262139040.3631954,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": 0.20400000000000001,
      "total": 1.404,
-     "annualPct": 4.2762016393055475
+     "annualPct": 4.200766632544963
     }
    ],
    "cheapest": {
@@ -1008,14 +1008,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.02,
-    "meanOiUsd": 310124521.5912249,
-    "meanVolUsd": 1211296274.9992027,
+    "meanOiUsd": 312060723.72200364,
+    "meanVolUsd": 1194341158.7090044,
     "settlements": 6,
     "expected": 6,
     "fees": 0.4,
     "funding": -0.131,
     "total": 0.269,
-    "annualPct": -2.7459922291618954
+    "annualPct": -2.6975511218793633
    },
    "priciest": {
     "slug": "bitget",
@@ -1024,14 +1024,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 491660225.344714,
-    "meanVolUsd": 2309764904.2041354,
+    "meanOiUsd": 493007026.49827266,
+    "meanVolUsd": 2262139040.3631954,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
     "funding": 0.20400000000000001,
     "total": 1.404,
-    "annualPct": 4.2762016393055475
+    "annualPct": 4.200766632544963
    },
    "gap": 1.1349999999999998,
    "gapFunding": 0.335,
@@ -1053,8 +1053,8 @@
    "side": "long",
    "sizeUsd": 1000,
    "from": "2026-12-05T07:54:29.948Z",
-   "to": "2026-12-07T01:41:55.239Z",
-   "days": 1.7412649421296296,
+   "to": "2026-12-07T02:26:56.851Z",
+   "days": 1.772533599537037,
    "venues": [
     {
      "slug": "mexc",
@@ -1063,14 +1063,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.02,
-     "meanOiUsd": 75579559.01025388,
-     "meanVolUsd": 564994467.7753205,
+     "meanOiUsd": 75737097.76983403,
+     "meanVolUsd": 562330390.8691939,
      "settlements": 6,
      "expected": 6,
      "fees": 0.4,
      "funding": 0.10599999999999998,
      "total": 0.506,
-     "annualPct": 2.2219479106195488
+     "annualPct": 2.182751289459637
     },
     {
      "slug": "okx",
@@ -1079,14 +1079,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 149624176.55390254,
-     "meanVolUsd": 1465976733.0727034,
+     "meanOiUsd": 150007765.00676852,
+     "meanVolUsd": 1445111104.7478044,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": -0.40742559695310004,
      "total": 0.5925744030469,
-     "annualPct": -8.540362772479842
+     "annualPct": -8.389705161398506
     },
     {
      "slug": "gate",
@@ -1095,14 +1095,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 511756193.2953191,
-     "meanVolUsd": 901112372.2224032,
+     "meanOiUsd": 511884027.1983673,
+     "meanVolUsd": 885917546.733316,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": -0.3069,
      "total": 0.6931,
-     "annualPct": -6.433168054425846
+     "annualPct": -6.319682742784555
     },
     {
      "slug": "bitget",
@@ -1111,14 +1111,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 117628292.7088434,
-     "meanVolUsd": 332661290.33630985,
+     "meanOiUsd": 117870084.90532225,
+     "meanVolUsd": 326551728.8668898,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": -0.405,
      "total": 0.7949999999999999,
-     "annualPct": -8.489517960386014
+     "annualPct": -8.339757285199557
     },
     {
      "slug": "binance",
@@ -1127,14 +1127,14 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.04,
-     "meanOiUsd": 600089509.0468384,
-     "meanVolUsd": 3149499144.3197474,
+     "meanOiUsd": 601159394.4205369,
+     "meanVolUsd": 3099327860.8613853,
      "settlements": 6,
      "expected": 6,
      "fees": 0.8,
      "funding": 0.10363999999999998,
      "total": 0.90364,
-     "annualPct": 2.172478126949151
+     "annualPct": 2.1341541852792147
     },
     {
      "slug": "bybit",
@@ -1143,14 +1143,14 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.055,
-     "meanOiUsd": 139923919.9601241,
-     "meanVolUsd": 1033484674.6208491,
+     "meanOiUsd": 140121342.43561473,
+     "meanVolUsd": 1015125365.8096318,
      "settlements": 6,
      "expected": 6,
      "fees": 1.1,
      "funding": -0.07537000000000002,
      "total": 1.0246300000000002,
-     "annualPct": -1.5798888115414664
+     "annualPct": -1.5520185347789897
     },
     {
      "slug": "kucoin",
@@ -1159,14 +1159,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 67444617.53130426,
-     "meanVolUsd": 170474368.32161486,
+     "meanOiUsd": 67489089.13528368,
+     "meanVolUsd": 167786156.1492498,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": -0.16999999999999998,
      "total": 1.03,
-     "annualPct": -3.563501366087955
+     "annualPct": -3.5006388604541345
     },
     {
      "slug": "bingx",
@@ -1175,14 +1175,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 113731176.46179888,
-     "meanVolUsd": 225673350.56758732,
+     "meanOiUsd": 113197426.93609104,
+     "meanVolUsd": 221299664.84303007,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": 0.189,
      "total": 1.189,
-     "annualPct": 3.9617750481801393
+     "annualPct": 3.891886733093127
     },
     {
      "slug": "htx",
@@ -1191,14 +1191,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 21384904.470054258,
-     "meanVolUsd": 67883864.9611635,
+     "meanOiUsd": 21377874.497419387,
+     "meanVolUsd": 66419894.52158158,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": 0.10068174620025401,
      "total": 1.300681746200254,
-     "annualPct": 2.1104678830866237
+     "annualPct": 2.073237842864645
     }
    ],
    "cheapest": {
@@ -1208,14 +1208,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.02,
-    "meanOiUsd": 75579559.01025388,
-    "meanVolUsd": 564994467.7753205,
+    "meanOiUsd": 75737097.76983403,
+    "meanVolUsd": 562330390.8691939,
     "settlements": 6,
     "expected": 6,
     "fees": 0.4,
     "funding": 0.10599999999999998,
     "total": 0.506,
-    "annualPct": 2.2219479106195488
+    "annualPct": 2.182751289459637
    },
    "priciest": {
     "slug": "htx",
@@ -1224,14 +1224,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 21384904.470054258,
-    "meanVolUsd": 67883864.9611635,
+    "meanOiUsd": 21377874.497419387,
+    "meanVolUsd": 66419894.52158158,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
     "funding": 0.10068174620025401,
     "total": 1.300681746200254,
-    "annualPct": 2.1104678830866237
+    "annualPct": 2.073237842864645
    },
    "gap": 0.794681746200254,
    "gapFunding": -0.005318253799745973,
@@ -1253,8 +1253,8 @@
    "side": "short",
    "sizeUsd": 1000,
    "from": "2026-12-05T07:54:29.948Z",
-   "to": "2026-12-07T01:41:55.239Z",
-   "days": 1.7412649421296296,
+   "to": "2026-12-07T02:26:56.851Z",
+   "days": 1.772533599537037,
    "venues": [
     {
      "slug": "mexc",
@@ -1263,14 +1263,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.02,
-     "meanOiUsd": 75579559.01025388,
-     "meanVolUsd": 564994467.7753205,
+     "meanOiUsd": 75737097.76983403,
+     "meanVolUsd": 562330390.8691939,
      "settlements": 6,
      "expected": 6,
      "fees": 0.4,
      "funding": -0.10599999999999998,
      "total": 0.29400000000000004,
-     "annualPct": -2.2219479106195488
+     "annualPct": -2.182751289459637
     },
     {
      "slug": "binance",
@@ -1279,14 +1279,14 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.04,
-     "meanOiUsd": 600089509.0468384,
-     "meanVolUsd": 3149499144.3197474,
+     "meanOiUsd": 601159394.4205369,
+     "meanVolUsd": 3099327860.8613853,
      "settlements": 6,
      "expected": 6,
      "fees": 0.8,
      "funding": -0.10363999999999998,
      "total": 0.6963600000000001,
-     "annualPct": -2.172478126949151
+     "annualPct": -2.1341541852792147
     },
     {
      "slug": "bingx",
@@ -1295,14 +1295,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 113731176.46179888,
-     "meanVolUsd": 225673350.56758732,
+     "meanOiUsd": 113197426.93609104,
+     "meanVolUsd": 221299664.84303007,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": -0.189,
      "total": 0.8109999999999999,
-     "annualPct": -3.9617750481801393
+     "annualPct": -3.891886733093127
     },
     {
      "slug": "htx",
@@ -1311,14 +1311,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 21384904.470054258,
-     "meanVolUsd": 67883864.9611635,
+     "meanOiUsd": 21377874.497419387,
+     "meanVolUsd": 66419894.52158158,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": -0.10068174620025401,
      "total": 1.099318253799746,
-     "annualPct": -2.1104678830866237
+     "annualPct": -2.073237842864645
     },
     {
      "slug": "bybit",
@@ -1327,14 +1327,14 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.055,
-     "meanOiUsd": 139923919.9601241,
-     "meanVolUsd": 1033484674.6208491,
+     "meanOiUsd": 140121342.43561473,
+     "meanVolUsd": 1015125365.8096318,
      "settlements": 6,
      "expected": 6,
      "fees": 1.1,
      "funding": 0.07537000000000002,
      "total": 1.17537,
-     "annualPct": 1.5798888115414664
+     "annualPct": 1.5520185347789897
     },
     {
      "slug": "gate",
@@ -1343,14 +1343,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 511756193.2953191,
-     "meanVolUsd": 901112372.2224032,
+     "meanOiUsd": 511884027.1983673,
+     "meanVolUsd": 885917546.733316,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": 0.3069,
      "total": 1.3069,
-     "annualPct": 6.433168054425846
+     "annualPct": 6.319682742784555
     },
     {
      "slug": "kucoin",
@@ -1359,14 +1359,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 67444617.53130426,
-     "meanVolUsd": 170474368.32161486,
+     "meanOiUsd": 67489089.13528368,
+     "meanVolUsd": 167786156.1492498,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": 0.16999999999999998,
      "total": 1.3699999999999999,
-     "annualPct": 3.563501366087955
+     "annualPct": 3.5006388604541345
     },
     {
      "slug": "okx",
@@ -1375,14 +1375,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 149624176.55390254,
-     "meanVolUsd": 1465976733.0727034,
+     "meanOiUsd": 150007765.00676852,
+     "meanVolUsd": 1445111104.7478044,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
      "funding": 0.40742559695310004,
      "total": 1.4074255969531,
-     "annualPct": 8.540362772479842
+     "annualPct": 8.389705161398506
     },
     {
      "slug": "bitget",
@@ -1391,14 +1391,14 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 117628292.7088434,
-     "meanVolUsd": 332661290.33630985,
+     "meanOiUsd": 117870084.90532225,
+     "meanVolUsd": 326551728.8668898,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
      "funding": 0.405,
      "total": 1.605,
-     "annualPct": 8.489517960386014
+     "annualPct": 8.339757285199557
     }
    ],
    "cheapest": {
@@ -1408,14 +1408,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.02,
-    "meanOiUsd": 75579559.01025388,
-    "meanVolUsd": 564994467.7753205,
+    "meanOiUsd": 75737097.76983403,
+    "meanVolUsd": 562330390.8691939,
     "settlements": 6,
     "expected": 6,
     "fees": 0.4,
     "funding": -0.10599999999999998,
     "total": 0.29400000000000004,
-    "annualPct": -2.2219479106195488
+    "annualPct": -2.182751289459637
    },
    "priciest": {
     "slug": "bitget",
@@ -1424,14 +1424,14 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 117628292.7088434,
-    "meanVolUsd": 332661290.33630985,
+    "meanOiUsd": 117870084.90532225,
+    "meanVolUsd": 326551728.8668898,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
     "funding": 0.405,
     "total": 1.605,
-    "annualPct": 8.489517960386014
+    "annualPct": 8.339757285199557
    },
    "gap": 1.311,
    "gapFunding": 0.511,
@@ -1450,7 +1450,7 @@
   }
  ],
  "spread": {
-  "hours": 0,
+  "hours": 0.7504477777777778,
   "coins_compared": 0,
   "over_threshold": 0,
   "median_spread_pct": null,
@@ -1462,11 +1462,11 @@
    {
     "coin": "BTC",
     "side": "long",
-    "hours": 43,
+    "hours": 45,
     "counts": [
      {
       "name": "HTX",
-      "hours": 38
+      "hours": 40
      },
      {
       "name": "Gate",
@@ -1478,7 +1478,7 @@
    {
     "coin": "BTC",
     "side": "short",
-    "hours": 43,
+    "hours": 45,
     "counts": [
      {
       "name": "KuCoin",
@@ -1486,7 +1486,7 @@
      },
      {
       "name": "Gate",
-      "hours": 13
+      "hours": 14
      },
      {
       "name": "BingX",
@@ -1495,18 +1495,22 @@
      {
       "name": "MEXC",
       "hours": 2
+     },
+     {
+      "name": "Bybit",
+      "hours": 1
      }
     ],
-    "changes": 17
+    "changes": 19
    },
    {
     "coin": "ETH",
     "side": "long",
-    "hours": 43,
+    "hours": 45,
     "counts": [
      {
       "name": "Gate",
-      "hours": 17
+      "hours": 19
      },
      {
       "name": "OKX",
@@ -1534,7 +1538,7 @@
    {
     "coin": "ETH",
     "side": "short",
-    "hours": 43,
+    "hours": 45,
     "counts": [
      {
       "name": "HTX",
@@ -1542,11 +1546,11 @@
      },
      {
       "name": "Binance",
-      "hours": 7
+      "hours": 8
      },
      {
       "name": "BingX",
-      "hours": 7
+      "hours": 8
      },
      {
       "name": "Bybit",
@@ -1557,12 +1561,12 @@
       "hours": 1
      }
     ],
-    "changes": 13
+    "changes": 14
    },
    {
     "coin": "SOL",
     "side": "long",
-    "hours": 43,
+    "hours": 45,
     "counts": [
      {
       "name": "OKX",
@@ -1578,7 +1582,7 @@
      },
      {
       "name": "Bybit",
-      "hours": 7
+      "hours": 9
      },
      {
       "name": "HTX",
@@ -1589,23 +1593,23 @@
       "hours": 1
      }
     ],
-    "changes": 18
+    "changes": 19
    },
    {
     "coin": "SOL",
     "side": "short",
-    "hours": 43,
+    "hours": 45,
     "counts": [
      {
       "name": "BingX",
       "hours": 14
      },
      {
-      "name": "Bybit",
-      "hours": 9
+      "name": "HTX",
+      "hours": 11
      },
      {
-      "name": "HTX",
+      "name": "Bybit",
       "hours": 9
      },
      {
@@ -1628,7 +1632,7 @@
   }
  },
  "data_issues": {
-  "snapshot": "2026-12-07T01:41:55.239Z",
+  "snapshot": "2026-12-07T02:26:56.851Z",
   "fees": {
    "total": 122,
    "notReported": [
@@ -1637,329 +1641,329 @@
      "name": "Cofinex",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 23111038495.37626
+     "oiUsd": 23174919687.518513
     },
     {
      "slug": "hyperliquid",
      "name": "Hyperliquid",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 4656449958.013515
+     "oiUsd": 4718212502.637299
     },
     {
      "slug": "ceex-exchange",
      "name": "CEEX exchange",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 2568435574.87674
+     "oiUsd": 2701617943.86814
     },
     {
      "slug": "bitbabyexchange",
      "name": "Bitbaby",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 941297322.9825422
+     "oiUsd": 965508321.3593905
     },
     {
      "slug": "evedex",
      "name": "EVEDEX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 936246753.7653815
+     "oiUsd": 939606088.611418
     },
     {
      "slug": "onebullex",
      "name": "OneBullEx",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 855638570.7196513
+     "oiUsd": 857900831.6414806
     },
     {
      "slug": "variational",
      "name": "Variational",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 555276413.853055
+     "oiUsd": 551496688.365915
     },
     {
      "slug": "aivora-exchange",
      "name": "Aivora Exchange",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 543729308.005098
+     "oiUsd": 545495522.9062297
     },
     {
      "slug": "bitfinex",
      "name": "Bitfinex",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 498602913.3827205
+     "oiUsd": 505771326.23189217
     },
     {
      "slug": "astx",
      "name": "ASTX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 405327487.43562084
+     "oiUsd": 413228466.5987892
     },
     {
      "slug": "bitrue",
      "name": "Bitrue",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 387771349.84440964
+     "oiUsd": 393383364.49030066
     },
     {
      "slug": "coinbase-derivatives-exchange",
      "name": "Coinbase Derivatives Exchange",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 346597597.65
+     "oiUsd": 350098621.05
     },
     {
      "slug": "lighter",
      "name": "Lighter",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 338523453.0955161
+     "oiUsd": 342780601.78984267
     },
     {
      "slug": "xex",
      "name": "BitxEX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 321097510.46753746
+     "oiUsd": 339714809.0472547
     },
     {
      "slug": "edgex",
      "name": "EdgeX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 215170962.2306347
+     "oiUsd": 224142693.8983747
     },
     {
      "slug": "alphax",
      "name": "AlphaX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 209727353.8154688
+     "oiUsd": 219401564.02330965
     },
     {
      "slug": "wisebitcoin",
      "name": "Batonex",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 168905278.77582046
+     "oiUsd": 171032232.47857007
     },
     {
      "slug": "websea",
      "name": "Websea",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 142649566.34924006
-    },
-    {
-     "slug": "bittap",
-     "name": "BitTap",
-     "maker": 0,
-     "taker": 0,
-     "oiUsd": 138945714.5566865
+     "oiUsd": 143930061.59306023
     },
     {
      "slug": "b2z-exchange",
      "name": "B2Z Exchange",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 137982154.34
+     "oiUsd": 140596515.56
+    },
+    {
+     "slug": "bittap",
+     "name": "BitTap",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 138693577.0092934
     },
     {
      "slug": "antarctic-exchange",
      "name": "Antarctic",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 110318516.80633973
+     "oiUsd": 111883487.70757148
     },
     {
      "slug": "hedgerx",
      "name": "HedgerX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 84900082.73171002
+     "oiUsd": 84397237.78253
     },
     {
      "slug": "apex-omni",
      "name": "ApeX Omni",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 78226820.93644314
+     "oiUsd": 82396913.33289112
     },
     {
      "slug": "pacifica",
      "name": "Pacifica",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 64889670.62482637
+     "oiUsd": 65673257.64781761
     },
     {
      "slug": "arcus",
      "name": "Arcus",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 53792200.37979133
+     "oiUsd": 55110795.88933182
     },
     {
      "slug": "ondoperps",
      "name": "Ondo Perps",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 49126705.74
+     "oiUsd": 49438904.89
     },
     {
      "slug": "idax-exchange",
      "name": "idax exchange",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 34631490.80522651
+     "oiUsd": 34350595.56171618
     },
     {
      "slug": "bitmarkets",
      "name": "BITmarkets",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 31944009.30656632
+     "oiUsd": 32511058.74647029
     },
     {
      "slug": "polymarket-perps",
      "name": "Polymarket Perps",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 27546802.747372
+     "oiUsd": 27704731.427546
     },
     {
      "slug": "extended",
      "name": "Extended",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 21302626.149593
+     "oiUsd": 21569236.6507945
     },
     {
      "slug": "txflow",
      "name": "TxFlow",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 17189424.0253811
+     "oiUsd": 17088287.41459297
     },
     {
      "slug": "aevo",
      "name": "Aevo",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 14873284.90248193
+     "oiUsd": 14981899.06970127
     },
     {
      "slug": "orderly-network-evm",
      "name": "Orderly",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 9652372.37127639
+     "oiUsd": 9857734.84880164
     },
     {
      "slug": "paradex-trade",
      "name": "Paradex",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 7977325.5655826
+     "oiUsd": 8066672.1718416
     },
     {
      "slug": "aden-decentralized-derivatives-exchange",
      "name": "ADEN",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 7553794.54914527
+     "oiUsd": 7545867.74656402
     },
     {
      "slug": "sunperp",
      "name": "SunX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 6271076.39340933
+     "oiUsd": 6271559.31476755
     },
     {
      "slug": "uzx",
      "name": "UZX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 3030865.16129151
+     "oiUsd": 2932562.55333524
     },
     {
      "slug": "imbx",
      "name": "IMBX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 1213688.07941529
+     "oiUsd": 1229823.15369934
     },
     {
      "slug": "gemini",
      "name": "Gemini",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 786450.817708
+     "oiUsd": 801105.12589573
     },
     {
      "slug": "hashkey-global",
      "name": "HashKey Global",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 621141.79981794
+     "oiUsd": 632542.91597528
     },
     {
      "slug": "fillx",
      "name": "Fillx",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 557499.82854251
-    },
-    {
-     "slug": "ktx",
-     "name": "KTX",
-     "maker": 0,
-     "taker": 0,
-     "oiUsd": 434252.81186
+     "oiUsd": 558905.30286979
     },
     {
      "slug": "bullbit",
      "name": "Bullbit",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 326590.83735625
+     "oiUsd": 324038.53327838
     },
     {
      "slug": "mandala",
      "name": "Mandala Exchange",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 280761.6635853
+     "oiUsd": 280726.3520853
     },
     {
      "slug": "hitbtc",
      "name": "HitBTC",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 280552.08664234
+     "oiUsd": 280505.69151839
     },
     {
      "slug": "bitcastle",
      "name": "Bitcastle",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 40778.01498229
+     "oiUsd": 40781.15520466
     },
     {
      "slug": "deriw",
      "name": "DeriW",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 2943.26044899
+     "oiUsd": 2943.43844473
+    },
+    {
+     "slug": "ktx",
+     "name": "KTX",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 0
     },
     {
      "slug": "koinbay",
@@ -1989,7 +1993,7 @@
      "name": "AEGET",
      "maker": 0.0004,
      "taker": 0.0004,
-     "oiUsd": 74457611.54341768
+     "oiUsd": 81563321.7966633
     }
    ],
    "missing": []
@@ -2002,13 +2006,13 @@
      "slug": "dydx-v4",
      "missing": 19,
      "total": 19,
-     "oiUsd": 17993612.750416666
+     "oiUsd": 18244635.92331336
     },
     {
      "slug": "xt",
      "missing": 3,
      "total": 36,
-     "oiUsd": 6918261.14789527
+     "oiUsd": 1193869.16945221
     },
     {
      "slug": "bitflyer",
@@ -2025,9 +2029,9 @@
     "mappedId": 32778,
     "expectedId": 74,
     "symbol": "DOGE",
-    "price": 0.04880294,
-    "referencePrice": 0.04881293,
-    "oiUsd": 125988470.7552
+    "price": 0.04954274,
+    "referencePrice": 0.04953275,
+    "oiUsd": 130627160.028
    },
    {
     "venue": "gate",
@@ -2035,9 +2039,9 @@
     "mappedId": 40757,
     "expectedId": 39470,
     "symbol": "GOOGL",
-    "price": 285.50471592,
-    "referencePrice": 285.30521926,
-    "oiUsd": 93766416.7152
+    "price": 286.92421135,
+    "referencePrice": 286.835925685,
+    "oiUsd": 94382900.5704
    },
    {
     "venue": "gate",
@@ -2045,9 +2049,9 @@
     "mappedId": 40686,
     "expectedId": 39517,
     "symbol": "QQQ",
-    "price": 653.73966322,
-    "referencePrice": 653.69970175,
-    "oiUsd": 48716879.274
+    "price": 655.17725729,
+    "referencePrice": 655.15727232,
+    "oiUsd": 48001574.4732
    },
    {
     "venue": "gate",
@@ -2055,9 +2059,9 @@
     "mappedId": 27872,
     "expectedId": 35336,
     "symbol": "TRUMP",
-    "price": 0.72330259,
-    "referencePrice": 0.72330259,
-    "oiUsd": 15932627.84
+    "price": 0.73045065,
+    "referencePrice": 0.73045065,
+    "oiUsd": 16122304.624
    },
    {
     "venue": "gate",
@@ -2065,9 +2069,9 @@
     "mappedId": 40718,
     "expectedId": 39471,
     "symbol": "AMZN",
-    "price": 254.30479892,
-    "referencePrice": 254.18491452,
-    "oiUsd": 4617892.537
+    "price": 255.12812441,
+    "referencePrice": 255.03819204,
+    "oiUsd": 4622834.6368
    },
    {
     "venue": "gate",
@@ -2075,9 +2079,9 @@
     "mappedId": 40694,
     "expectedId": 39732,
     "symbol": "SPY",
-    "price": 728.06799572,
-    "referencePrice": 727.77827507,
-    "oiUsd": 2189330.997
+    "price": 728.86184092,
+    "referencePrice": 728.68197619,
+    "oiUsd": 2209619.5704
    },
    {
     "venue": "mexc",
@@ -2085,9 +2089,9 @@
     "mappedId": 32778,
     "expectedId": 74,
     "symbol": "DOGE",
-    "price": 0.04880867,
-    "referencePrice": 0.04881293,
-    "oiUsd": 1341440
+    "price": 0.04951426,
+    "referencePrice": 0.04953275,
+    "oiUsd": 1339920
    }
   ],
   "interval_not_reported": {
