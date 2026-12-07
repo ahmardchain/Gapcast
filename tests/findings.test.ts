@@ -21,7 +21,7 @@ describe("realizedFunding", () => {
 const ex = (slug: string, taker = 0.05, maker = 0.02): ExchangeRow => ({ id: 1, slug, name: slug.toUpperCase(), maker_fees: maker, taker_fees: taker, oi_usd: 1e9, liquidity_score: 800 });
 const pr = (exSlug: string, rate: number | null, oi: number, quote = "USDT"): PairRow => ({ ex: exSlug, ex_id: 1, pair: `SOL/${quote}`, quote, funding_rate: rate, oi_usd: oi, vol_usd: 1e8, exclusions: [], outlier: false, last_updated: null });
 const snap = (run: string, pairs: PairRow[]): Snapshot => ({
-  run, exchanges: [ex("binance", 0.04), ex("okx"), ex("bybit", 0.055), ex("hyperliquid", 0, 0), ex("websea")], pairs: { SOL: pairs }, coinSlugs: { SOL: "solana" }, liqCrypto: [], receipts: [],
+  run, exchanges: [ex("binance", 0.04), ex("okx"), ex("bybit", 0.055), ex("hyperliquid", 0, 0), ex("websea")], pairs: { SOL: pairs }, coinSlugs: { SOL: "solana" }, coinIds: { SOL: 5426 }, venuePairs: {}, liqCrypto: [], receipts: [],
 });
 
 describe("realizedForCoin", () => {

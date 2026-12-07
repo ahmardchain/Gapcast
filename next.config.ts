@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  // the hourly archive is read at request time by /, /findings and /receipts
+  // pages read the small files scripts/build-derived.ts makes from the archive, and the committed findings
   outputFileTracingIncludes: {
-    "/": ["./data/archive/derivatives/*.jsonl.gz"],
-    "/findings": ["./data/archive/derivatives/*.jsonl.gz"],
-    "/receipts": ["./data/archive/derivatives/*.jsonl.gz"],
+    "/": ["./data/derived/**/*"],
+    "/findings": ["./data/findings/**/*"],
+    "/receipts": ["./data/derived/archive-stats.json"],
   },
   poweredByHeader: false,
   devIndicators: false,

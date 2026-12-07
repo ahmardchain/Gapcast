@@ -1,4 +1,4 @@
-import { loadSnapshots } from "@/lib/archive";
+import { archiveStats } from "@/lib/derived";
 import { callLog, cmcGet } from "@/lib/live";
 import { ReceiptLine } from "../components";
 
@@ -10,18 +10,8 @@ export default async function Receipts() {
   const k = key.r.ok ? key.r.data : null;
   const log = callLog();
 
-  let snaps: ReturnType<typeof loadSnapshots> = [];
-  let archiveErr: string | null = null;
-  try {
-    snaps = loadSnapshots(undefined, { slim: true });
-  } catch (e: any) {
-    archiveErr = String(e?.message ?? e);
-  }
-  const archiveCalls = snaps.flatMap((s) => s.receipts.map((r) => ({ ...r, run: s.run })));
-  const archiveCredits = archiveCalls.reduce((a, r) => a + (r.receipt?.credit_count ?? 0), 0);
-  const archiveFailed = archiveCalls.filter((r) => !r.ok);
-  const last = snaps.at(-1);
-
+  const st = archiveStats();
+  const archiveErr = st ? null : "the archive summary (data/derived/archive-stats.json) wasn't built for this deploy";
   return (
     <>
       <h1>Receipts</h1>
@@ -71,61 +61,60 @@ export default async function Receipts() {
         <>
           <div className="stats">
             <div className="stat">
-              <div className="v">{snaps.length}</div>
+              <div className="v">{st!.snapshots}</div>
               <div className="k">hourly snapshots</div>
             </div>
             <div className="stat">
-              <div className="v">{archiveCalls.length.toLocaleString()}</div>
+              <div className="v">{st!.calls.toLocaleString()}</div>
               <div className="k">CMC calls recorded</div>
             </div>
             <div className="stat">
-              <div className="v">{archiveCredits.toLocaleString()}</div>
+              <div className="v">{st!.credits.toLocaleString()}</div>
               <div className="k">credits spent by the archiver</div>
             </div>
             <div className="stat">
-              <div className="v">{archiveFailed.length}</div>
+              <div className="v">{st!.failed.length}</div>
               <div className="k">failed calls (kept, not hidden)</div>
             </div>
           </div>
           <p className="small muted">
-            Each hour a GitHub Action calls CMC for 20 coins&apos; perp markets, the exchange fee list and liquidations, and appends the trimmed responses with their receipts and SHA-256 hashes to{" "}
-            <code>data/archive/derivatives/YYYY-MM-DD.jsonl.gz</code> in the public repo. First snapshot: {snaps[0]?.run ?? "—"}. Latest: {last?.run ?? "—"}.
+            Each hour the archiver records every perp on the 10 venues we rank ({st!.markets_latest.toLocaleString()} markets, {st!.coins.toLocaleString()} coins in the latest run) with one paged
+            call per venue, plus every venue&apos;s market for 20 major coins, the exchange fee list and liquidations. Trimmed responses go, with their receipts and SHA-256 hashes, into{" "}
+            <code>data/archive/derivatives/YYYY-MM-DD.jsonl.gz</code> in the public repo. Latest run: {st!.latest_credits} credits. First snapshot: {st!.first_run ?? "—"}. Latest: {st!.latest_run ?? "—"}.
           </p>
-          {last && (
-            <details>
-              <summary>Requests in the latest snapshot ({last.receipts.length})</summary>
-              <div className="scroll">
-                <table className="plain">
-                  <thead>
-                    <tr>
-                      <th>Endpoint</th>
-                      <th>Params</th>
-                      <th className="num">HTTP</th>
-                      <th className="num">Credits</th>
-                      <th>Response SHA-256</th>
+          <details>
+            <summary>Requests in the latest snapshot ({st!.latest_receipts.length})</summary>
+            <div className="scroll">
+              <table className="plain">
+                <thead>
+                  <tr>
+                    <th>Endpoint</th>
+                    <th>Params</th>
+                    <th className="num">HTTP</th>
+                    <th className="num">Credits</th>
+                    <th>Response SHA-256</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {st!.latest_receipts.map((r, i) => (
+                    <tr key={i}>
+                      <td className="mono small">{r.endpoint}</td>
+                      <td className="mono small">{new URLSearchParams(r.params).toString()}</td>
+                      <td className="num">{r.http}</td>
+                      <td className="num">{r.credits ?? "—"}</td>
+                      <td className="mono small dim">{r.sha256.slice(0, 16)}…</td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    {last.receipts.map((r, i) => (
-                      <tr key={i}>
-                        <td className="mono small">{r.receipt.endpoint}</td>
-                        <td className="mono small">{new URLSearchParams(r.receipt.params).toString()}</td>
-                        <td className="num">{r.receipt.http_status}</td>
-                        <td className="num">{r.receipt.credit_count ?? "—"}</td>
-                        <td className="mono small dim">{r.sha256.slice(0, 16)}…</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </details>
-          )}
-          {archiveFailed.length > 0 && (
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+          {st!.failed.length > 0 && (
             <details>
-              <summary>Failed archive calls ({archiveFailed.length})</summary>
-              {archiveFailed.map((r, i) => (
+              <summary>Failed archive calls ({st!.failed.length})</summary>
+              {st!.failed.map((r, i) => (
                 <div className="receipt" key={i}>
-                  {r.run} · {r.receipt.endpoint} · HTTP {r.receipt.http_status} · {r.receipt.error_message ?? ""}
+                  {r.run} · {r.endpoint} · HTTP {r.http} · {r.message ?? ""}
                 </div>
               ))}
             </details>

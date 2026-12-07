@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { fundingSeries, loadSnapshots } from "@/lib/archive";
-import { COINS, findCoin } from "@/lib/coins";
+import { catalog, seriesFor } from "@/lib/derived";
 import { buildBill, crowdedSide, type Exclusion, type Side, type VenueCost } from "@/lib/cost";
 import { age, compactUsd, holdLabel, pct, usd } from "@/lib/format";
-import { liveInputs } from "@/lib/live";
+import { liveInputs, resolveLive, type Coin, type LiveInputs } from "@/lib/live";
 import { Sparkline, ReceiptLine } from "./components";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +17,7 @@ function num(v: string | undefined, def: number, lo: number, hi: number) {
 
 const WHY: Record<Exclusion, string> = {
   no_funding_rate: "CMC has no funding rate for this market",
-  interval_unknown: "funding interval unknown (CMC doesn't report it; not in our checked table)",
+  interval_unknown: "funding interval unknown (CMC doesn't report it, and we can't read it from this venue for this contract)",
   fee_not_reported: "fee not reported (CMC shows 0% / 0%) — enter your fee above to include it",
   fee_suspect: "fee looks wrong (e.g. 0.0004 — probably a fraction, not a percent)",
   fee_missing: "no fee data",
@@ -29,7 +28,7 @@ const WHY: Record<Exclusion, string> = {
 
 export default async function Page({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
-  const coin = findCoin(one(sp.coin)) ?? findCoin("SOL")!;
+  const q = (one(sp.coin) ?? "SOL").slice(0, 60);
   const side: Side = one(sp.side) === "short" ? "short" : "long";
   const size = num(one(sp.size), 1000, 10, 100_000_000);
   const hold = one(sp.hours) ? num(one(sp.hours), 168, 1, 2160) : num(one(sp.days), 7, 1 / 24, 90) * 24;
@@ -37,21 +36,26 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
   const feeRaw = one(sp.fee);
   const fee = feeRaw != null && feeRaw !== "" && Number.isFinite(Number(feeRaw)) ? Math.min(1, Math.max(0, Number(feeRaw))) : null;
 
-  const live = await liveInputs(coin);
+  const res = await resolveLive(q);
+  const coin = res.coin;
+  const live: LiveInputs | null = coin ? await liveInputs(coin) : null;
   const now = new Date();
-  const bill = buildBill(live.markets, coin.symbol, { side, sizeUsd: size, holdHours, takerPctOverride: fee }, { now, staleMinutes: 60 });
+  const bill = buildBill(live?.markets ?? [], coin?.symbol ?? "", { side, sizeUsd: size, holdHours, takerPctOverride: fee }, { now, staleMinutes: 60 });
 
-  let series: Record<string, { t: string; rate: number }[]> = {};
-  let archiveNote = "";
-  try {
-    const snaps = loadSnapshots(undefined, { slim: true });
-    const cutoff = Date.now() - 72 * 3_600_000;
-    series = fundingSeries(snaps.filter((s) => Date.parse(s.run) >= cutoff), coin.symbol);
-    archiveNote = `${snaps.length} hourly snapshots archived since ${snaps[0]?.run.slice(0, 16).replace("T", " ") ?? "—"} UTC`;
-  } catch (e: any) {
-    archiveNote = `Archive unavailable: ${e?.message ?? e}`;
-  }
+  const cat = catalog();
+  const suggestions = (cat?.coins ?? []).slice(0, 400);
+  const sr = coin ? seriesFor(coin.id) : null;
+  const series: Record<string, { t: string; rate: number }[]> = Object.fromEntries(
+    Object.entries(sr?.venues ?? {}).map(([ex, v]) => [ex, v.points.map(([t, rate]) => ({ t, rate }))]),
+  );
+  const since = (t: string) => `${t.slice(0, 16).replace("T", " ")} UTC`;
+  const historyNote = !cat
+    ? "Funding history unavailable: the archive summary wasn't built for this deploy"
+    : sr
+      ? `Funding history for ${coin!.label} since ${since(sr.first_seen)} (our hourly archive; CMC has no funding history)`
+      : `No archived funding history for ${coin?.label ?? q} yet: we record every perp on the ranked venues each hour, and this coin isn't among them`;
 
+  if (!coin || !live) return <NoCoin q={q} res={res} side={side} size={size} holdHours={holdHours} fee={fee} suggestions={suggestions} />;
   const liq = live.liq;
   const crowd = liq ? crowdedSide({ long: liq.long24h, short: liq.short24h }, "24h", coin.label) : null;
   const crowd1h = liq ? crowdedSide({ long: liq.long1h, short: liq.short1h }, "1h", coin.label) : null;
@@ -70,13 +74,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
       <form className="calc panel" method="get">
         <label>
           Coin
-          <select name="coin" defaultValue={coin.label}>
-            {COINS.map((c) => (
-              <option key={c.slug} value={c.label}>
-                {c.label}
-              </option>
-            ))}
-          </select>
+          <CoinInput value={coin.label} suggestions={suggestions} />
         </label>
         <div>
           <div className="small muted" style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: 0.4, marginBottom: 6 }}>Side</div>
@@ -129,7 +127,14 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
           </p>
         </section>
       ) : (
-        !live.errors.length && <div className="alert info">Not enough venues with complete data to rank {coin.label} right now. Venues and the reason each is left out are listed below.</div>
+        !live.errors.length &&
+        (live.allPairs === 0 ? (
+          <div className="alert info">
+            CoinMarketCap lists no perpetual futures for {coin.name} ({coin.symbol}), so there is no holding cost to compare. <a href={`#r-${live.calls.pairs.id}`}>See the request</a>.
+          </div>
+        ) : (
+          <div className="alert info">Not enough venues with complete data to rank {coin.label} right now. Venues and the reason each is left out are listed below.</div>
+        ))
       )}
 
       {crowd && crowd.side && (
@@ -197,7 +202,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
       </div>
       <p className="small dim">
         Ranked = top 15 venues by open interest (at least $1M) that have a funding rate, a known funding interval and a reported fee. Rate shown is per funding interval as the venue reports it; the
-        sparkline is that rate scaled to 8h so venues are comparable. {archiveNote}.
+        sparkline is that rate scaled to 8h so venues are comparable. {historyNote}.
       </p>
 
       {bill.thin.length > 0 && (
@@ -286,8 +291,9 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
           <Link href="/findings">findings page</Link> show how much they moved in our own hourly archive. Price moves, slippage, spread and borrowing are not included.
         </p>
         <p style={{ marginBottom: 0 }}>
-          CMC reports each venue&apos;s raw per-interval rate but not the interval, so we keep a small checked table (Binance, Bybit, OKX, Hyperliquid and others), each with its source. Venues not in it
-          are listed but not ranked.
+          CMC reports each venue&apos;s raw per-interval rate but not the interval, and the interval differs by contract (about 40% of perps settle every 4h, not 8h). We read each contract&apos;s
+          interval from the venue&apos;s own API (OKX, Gate, MEXC, KuCoin, Bitget, BingX, HTX; Hyperliquid is always hourly). Binance and Bybit block our servers, so we assume their 8h default only when
+          every other venue that lists the coin settles it every 8h. Anything else is listed but not ranked.
         </p>
       </div>
 
@@ -296,10 +302,61 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
         <ReceiptLine call={live.calls.pairs} label="Perp markets + funding rates" />
         <ReceiptLine call={live.calls.exchanges} label="Exchange fees + open interest" />
         <ReceiptLine call={live.calls.liq} label="Liquidations" />
+        {res.calls.map((c) => (
+          <ReceiptLine key={c.id} call={c} label="Coin lookup (0 credits)" />
+        ))}
         <p className="small dim" style={{ marginBottom: 0 }}>
           Each request is made server-side with our CMC key and cached for 60 seconds. The hash is SHA-256 of the JSON response. All calls: <Link href="/receipts">/receipts</Link>.
         </p>
       </div>
+    </>
+  );
+}
+
+function CoinInput({ value, suggestions }: { value: string; suggestions: { id: number; symbol: string }[] }) {
+  return (
+    <>
+      <input name="coin" defaultValue={value} list="coins" autoComplete="off" spellCheck={false} placeholder="SOL, wif, ethena…" />
+      <datalist id="coins">
+        {[...new Set(suggestions.map((c) => (c.symbol === "GRAM" ? "TON" : c.symbol)))].map((s) => (
+          <option key={s} value={s} />
+        ))}
+      </datalist>
+    </>
+  );
+}
+
+function NoCoin(p: { q: string; res: Awaited<ReturnType<typeof resolveLive>>; side: Side; size: number; holdHours: number; fee: number | null; suggestions: { id: number; symbol: string }[] }) {
+  return (
+    <>
+      <h1>What your perp really costs to hold — on every exchange, before you open it.</h1>
+      <form className="calc panel" method="get">
+        <label>
+          Coin
+          <CoinInput value={p.q} suggestions={p.suggestions} />
+        </label>
+        <input type="hidden" name="side" value={p.side} />
+        <input type="hidden" name="size" value={p.size} />
+        <input type="hidden" name="days" value={+(p.holdHours / 24).toFixed(2)} />
+        {p.fee != null && <input type="hidden" name="fee" value={p.fee} />}
+        <button className="go wide" type="submit">
+          Show the bill
+        </button>
+      </form>
+      <div className={`alert ${p.res.error ? "err" : "info"}`}>
+        {p.res.error ?? (
+          <>
+            We couldn&apos;t find &ldquo;{p.q}&rdquo; on CoinMarketCap. Try a ticker (SOL, WIF, ENA) or a name (dogwifhat, Ethena).
+          </>
+        )}
+      </div>
+      {p.res.calls.length > 0 && (
+        <div className="panel">
+          {p.res.calls.map((c) => (
+            <ReceiptLine key={c.id} call={c} label="Coin lookup (0 credits)" />
+          ))}
+        </div>
+      )}
     </>
   );
 }

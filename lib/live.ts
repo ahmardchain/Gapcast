@@ -6,7 +6,8 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { createClient, curlFor, type CmcResult, type Params, type Receipt } from "./cmc";
-import { type Coin } from "./coins";
+import { perpIds } from "./derived";
+import { ALIASES, normalizeQuery, resolveCoin, type MapRow } from "./resolve";
 import { onePerExchange, type VenueMarket } from "./cost";
 import { exchangeRowFromCmc, pairRowFromCmc, toVenueMarkets } from "./markets";
 
@@ -35,7 +36,57 @@ export const ALLOWED = new Set([
   "/v5/exchange/derivatives/list",
   "/v5/derivatives/liquidations/cryptocurrency/list/latest",
   "/v1/key/info",
+  "/v1/cryptocurrency/map",
 ]);
+
+export const DAY_MS = 24 * 3_600_000;
+
+/** A coin as the calculator needs it. */
+export interface Coin {
+  id: number;
+  slug: string;
+  symbol: string; // CMC symbol
+  name: string;
+  label: string; // what we show (TON for CMC's GRAM)
+}
+
+export interface Resolution {
+  coin: Coin | null;
+  query: string;
+  calls: Call[];
+  error: string | null;
+}
+
+const LABELS: Record<number, string> = { 11419: "TON" };
+
+/**
+ * Resolve a typed coin with /v1/cryptocurrency/map (0 credits, cached 24h): first by symbol,
+ * then against the full active list for names and slugs.
+ */
+export async function resolveLive(q: string): Promise<Resolution> {
+  const query = normalizeQuery(q);
+  const calls: Call[] = [];
+  if (!query) return { coin: null, query, calls, error: null };
+  const ids = perpIds();
+  const toCoin = (r: MapRow): Coin => ({ id: r.id, slug: r.slug, symbol: r.symbol, name: r.name, label: LABELS[r.id] ?? r.symbol });
+
+  if (/^[A-Za-z0-9.$]{1,15}$/.test(query) && !ALIASES[query.toUpperCase()]) {
+    const bySym = await cmcGet("/v1/cryptocurrency/map", { symbol: query.toUpperCase() }, DAY_MS);
+    calls.push(bySym.call);
+    const hit = bySym.r.ok ? resolveCoin(query, bySym.r.data ?? [], ids) : null;
+    if (hit) return { coin: toCoin(hit), query, calls, error: null };
+  }
+  const rows: MapRow[] = [];
+  for (const start of [1, 5001, 10001]) {
+    const page = await cmcGet("/v1/cryptocurrency/map", { listing_status: "active", start, limit: 5000 }, DAY_MS);
+    calls.push(page.call);
+    if (!page.r.ok) return { coin: null, query, calls, error: `CoinMarketCap coin list request failed: HTTP ${page.call.receipt.http_status} ${page.call.receipt.error_message ?? ""}`.trim() };
+    rows.push(...(page.r.data ?? []));
+    if ((page.r.data ?? []).length < 5000) break;
+  }
+  const hit = resolveCoin(query, rows, ids);
+  return { coin: hit ? toCoin(hit) : null, query, calls, error: null };
+}
 
 export async function cmcGet(endpoint: string, params: Params, ttl = TTL_MS): Promise<{ r: CmcResult; call: Call }> {
   if (!ALLOWED.has(endpoint)) throw new Error(`endpoint not allowed: ${endpoint}`);
@@ -77,7 +128,7 @@ export interface LiveInputs {
 
 export async function liveInputs(coin: Coin): Promise<LiveInputs> {
   const [pairs, exchanges, liq] = await Promise.all([
-    cmcGet("/v5/cryptocurrency/derivatives/market-pairs/list/latest", { crypto_slug: coin.slug, category: "perpetual", limit: 1000 }),
+    cmcGet("/v5/cryptocurrency/derivatives/market-pairs/list/latest", { crypto_id: coin.id, category: "perpetual", limit: 1000 }),
     cmcGet("/v5/exchange/derivatives/list", { limit: 500 }),
     cmcGet("/v5/derivatives/liquidations/cryptocurrency/list/latest", { limit: 250 }),
   ]);
@@ -86,7 +137,7 @@ export async function liveInputs(coin: Coin): Promise<LiveInputs> {
   if (!exchanges.r.ok) errors.push({ what: "exchange fees", call: exchanges.call });
   if (!liq.r.ok) errors.push({ what: "liquidations", call: liq.call });
 
-  const pairRows = pairs.r.ok ? (pairs.r.data?.market_pairs ?? []).map((p: any) => pairRowFromCmc(p, coin.id)).filter(Boolean) : [];
+  const pairRows = pairs.r.ok ? (pairs.r.data?.market_pairs ?? []).map((p: any) => pairRowFromCmc(p, coin.id)).filter((p: unknown): p is NonNullable<typeof p> => !!p) : [];
   const exRows = exchanges.r.ok ? (exchanges.r.data?.exchanges ?? []).map(exchangeRowFromCmc) : [];
   const liqRow = liq.r.ok ? (liq.r.data?.cryptocurrencies ?? []).find((c: any) => c.slug === coin.slug || c.crypto_id === coin.id) : null;
   const q = liqRow?.quotes?.[0];

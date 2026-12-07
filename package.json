@@ -9,10 +9,11 @@
     "check:derivatives": "NODE_USE_ENV_PROXY=1 tsx scripts/check-derivatives.ts",
     "archive:derivatives": "NODE_USE_ENV_PROXY=1 tsx scripts/archive-derivatives.ts",
     "validate:funding": "NODE_USE_ENV_PROXY=1 tsx scripts/validate-funding.ts",
-    "dev": "NODE_USE_ENV_PROXY=1 next dev",
-    "build": "next build",
+    "dev": "tsx scripts/build-derived.ts && NODE_USE_ENV_PROXY=1 next dev",
+    "build": "tsx scripts/build-derived.ts && next build",
     "start": "next start",
-    "intervals": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-intervals.ts"
+    "intervals": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-intervals.ts",
+    "derived": "tsx scripts/build-derived.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
