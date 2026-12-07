@@ -9,10 +9,10 @@
 **Track:** Markets and Trading Tools
 
 **Links**
-- Live app: _Vercel URL_
+- Live app: https://gapcast.vercel.app
 - GitHub: https://github.com/ahmardchain/Gapcast
 - Demo video: _YouTube/Loom URL_
-- Findings: _Vercel URL_/findings · Receipts: _Vercel URL_/receipts
+- Findings: https://gapcast.vercel.app/findings · Receipts: https://gapcast.vercel.app/receipts
 
 ---
 

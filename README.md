@@ -17,9 +17,9 @@ Gapcast prices a perpetual-futures position on every exchange CoinMarketCap list
 
 | | |
 | --- | --- |
-| **Live app** | _Vercel link added at deploy_ |
-| **Findings** | [`/findings`](#what-it-found) · [data/findings/findings.json](data/findings/findings.json) |
-| **Receipts** | `/receipts`: every CMC call with its params, credits and response hash |
+| **Live app** | **[gapcast.vercel.app](https://gapcast.vercel.app)** · [SOL example](https://gapcast.vercel.app/?coin=SOL&side=long&size=1000&days=7) |
+| **Findings** | [gapcast.vercel.app/findings](https://gapcast.vercel.app/findings) · [data/findings/findings.json](data/findings/findings.json) |
+| **Receipts** | [gapcast.vercel.app/receipts](https://gapcast.vercel.app/receipts): every CMC call with its params, credits and response hash |
 | **Archive** | [data/archive/derivatives/](data/archive/derivatives) (hourly, gzip JSONL) |
 | **Demo video** | _added at submission_ |
 | **Track** | CoinMarketCap API hackathon, **Markets and Trading Tools** |
@@ -47,7 +47,7 @@ A perp trader compares trading fees, but fees are paid once. Funding is paid eve
 
 ## Try it in 60 seconds
 
-1. Open the live app at **`/?coin=SOL&side=long&size=1000&days=7`**: a $1,000 SOL long held for 7 days.
+1. Open **[gapcast.vercel.app/?coin=SOL&side=long&size=1000&days=7](https://gapcast.vercel.app/?coin=SOL&side=long&size=1000&days=7)**: a $1,000 SOL long held for 7 days.
 2. Read the verdict line ("holding it on HTX costs $X more than on Bybit"), then the ranked venues, each with fees, funding, total, a link to the venue's own fee schedule and a 72-hour funding sparkline from our archive.
 3. Type **any** coin: `wif`, `ethena`, `TON`, `dogwifhat`. It is resolved through CMC's coin map and priced live. A coin with no perps says so.
 4. Click any underlined number to reach the CMC request behind it (endpoint, params, time, credits, SHA-256), then **View raw JSON**.
