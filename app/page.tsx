@@ -108,6 +108,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
         <button className="go wide" type="submit">
           Show the bill
         </button>
+        <QuickCoins current={coin.label} side={side} size={size} holdHours={holdHours} fee={fee} count={cat?.coins.length ?? null} />
         <p className="hint">Leave the fee empty to use each exchange&apos;s base taker fee as reported to CMC. If you pay a VIP or discounted rate, enter it — it then applies to every venue. Each venue links to its own fee schedule.</p>
       </form>
 
@@ -352,10 +353,32 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
   );
 }
 
+const QUICK = ["BTC", "ETH", "SOL", "XRP", "DOGE", "BNB", "HYPE", "SUI", "WIF", "ENA", "PEPE", "TON", "LINK", "AVAX", "ADA", "LTC"];
+
+/** One-click coins: the input's suggestion list only shows matches for what is already typed. */
+function QuickCoins(p: { current: string; side: Side; size: number; holdHours: number; fee: number | null; count: number | null }) {
+  const href = (c: string) => {
+    const q = new URLSearchParams({ coin: c, side: p.side, size: String(p.size), days: String(+(p.holdHours / 24).toFixed(2)) });
+    if (p.fee != null) q.set("fee", String(p.fee));
+    return `/?${q}`;
+  };
+  return (
+    <div className="quick">
+      <span className="dim">Popular:</span>
+      {QUICK.map((c) => (
+        <a key={c} href={href(c)} className={c === p.current ? "on" : ""}>
+          {c}
+        </a>
+      ))}
+      <span className="dim">or type any coin{p.count ? ` (${p.count.toLocaleString("en-US")} with perps on the ranked venues, plus anything else on CMC)` : ""}: ticker or name.</span>
+    </div>
+  );
+}
+
 function CoinInput({ value, suggestions }: { value: string; suggestions: { id: number; symbol: string }[] }) {
   return (
     <>
-      <input name="coin" defaultValue={value} list="coins" autoComplete="off" spellCheck={false} placeholder="SOL, wif, ethena…" />
+      <input name="coin" defaultValue={value} list="coins" autoComplete="off" spellCheck={false} placeholder="Type any coin: SOL, wif, ethena…" />
       <datalist id="coins">
         {[...new Set(suggestions.map((c) => (c.symbol === "GRAM" ? "TON" : c.symbol)))].map((s) => (
           <option key={s} value={s} />
