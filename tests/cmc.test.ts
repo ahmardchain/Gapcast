@@ -56,8 +56,8 @@ describe("createClient.get", () => {
     expect(calls[0].headers?.["X-CMC_PRO_API_KEY"]).toBeUndefined();
   });
   it("403 / 1006 plan error (real fixture) is not ok and not retried", async () => {
-    const { f, calls } = fakeFetch([{ status: 403, body: fixture("rwa_hist_1006.json") }]);
-    const r = await createClient({ apiKey: KEY, fetchImpl: f, sleep: noSleep }).get("/v5/real-world-assets/quotes/historical");
+    const { f, calls } = fakeFetch([{ status: 403, body: fixture("plan_error_1006.json") }]);
+    const r = await createClient({ apiKey: KEY, fetchImpl: f, sleep: noSleep }).get("/v5/derivatives/liquidations/exchange/list/latest");
     expect(r.ok).toBe(false);
     expect(r.data).toBeNull();
     expect(r.receipt.error_code).toBe(1006);
@@ -65,7 +65,7 @@ describe("createClient.get", () => {
     expect(calls).toHaveLength(1);
   });
   it("400 beyond-plan-window error (real fixture) is not retried", async () => {
-    const { f, calls } = fakeFetch([{ status: 400, body: fixture("v3_hist_beyond_plan.json") }]);
+    const { f, calls } = fakeFetch([{ status: 400, body: fixture("history_window_400.json") }]);
     const r = await createClient({ fetchImpl: f, sleep: noSleep, apiKey: KEY }).get("/v3/cryptocurrency/quotes/historical");
     expect(r.ok).toBe(false);
     expect(r.receipt.error_message).toMatch(/1 months/);
