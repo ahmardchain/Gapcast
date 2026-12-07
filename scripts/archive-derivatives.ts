@@ -10,6 +10,8 @@
  *   { kind: "pairs", coin, ... }  /v5/cryptocurrency/derivatives/market-pairs/list/latest (perpetual)
  *   { kind: "liq_crypto", ... }   /v5/derivatives/liquidations/cryptocurrency/list/latest
  *   { kind: "liq_exchange", ... } /v5/derivatives/liquidations/exchange/list/latest
+ *   { kind: "venue_pairs", venue, page, ... } /v5/exchange/derivatives/market-pairs/list/latest
+ *       every perp on each venue we can rank (since 2026-12-07), paged by 1000
  * Every line carries the receipt (endpoint, params, time, credits) and a sha256 of the raw body.
  * Raw values only: no interpretation, no interval assumptions.
  */
@@ -18,6 +20,8 @@ import { appendFileSync, mkdirSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { join } from "node:path";
 import { createClient, type CmcResult, type Params } from "../lib/cmc";
+import { fetchAllPages, PAGE_LIMIT, VENUE_PAIRS_ENDPOINT, venuePairRowFromCmc } from "../lib/venuePairs";
+import { RANKABLE_VENUES } from "../lib/venues";
 
 /** Top-20 perp coins by slug (frozen at archive start, 2026-12-04; slugs avoid symbol clashes). */
 export const ARCHIVE_COINS = [
@@ -87,6 +91,26 @@ async function main() {
             vol_usd: q.volume_24h ?? null, exclusions: p.exclusions ?? [], outlier: p.outlier_detected ?? false, last_updated: er.last_updated ?? q.last_updated,
           };
         }),
+    });
+  }
+
+  // every perp on each venue we can rank (one paged call per venue)
+  const exIds = new Map<string, number>((ex.data?.exchanges ?? []).map((e: any) => [e.exchange_slug, e.exchange_id]));
+  for (const slug of RANKABLE_VENUES) {
+    const { pages } = await fetchAllPages(
+      (start, limit) => get(VENUE_PAIRS_ENDPOINT, { exchange_slug: slug, category: "perpetual", start, limit }),
+      (r) => r.data?.market_pairs?.length ?? 0,
+      PAGE_LIMIT,
+    );
+    pages.forEach((r, i) => {
+      const d = r.data ?? {};
+      const venue = { slug, id: d.exchange_id ?? exIds.get(slug), name: d.exchange_name };
+      write("venue_pairs", r, {
+        venue,
+        page: i + 1,
+        num_market_pairs: d.num_market_pairs ?? null,
+        pairs: (d.market_pairs ?? []).map((p: any) => venuePairRowFromCmc(p, { slug, id: venue.id })).filter(Boolean),
+      });
     });
   }
 

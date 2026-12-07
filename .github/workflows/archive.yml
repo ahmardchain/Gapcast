@@ -33,6 +33,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Refresh funding intervals from venue APIs (once a day; failures keep the old table)
+        run: npx tsx scripts/fetch-intervals.ts --daily || true
       - name: Archive snapshot
         env:
           CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
@@ -43,7 +45,7 @@ jobs:
         run: |
           git config user.name "gapcast-archiver"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/archive/derivatives
+          git add data/archive/derivatives data/intervals
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "archive: hourly derivatives snapshot $(date -u +%Y-%m-%dT%H:%MZ) (GitHub Actions)"
           for i in 1 2 3 4; do
