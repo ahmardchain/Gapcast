@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { RANKABLE_VENUES } from "../lib/venues";
 import { describe, expect, it } from "vitest";
-import { B_END, B_START, END, EX_END, renderBudget, renderBudgetShort, windowNote, EX_START, exampleLeg, gapClaim, renderExample, renderVerdict, V_END, V_START, headlineDollars, headlineQuote, headlineSentence, renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, START, SUB_END, SUB_START } from "../lib/readmeBlock";
+import { B_END, B_START, END, EX_END, renderBudget, renderBudgetShort, spreadReady, windowNote, EX_START, exampleLeg, gapClaim, renderExample, renderVerdict, V_END, V_START, headlineDollars, headlineQuote, headlineSentence, renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, START, SUB_END, SUB_START } from "../lib/readmeBlock";
 
 const f = JSON.parse(readFileSync("data/findings/findings.json", "utf8"));
 
@@ -95,5 +95,15 @@ describe("README findings block", () => {
     const sub = readFileSync("SUBMISSION.md", "utf8");
     expect(sub).toContain(B_START);
     expect(replaceBetween(sub, renderBudgetShort(f), B_START, B_END)).toBe(sub);
+  });
+  it("spread row is left out under 24 hours and rendered from the data after", () => {
+    const at = (hours: number) => ({ ...f, spread: { ...f.spread, hours, min_hours: 24, coins_compared: 40, over_threshold: 31, median_spread_pct: 18.4 } });
+    expect(spreadReady(at(1))).toBe(false);
+    expect(renderBlock(at(1))).not.toContain("Spread across the market");
+    expect(renderSubmissionBlock(at(1))).not.toContain("Spread across the market");
+    expect(spreadReady(at(30))).toBe(true);
+    expect(renderBlock(at(30))).toContain("On **31 of 40** coins with two or more liquid venues");
+    expect(renderBlock(at(30))).toContain(`more than ${f.inputs.spread_threshold_pct_a_year}% a year`);
+    expect(renderSubmissionBlock(at(30))).toContain("over 30 hours (median spread 18.4% a year)");
   });
 });

@@ -26,6 +26,7 @@ const SIZE = 1000;
 const MAX_GAP_MIN = 70; // readings further apart than this break the gap-free stretch
 const PLAN_CREDITS = 450_000; // monthly credits on the hackathon plan
 const RUNS_PER_MONTH = 24 * 30.4375; // hourly
+const SPREAD_MIN_HOURS = 24; // the spread finding needs at least a day of per-venue readings
 const SPREAD_THRESHOLD_PCT = 10; // "% a year" threshold for finding 2, fixed before looking at the data
 const FEATURED = [
   { id: 1, symbol: "BTC" },
@@ -151,6 +152,8 @@ const findings = {
   holding: holding.map(compactGap),
   spread: {
     hours: (to - venueFrom) / 3_600_000,
+    min_hours: SPREAD_MIN_HOURS,
+    since: new Date(venueFrom).toISOString(),
     coins_compared: spreads.length,
     over_threshold: over.length,
     median_spread_pct: median(spreads.map((r) => r.spreadPct)),

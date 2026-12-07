@@ -133,7 +133,7 @@ export default function Findings() {
       </details>
 
       <h2>2. How far apart liquid venues are</h2>
-      {sp.coins_compared > 0 ? (
+      {sp.hours >= (sp.min_hours ?? 24) && sp.coins_compared > 0 ? (
         <>
           <p>
             On <b>{sp.over_threshold}</b> of <b>{sp.coins_compared}</b> coins listed on at least two liquid venues, the cheapest and most expensive venue differed by more than{" "}
@@ -171,7 +171,9 @@ export default function Findings() {
           </div>
         </>
       ) : (
-        <div className="alert info">Not enough hours of per-venue recording yet to compare coins across the market. This fills in as the archive grows.</div>
+        <div className="alert info">
+          Collecting since {utc(sp.since ?? f.inputs.windows.market_spread.from)}: {sp.hours.toFixed(0)} of the {sp.min_hours ?? 24} hours of per-venue readings this comparison needs. It appears here and in the README once there is a full day.
+        </div>
       )}
 
       <h2>3. Does the cheapest venue stay cheapest?</h2>

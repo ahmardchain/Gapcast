@@ -82,14 +82,13 @@ export function renderBlock(f: any): string {
       `${day(win.from)} → ${day(win.to)}`,
       `${data}, [every settlement](${REPO}/data/findings/headline-settlements.json)`,
     ]);
-  rows.push([
-    "**Spread across the market**",
-    sp.coins_compared > 0
-      ? `On **${sp.over_threshold} of ${sp.coins_compared}** coins listed on two or more liquid venues, the cheapest and most expensive venue differed by more than ${f.inputs.spread_threshold_pct_a_year}% a year in funding (median ${sp.median_spread_pct?.toFixed(1)}% a year).`
-      : "Collecting: per-venue recording began recently; this fills in as the archive grows.",
-    `${day(f.inputs.windows.market_spread.from)} → ${day(f.inputs.windows.market_spread.to)} (${Math.round(sp.hours)}h)`,
-    data,
-  ]);
+  if (spreadReady(f))
+    rows.push([
+      "**Spread across the market**",
+      spreadSentence(f),
+      `${day(f.inputs.windows.market_spread.from)} → ${day(f.inputs.windows.market_spread.to)} (${Math.round(sp.hours)}h)`,
+      data,
+    ]);
   const pf = (f.persistence.featured as any[]).filter((p) => p.hours > 0);
   if (pf.length) {
     const most = [...pf].sort((a, b) => b.counts[0].hours / b.hours - a.counts[0].hours / a.hours)[0];
@@ -162,10 +161,7 @@ export function renderSubmissionBlock(f: any): string {
   const q = headlineQuote(f);
   if (q) out.push(`- **Same position, different bill.** ${q} ${headlineDollars(f)} Both are liquid venues; ${usd(h.gapFunding)} of the gap is funding charged at ${h.priciest.settlements} real settlements.`);
   else if (hs) out.push(`- **Same position, different bill.** ${hs} Both are liquid venues; ${usd(h.gapFunding)} of the gap is funding charged at ${h.priciest.settlements} real settlements.`);
-  if (sp.coins_compared > 0)
-    out.push(
-      `- **Spread across the market.** On **${sp.over_threshold} of ${sp.coins_compared}** coins listed on two or more liquid venues, the cheapest and most expensive venue differed by more than ${f.inputs.spread_threshold_pct_a_year}% a year in funding (median ${sp.median_spread_pct?.toFixed(1)}% a year, over ${Math.round(sp.hours)} hours).`,
-    );
+  if (spreadReady(f)) out.push(`- **Spread across the market.** ${spreadSentence(f)}`);
   const pf = (f.persistence.featured as any[]).filter((p) => p.hours > 0);
   if (pf.length) {
     const most = [...pf].sort((a, b) => b.counts[0].hours / b.hours - a.counts[0].hours / a.hours)[0];
@@ -282,4 +278,16 @@ export function renderBudget(f: any): string {
     ? ` \`/v1/cryptocurrency/map\` and \`/v1/key/info\` cost ${cc.credits["/v1/cryptocurrency/map"]} and ${cc.credits["/v1/key/info"]} credits by CMC's own \`credit_count\`, and the account's usage didn't move across the check (${cc.usage_before.day} → ${cc.usage_after.day} credits used that day; [${cc.file.split("/").at(-1)}](${cc.file}), \`npm run credit:check\`).`
     : "";
   return `${B_START}**Budget** (${c.plan_monthly.toLocaleString("en-US")} credits a month): the latest hourly archive run (${day(c.run)}) cost **${c.total} credits** by the \`credit_count\` on its receipts (${parts.join(" + ")}), about **${perMonth(c).txt} a month, ${perMonth(c).pct}% of the plan**.${free}${B_END}`;
+}
+
+/** The spread finding is shown only once per-venue recording covers at least `min_hours` (24) and two coins compare. */
+export function spreadReady(f: any): boolean {
+  const sp = f.spread;
+  return sp.hours >= (sp.min_hours ?? 24) && sp.coins_compared > 0;
+}
+
+export function spreadSentence(f: any): string {
+  const sp = f.spread;
+  const l = f.inputs.liquid;
+  return `On **${sp.over_threshold} of ${sp.coins_compared}** coins with two or more liquid venues (open interest and 24h volume of at least $${l.minOiUsd / 1e6}M each, a verified funding interval, a fee reported as a percent), the cheapest and most expensive venue differed by more than ${f.inputs.spread_threshold_pct_a_year}% a year in funding for a long, over ${Math.round(sp.hours)} hours (median spread ${sp.median_spread_pct?.toFixed(1)}% a year). The ${f.inputs.spread_threshold_pct_a_year}% line was fixed before looking at the data.`;
 }
