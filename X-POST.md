@@ -6,7 +6,7 @@ CoinMarketCap's X handle: **@CoinMarketCap** (linked from coinmarketcap.com). Re
 
 **Draft 1: lead with the number**
 
-Same $1,000 BTC short. Same 42 hours.
+Same $1,000 BTC short. Same 43 hours.
 
 HTX: $2.18
 MEXC: $0.26
@@ -34,7 +34,7 @@ gapcast.vercel.app #BuildwithCMC
 
 I archived ~6,700 perps on 10 exchanges every hour with the @CoinMarketCap API:
 
-• same $1,000 BTC short: $1.92 more on HTX than MEXC in 42h
+• same $1,000 BTC short: $1.92 more on HTX than MEXC in 43h
 • 43% of contracts don't settle funding every 8h
 • 50 of 122 exchanges report 0/0 fees
 

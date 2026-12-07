@@ -16,6 +16,10 @@
 
 ---
 
+## The problem
+
+Perp traders pick an exchange by its trading fee, but the fee is paid once. Funding is charged every 1, 4 or 8 hours for as long as the position is open, and it differs by venue: one exchange charges longs while another pays them. No screen shows the total bill for your size and hold time across venues before you trade, CoinMarketCap keeps no funding history, and it doesn't say how often each contract charges. Traders overpay without ever seeing it.
+
 ## What it found
 
 CoinMarketCap shows each venue's current funding rate but keeps no history, so Gapcast records every perpetual on ten major exchanges every hour (about 6,700 contracts, each response stored with its CMC receipt) and replays what each venue actually charged at each funding settlement.

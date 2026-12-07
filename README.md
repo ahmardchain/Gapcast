@@ -6,7 +6,7 @@
 
 **See the bill before you open the trade.**
 
-Gapcast prices a perpetual-futures position (fees plus funding, for your size and hold time) on every major exchange CoinMarketCap lists for that perp: up to 10 ranked cheapest first, every other venue shown with the reason it isn't ranked. Underneath is an hourly archive of CMC's derivatives data, which CMC itself does not keep.
+Perp traders pick an exchange by its trading fee, but the bigger cost is **funding**: charged every 1, 4 or 8 hours for as long as the position is open, and different on every venue. Nobody shows that bill before you trade. Gapcast does: fees plus funding, for your size and hold time, on every major exchange CoinMarketCap lists for that perp: up to 10 ranked cheapest first, every other venue shown with the reason it isn't ranked. Underneath is an hourly archive of CMC's derivatives data, which CMC itself does not keep.
 
 [![Live app](https://img.shields.io/badge/Live%20app-gapcast.vercel.app-f5b83d?style=for-the-badge)](https://gapcast.vercel.app)
 [![Demo video](https://img.shields.io/badge/Demo%20video-watch-3fcf8e?style=for-the-badge)](#demo-video)
@@ -25,6 +25,16 @@ Gapcast prices a perpetual-futures position (fees plus funding, for your size an
 | **Archive** | [data/archive/derivatives/](data/archive/derivatives) (hourly, gzip JSONL) |
 | <a id="demo-video"></a>**Demo video** | _added at submission_ |
 | **Track** | [CoinMarketCap API hackathon](https://dorahacks.io/hackathon/coinmarketcap-api-202611/detail), **Markets and Trading Tools** |
+
+## The problem
+
+Perp traders choose an exchange by its trading fee. That fee is paid once. **Funding** is charged every 1, 4 or 8 hours for as long as the position is open, and it differs by venue: on the same coin at the same moment, one exchange charges longs while another pays them.
+
+- **Nobody shows the total.** No screen prices *your* size and *your* hold time on every venue before you click buy.
+- **Nobody keeps the history.** CoinMarketCap has every venue's current rate in one API but no record of yesterday's, so you can't see what a venue actually charged.
+- **Nobody says how often.** CMC gives the rate but not the funding interval, and a contract that settles every 4 hours, read as 8, is priced at half its real cost.
+
+So traders overpay on the venue they already use without ever seeing it. Here is by how much.
 
 ## What it found
 
@@ -54,10 +64,6 @@ From 49 hourly snapshots of CoinMarketCap's derivatives data (2026-12-04 22:53 U
 <!-- findings:end -->
 
 Each number is recomputed from the archive by [`scripts/findings.ts`](scripts/findings.ts) using [`lib/findings.ts`](lib/findings.ts) (unit-tested in [`tests/findings.test.ts`](tests/findings.test.ts)). The same file drives `/findings` and this table.
-
-## The problem
-
-A perp trader compares trading fees, but fees are paid once. Funding is paid every 1, 4 or 8 hours for as long as the position is open, and it differs by venue: on the same coin at the same moment, one exchange charges longs while another pays them. No screen shows the total bill for *your* size and *your* hold time across every venue before you click buy. CoinMarketCap has all the inputs in one API, except two things that matter: how often each contract charges funding, and what the rate was yesterday.
 
 ## Try it in 60 seconds
 
