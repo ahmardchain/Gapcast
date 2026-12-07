@@ -1,0 +1,93 @@
+/**
+ * The README's "What it found" block, rendered from data/findings/findings.json so the README
+ * and /findings can never disagree. scripts/findings.ts replaces the text between the markers.
+ */
+export const START = "<!-- findings:start -->";
+export const END = "<!-- findings:end -->";
+
+const REPO = "https://github.com/ahmardchain/Gapcast/blob/main";
+const LABEL: Record<string, string> = { GRAM: "TON" };
+const usd = (x: number) => (x < 0 ? "−$" : "$") + Math.abs(x).toFixed(2);
+const day = (s: string) => s.slice(0, 16).replace("T", " ") + " UTC";
+const dur = (days: number) => (days >= 2 ? `${days.toFixed(1)} days` : `${Math.round(days * 24)} hours`);
+
+export function headlineSentence(f: any): string | null {
+  const h = f.headline;
+  if (!h?.cheapest || !h?.priciest || h.gap == null) return null;
+  return `Holding the same $${h.sizeUsd.toLocaleString("en-US")} ${LABEL[h.coin] ?? h.coin} ${h.side} for ${dur(h.days)} cost ${usd(h.gap)} more on ${h.priciest.name} (${usd(h.priciest.total)}) than on ${h.cheapest.name} (${usd(h.cheapest.total)}).`;
+}
+
+export function renderBlock(f: any): string {
+  const h = f.headline;
+  const di = f.data_issues;
+  const sp = f.spread;
+  const win = f.inputs.windows.holding_and_persistence;
+  const data = `[findings.json](${REPO}/data/findings/findings.json)`;
+  const rows: string[][] = [];
+  const hs = headlineSentence(f);
+  if (hs)
+    rows.push([
+      "**Same position, different bill**",
+      `${hs} Both liquid. ${usd(h.gapFunding)} of the gap is funding charged at ${h.priciest.settlements} real settlements, ${usd(h.gapFees)} is fees. Gaps for BTC, ETH and SOL, long and short: ${f.holding
+        .filter((g: any) => g.gap != null)
+        .map((g: any) => `${LABEL[g.coin] ?? g.coin} ${g.side} ${usd(g.gap)}`)
+        .join(", ")}.`,
+      `${day(win.from)} → ${day(win.to)}`,
+      `${data}, [every settlement](${REPO}/data/findings/headline-settlements.json)`,
+    ]);
+  rows.push([
+    "**Spread across the market**",
+    sp.coins_compared > 0
+      ? `On **${sp.over_threshold} of ${sp.coins_compared}** coins listed on two or more liquid venues, the cheapest and most expensive venue differed by more than ${f.inputs.spread_threshold_pct_a_year}% a year in funding (median ${sp.median_spread_pct?.toFixed(1)}% a year).`
+      : "Collecting: per-venue recording began recently; this fills in as the archive grows.",
+    `${day(f.inputs.windows.market_spread.from)} → ${day(f.inputs.windows.market_spread.to)} (${Math.round(sp.hours)}h)`,
+    data,
+  ]);
+  const pf = (f.persistence.featured as any[]).filter((p) => p.hours > 0);
+  if (pf.length) {
+    const most = [...pf].sort((a, b) => b.counts[0].hours / b.hours - a.counts[0].hours / a.hours)[0];
+    const churn = [...pf].sort((a, b) => b.changes - a.changes)[0];
+    rows.push([
+      "**Does the cheapest venue stay cheapest?**",
+      `Sometimes. ${LABEL[most.coin] ?? most.coin} ${most.side}: ${most.counts[0].name} was cheapest ${most.counts[0].hours} of ${most.hours} hours. ${LABEL[churn.coin] ?? churn.coin} ${churn.side}: the cheapest venue changed ${churn.changes} times in ${churn.hours} hours.${
+        f.persistence.market.coins > 0 ? ` Across ${f.persistence.market.coins} coins, the usual leader held ${Math.round(f.persistence.market.median_top_share * 100)}% of hours (median).` : ""
+      }`,
+      `${day(win.from)} → ${day(win.to)}`,
+      data,
+    ]);
+  }
+  rows.push([
+    "**Problems in CMC's own data**",
+    [
+      `${di.fees.notReported.length} of ${di.fees.total} derivatives exchanges report fees as 0/0`,
+      di.fees.suspectFraction.length ? `${di.fees.suspectFraction.length} reports fees that look like fractions (${di.fees.suspectFraction.map((x: any) => x.name).join(", ")})` : null,
+      `${di.missing_funding.missing} of ${di.missing_funding.markets.toLocaleString("en-US")} perp markets have no funding rate`,
+      `${di.mismapped.length} markets mapped to the wrong coin (e.g. ${di.mismapped[0] ? `${di.mismapped[0].venue} ${di.mismapped[0].pair} → id ${di.mismapped[0].mappedId}, not ${di.mismapped[0].expectedId}` : "none"})`,
+      `no funding interval, though ${Math.round(di.interval_not_reported.not_8h_share * 100)}% of ${di.interval_not_reported.contracts.toLocaleString("en-US")} contracts are not on 8h`,
+    ]
+      .filter(Boolean)
+      .join("; ") + ".",
+    `snapshot ${day(di.snapshot)}`,
+    `${data}, [intervals](${REPO}/data/intervals/latest.json), [validation](${REPO}/${di.validation.file})`,
+  ]);
+  const esc = (s: string) => s.replace(/\|/g, "\\|");
+  return [
+    START,
+    hs ? `> **${hs}**` : "",
+    "",
+    `From ${f.inputs.archive.snapshots} hourly snapshots of CoinMarketCap's derivatives data (${day(f.inputs.archive.first_run)} → ${day(f.inputs.archive.latest_run)}). Recompute with \`npm run findings\`.`,
+    "",
+    "| Finding | Result | Window | Data |",
+    "| --- | --- | --- | --- |",
+    ...rows.map((r) => `| ${r.map(esc).join(" | ")} |`),
+    END,
+  ].join("\n");
+}
+
+/** Replace the block between the markers; returns null when the markers are missing. */
+export function replaceBlock(readme: string, block: string): string | null {
+  const a = readme.indexOf(START);
+  const b = readme.indexOf(END);
+  if (a < 0 || b < a) return null;
+  return readme.slice(0, a) + block + readme.slice(b + END.length);
+}

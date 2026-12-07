@@ -1,129 +1,244 @@
+<div align="center">
+
+<img src="docs/logo.svg" width="88" alt="Gapcast logo" />
+
 # Gapcast
 
-**What your perp really costs to hold, on every exchange, before you open it.**
+**See the bill before you open the trade.**
 
-> **Headline from our archive:** the same $1,000 SOL short, held for the last 2.1 days, cost **$0.26 on MEXC and $1.60 on Gate**, two venues with deep liquidity ($76M and $512M open interest). The $1.34 gap is $0.74 of funding plus $0.60 of fees. ETH and BTC shorts showed the same pattern ($1.20 and $1.05). Funding was accrued from hourly readings of each venue's reported rate between 2026-12-04 22:53 and 2026-12-07 00:54 UTC (46 snapshots); see [the method and its caveat](#archive-method).
+Gapcast prices a perpetual-futures position on every exchange CoinMarketCap lists (fees plus funding, for your size and hold time) and ranks the venues cheapest first. Underneath is an hourly archive of CMC's derivatives data, which CMC itself does not keep.
 
-Live app: _URL added after deploy_ · CoinMarketCap API hackathon, Markets & Trading Tools track.
+[![CI](https://github.com/ahmardchain/Gapcast/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmardchain/Gapcast/actions/workflows/ci.yml)
+[![Hourly archive](https://github.com/ahmardchain/Gapcast/actions/workflows/archive.yml/badge.svg)](https://github.com/ahmardchain/Gapcast/actions/workflows/archive.yml)
+![Endpoints](https://img.shields.io/badge/CMC%20endpoints-11-f5b83d)
+![License](https://img.shields.io/badge/license-MIT-3fcf8e)
 
----
+</div>
 
-## 60-second judge path
-
-1. Open **`/?coin=SOL&side=long&size=1000&days=7`**: a $1,000 SOL long held for 7 days.
-2. Read the verdict line, e.g. *"holding it on HTX costs $3.74 more than on Bitget"*. Then the ranked venues, each with fees, funding, total and a 72-hour funding sparkline.
-3. Click any underlined number to reach the CMC request behind it (endpoint, params, time, SHA-256), then **View raw JSON**.
-4. Flip to **Short**, or type your own taker fee (VIP rate) and watch the ranking change.
-5. Open **`/findings`** for the archive headline, and **`/receipts`** for every call and live credit usage.
-
-## Screenshots
-
-| Calculator | Mobile |
+| | |
 | --- | --- |
-| ![Calculator](docs/screenshots/calculator-desktop.png) | ![Mobile](docs/screenshots/calculator-mobile.png) |
+| **Live app** | _Vercel link added at deploy_ |
+| **Findings** | [`/findings`](#what-it-found) · [data/findings/findings.json](data/findings/findings.json) |
+| **Receipts** | `/receipts`: every CMC call with its params, credits and response hash |
+| **Archive** | [data/archive/derivatives/](data/archive/derivatives) (hourly, gzip JSONL) |
+| **Demo video** | _added at submission_ |
+| **Track** | CoinMarketCap API hackathon, **Markets and Trading Tools** |
 
-| Findings | Receipts |
-| --- | --- |
-| ![Findings](docs/screenshots/findings-desktop.png) | ![Receipts](docs/screenshots/receipts-desktop.png) |
+## What it found
+
+<!-- findings:start -->
+> **Holding the same $1,000 BTC short for 42 hours cost $1.92 more on HTX ($2.18) than on MEXC ($0.26).**
+
+From 47 hourly snapshots of CoinMarketCap's derivatives data (2026-12-04 22:53 UTC → 2026-12-07 01:41 UTC). Recompute with `npm run findings`.
+
+| Finding | Result | Window | Data |
+| --- | --- | --- | --- |
+| **Same position, different bill** | Holding the same $1,000 BTC short for 42 hours cost $1.92 more on HTX ($2.18) than on MEXC ($0.26). Both liquid. $1.12 of the gap is funding charged at 6 real settlements, $0.80 is fees. Gaps for BTC, ETH and SOL, long and short: BTC long $1.27, BTC short $1.92, ETH long $1.07, ETH short $1.13, SOL long $0.79, SOL short $1.31. | 2026-12-05 07:54 UTC → 2026-12-07 01:41 UTC | [findings.json](https://github.com/ahmardchain/Gapcast/blob/main/data/findings/findings.json), [every settlement](https://github.com/ahmardchain/Gapcast/blob/main/data/findings/headline-settlements.json) |
+| **Spread across the market** | Collecting: per-venue recording began recently; this fills in as the archive grows. | 2026-12-07 01:41 UTC → 2026-12-07 01:41 UTC (0h) | [findings.json](https://github.com/ahmardchain/Gapcast/blob/main/data/findings/findings.json) |
+| **Does the cheapest venue stay cheapest?** | Sometimes. BTC long: HTX was cheapest 38 of 43 hours. SOL long: the cheapest venue changed 18 times in 43 hours. | 2026-12-05 07:54 UTC → 2026-12-07 01:41 UTC | [findings.json](https://github.com/ahmardchain/Gapcast/blob/main/data/findings/findings.json) |
+| **Problems in CMC's own data** | 50 of 122 derivatives exchanges report fees as 0/0; 1 reports fees that look like fractions (AEGET); 23 of 8,752 perp markets have no funding rate; 7 markets mapped to the wrong coin (e.g. gate DOGE/USDT → id 32778, not 74); no funding interval, though 43% of 5,868 contracts are not on 8h. | snapshot 2026-12-07 01:41 UTC | [findings.json](https://github.com/ahmardchain/Gapcast/blob/main/data/findings/findings.json), [intervals](https://github.com/ahmardchain/Gapcast/blob/main/data/intervals/latest.json), [validation](https://github.com/ahmardchain/Gapcast/blob/main/data/validation/funding-check-2026-12-05T02-12-52-194Z.json) |
+<!-- findings:end -->
+
+Each number is recomputed from the archive by [`scripts/findings.ts`](scripts/findings.ts) using [`lib/findings.ts`](lib/findings.ts) (unit-tested in [`tests/findings.test.ts`](tests/findings.test.ts)). The same file drives `/findings` and this table.
 
 ## The problem
 
-A perp trader compares fees, but fees are paid once. Funding is paid every hour or every eight hours for as long as the position is open, and it differs by venue: on the same coin, at the same moment, one exchange charges longs while another pays them. Nobody shows the total bill for *your* size and *your* hold time, across every venue, before you click buy.
+A perp trader compares trading fees, but fees are paid once. Funding is paid every 1, 4 or 8 hours for as long as the position is open, and it differs by venue: on the same coin at the same moment, one exchange charges longs while another pays them. No screen shows the total bill for *your* size and *your* hold time across every venue before you click buy. CoinMarketCap has all the inputs in one API, except two things that matter: how often each contract charges funding, and what the rate was yesterday.
 
-## How cost is computed
+## Try it in 60 seconds
 
-For each exchange that lists the perp:
+1. Open the live app at **`/?coin=SOL&side=long&size=1000&days=7`**: a $1,000 SOL long held for 7 days.
+2. Read the verdict line ("holding it on HTX costs $X more than on Bybit"), then the ranked venues, each with fees, funding, total, a link to the venue's own fee schedule and a 72-hour funding sparkline from our archive.
+3. Type **any** coin: `wif`, `ethena`, `TON`, `dogwifhat`. It is resolved through CMC's coin map and priced live. A coin with no perps says so.
+4. Click any underlined number to reach the CMC request behind it (endpoint, params, time, credits, SHA-256), then **View raw JSON**.
+5. Open **`/findings`** for the archive results and **`/receipts`** for every call and live credit usage.
+
+## Screenshots
+
+| Calculator | Any coin |
+| --- | --- |
+| ![Calculator: $1,000 SOL long for 7 days, ranked across 9 venues](docs/screenshots/calculator-desktop.png) | ![Calculator for WIF](docs/screenshots/calculator-any-coin.png) |
+| **Findings** | **Receipts** |
+| ![Findings from the archive](docs/screenshots/findings-desktop.png) | ![Every CMC call with its receipt](docs/screenshots/receipts-desktop.png) |
+| **Mobile** | |
+| ![Mobile calculator](docs/screenshots/calculator-mobile.png) | |
+
+## What is unusual about this entry
+
+- **It builds the history CMC doesn't have.** Every hour since 2026-12-04 we record every perpetual on 10 major venues (about 6,700 contracts) plus 20 coins across all venues, with the CMC receipt for each response. The findings are settlement-by-settlement replays of that archive, not projections.
+- **It reads each contract's funding interval from the venue itself.** CMC gives a rate but not how often it is charged. About 43% of contracts are *not* on 8 hours; assuming 8h misprices a 4h contract by half. We fetch the interval from seven venue APIs daily ([data/intervals/](data/intervals)).
+- **It shows CMC's own data problems, with evidence.** Fees reported as 0/0, markets mapped to the wrong coin, missing funding rates. They are listed on `/findings` and in the table above as feedback, and the calculator never guesses past them: a venue it can't price honestly is listed with the reason.
+- **Every figure has a receipt.** Endpoint, params, request time, CMC's timestamp, credits and a hash of the response, for the live page and the archive alike. Failed calls are shown as failures.
+- **Any coin, live.** Not a fixed list: what you type is resolved through `/v1/cryptocurrency/map` and priced with a fresh call (60-second cache).
+
+## How the cost is computed
+
+For each venue that lists the perp:
 
 ```
-fees     = size × taker_fee% × 2                         (entry + exit)
+fees     = size × taker_fee% × 2                        (open and close as taker)
 funding  = size × funding_rate × hold_hours ÷ interval_hours
-           (positive = longs pay; the sign flips for shorts)
-total    = fees + funding                                (negative = you get paid)
+           (positive rate: longs pay; the sign flips for shorts)
+total    = fees + funding                               (negative = you are paid)
 ```
 
-- **Caveat:** funding uses the rate *right now* "if the current rate holds". It won't hold exactly. The sparklines show how much it moved over the last 72 hours.
-- **Ranked:** the ~15 venues with the most open interest that have a known funding interval, a reported fee and a fresh rate. Other venues go under *"more venues, thin liquidity"*.
-- **Not ranked, with the reason shown in plain words:**
-  - funding interval unknown (we only rank venues whose interval is in [`lib/venues.ts`](lib/venues.ts), with a source link each);
-  - fee reported as 0/0 ("fee not reported");
-  - fee that looks like a fraction rather than a percent (shown as reported, not "corrected");
-  - stale or missing rate.
-- **Your fee:** leave it empty to use each exchange's base taker fee as reported to CMC, or enter your own rate to apply it to every venue.
-- **Crowded side:** CMC's liquidation totals for the coin over 24h and 1h. When ≥70% of liquidations hit one side we say so, and flag it if you are opening into it.
+The calculator projects funding **if the current rate holds** for the whole hold time. The findings don't project; they replay what each venue actually charged at each settlement.
 
-The math lives in [`lib/cost.ts`](lib/cost.ts) and is covered by tests in [`tests/cost.test.ts`](tests/cost.test.ts).
+**Worked example** (from the live page on 2026-12-07, $1,000 SOL long, 7 days = 168 hours): Bybit's rate was −0.0101% per 8h and its base taker fee 0.055%.
+Fees = 1,000 × 0.055% × 2 = **$1.10**. Funding = 1,000 × −0.000101 × 168 ÷ 8 = **−$2.13** (longs are paid). Total = **−$1.03**, i.e. $1.03 paid to you. HTX on the same position: **$3.30**. Gap: **$4.33**.
+
+A venue is **ranked** when it has a funding rate, an interval we can verify, a fee reported as a percent and at least $1M open interest (top 15 by open interest). Others are listed under *thin liquidity* or *not ranked* with the reason in plain words. Enter your own taker fee to apply a VIP rate to every venue. The math is in [`lib/cost.ts`](lib/cost.ts) ([tests](tests/cost.test.ts)).
 
 ## CMC endpoints used
 
-| Endpoint | Used for |
-| --- | --- |
-| `/v5/cryptocurrency/derivatives/market-pairs/list/latest` | every perp market for a coin: venue, pair, funding rate, open interest, last updated |
-| `/v5/exchange/derivatives/list` | each exchange's maker/taker fee and total open interest |
-| `/v5/derivatives/liquidations/cryptocurrency/list/latest` | long/short liquidations per coin (1h, 4h, 24h): the crowded-side warning |
-| `/v5/derivatives/liquidations/exchange/list/latest` | liquidations per exchange (archived) |
-| `/v1/key/info` | live credit usage on `/receipts` |
+| # | Endpoint | Params | Purpose | Credits per call |
+| --- | --- | --- | --- | --- |
+| 1 | `/v5/cryptocurrency/derivatives/market-pairs/list/latest` | `crypto_id`, `category=perpetual`, `limit=1000` | Every perp market for a coin: venue, pair, funding rate, open interest, volume. The core of the bill (live) and of the 20-coin archive. | 1 |
+| 2 | `/v5/exchange/derivatives/market-pairs/list/latest` | `exchange_slug`, `category=perpetual`, `limit=1000`, `start` | Every perp on one venue, paged. Archives all ~6,700 contracts on the 10 ranked venues each hour. | 2–4 per venue (34 for all 10) |
+| 3 | `/v5/exchange/derivatives/list` | `limit=500` | Each exchange's maker/taker fee and open interest. Fees in the bill; the 0/0-fee finding. | 1 |
+| 4 | `/v5/derivatives/liquidations/cryptocurrency/list/latest` | `limit=250` | Long/short liquidations per coin (1h, 4h, 24h): the crowded-side warning. | 1 |
+| 5 | `/v5/derivatives/liquidations/quotes/latest` | none | Market-wide liquidations: tells a crowded coin from a market-wide flush. | 1 |
+| 6 | `/v5/derivatives/liquidations/exchange/list/latest` | none | Liquidations by exchange (archived hourly). | 1 |
+| 7 | `/v1/cryptocurrency/map` | `symbol`, or `listing_status=active&start&limit=5000` | Resolves whatever the user types (ticker, name, slug) to a CMC id. | 0 |
+| 8 | `/v2/cryptocurrency/quotes/latest` | `id` | Spot price and 24h change in the coin header. | 1 |
+| 9 | `/v2/cryptocurrency/info` | `id` | Coin logo. | 1 (cached 24h) |
+| 10 | `/v1/exchange/info` | `slug=binance,bybit,…` | Venue logos and each venue's own fee-schedule page, for VIP rates CMC doesn't carry. | 1 (cached 24h) |
+| 11 | `/v1/key/info` | none | Live credit usage on `/receipts`. | 0 |
 
-All calls are made server-side. The key is read from `CMC_API_KEY` on the server and never reaches the browser, the archive or the repo.
+**Budget** (450,000 credits a month): an hourly archive run costs **57 credits** (34 per-venue + 20 per-coin + 1 fees + 2 liquidations), about **42,400 a month, 9.4% of the plan**. A calculator view costs at most 7 credits and is cached for 60 seconds. All calls are server-side; the key never reaches the browser, the archive or the repo.
 
-## Proof of real calls
+## Proof of a real API call
 
-- **Every number links to its request.** Each figure on the calculator links to a receipt with the endpoint, params, request time, CMC's own timestamp, credits charged and a SHA-256 of the response. **View raw JSON** returns the exact response body (`/api/raw/{id}`).
-- **`/receipts`** lists every call this server made, plus live credit usage from `/v1/key/info`. At the time of writing: 1,086 of 450,000 monthly credits used.
-- **The archive** in [`data/archive/derivatives/`](data/archive/derivatives) holds one gzip line per response per hour, each with its receipt and response hash. One hourly run costs 23 credits; so far there have been 46+ runs with 0 failed calls.
-- **Funding units were checked against venue APIs** ([`data/validation/`](data/validation)):
-  - Hyperliquid matched exactly (1h interval).
-  - OKX matched in units (CMC/venue ratio 0.75–1.02; the gap is timing, since both are moving predicted rates).
-  - Binance and Bybit couldn't be checked from our server: they geo-block it (HTTP 451/403).
+The client ([`lib/cmc.ts`](lib/cmc.ts)) sends the key as a header and builds a receipt for every response; it refuses to build one that contains the key.
 
-## What the API made possible / where it got in the way
+```ts
+const headers: Record<string, string> = { Accept: "application/json" };
+if (apiKey) headers["X-CMC_PRO_API_KEY"] = apiKey;
+const res = await fetchImpl(buildUrl(endpoint, params), { headers });
+// → { endpoint, params, url, requested_at, http_status, error_code, credit_count, elapsed_ms } + sha256(body)
+```
 
-**Made possible:** one call returns every perp market for a coin across 100+ venues, with funding rate and open interest. One more call gives every exchange's fee schedule. Liquidations split by side make the crowded-side warning a single request. Without CMC this would mean integrating dozens of exchange APIs.
+A real response, trimmed to one market ([full file](data/probe-derivatives/05_crypto_deriv_pairs_SOL.json)):
 
-**Got in the way** (each one shapes what Gapcast shows):
+```json
+GET /v5/cryptocurrency/derivatives/market-pairs/list/latest?crypto_symbol=SOL&category=perpetual&limit=1000
+{
+  "status": { "timestamp": "2026-12-04T22:52:15.220Z", "error_code": "0", "credit_count": 1 },
+  "data": {
+    "crypto_id": 5426, "symbol": "SOL", "num_market_pairs": 155,
+    "market_pairs": [{
+      "market_pair_symbol": "SOL/USDT", "category": "perpetual", "fee_type": "percentage",
+      "exchange": { "exchange_id": 270, "exchange_name": "Binance", "exchange_slug": "binance" },
+      "exchange_reported_quotes": [{
+        "convert_symbol": "USD", "price": 55.64, "open_interest": 603681033.6544,
+        "volume_24h_quote": 3439275273.3194, "index_price": 55.79532963,
+        "funding_rate": 8.253e-05, "last_updated": "2026-12-04T22:51:17.000Z"
+      }]
+    }]
+  }
+}
+```
 
-- **No funding interval or next funding time.** A rate of 0.01% means very different things at 1h and at 8h. We keep our own [interval table](lib/venues.ts) with sources, and venues outside it are shown but not ranked.
-- **No funding history.** That's why we built the hourly archive; the sparklines and `/findings` come from it.
-- **Fee anomalies.** About 45 of the venues listing SOL report 0/0 fees (Hyperliquid among them), and a few report values that look like fractions (0.0004) rather than percents. We flag these and don't guess.
-- **dYdX funding is null** even though dYdX's own API has a rate.
-- **Liquidations by exchange cover only 9 venues.**
-- **`crypto_slug=bitcoin` returns pairs where BTC is the quote**, not only the base; we filter on `market_pair_base.crypto_id`.
+Every archive line carries the same receipt and the response hash ([data/archive/derivatives/](data/archive/derivatives)); `/receipts` on the live app lists the latest calls and credit usage.
+
+## What the CMC API made possible, and where it got in the way
+
+**Made possible.** One call returns every perp market for a coin across 100+ venues with funding rate and open interest; another returns a venue's entire perp list. One more gives every exchange's fee schedule. Liquidations split by side make the crowded-side warning a single request, and the free coin map lets users type anything. Without CMC this would mean integrating dozens of exchange APIs.
+
+**Got in the way** (each item shapes what Gapcast shows, and is offered as feedback):
+
+- **No funding interval or next funding time.** A rate of 0.01% means very different things at 1h and 8h, and 43% of contracts aren't on 8h. We read intervals from the venues and leave out what we can't verify.
+- **No funding or open-interest history.** That's why the archive exists.
+- **Fees reported as 0/0** on many derivatives exchanges (Hyperliquid among them), and one venue's fees look like fractions (0.0004) rather than percents. We flag these and don't guess.
+- **Markets mapped to the wrong coin.** Gate DOGE/USDT (about $126M open interest) is mapped to CMC id 32778 instead of 74 (Dogecoin), so the per-coin endpoint leaves it out; the archive found 7 such markets.
+- **Missing funding rates**, e.g. dYdX returns `null` for every market though dYdX's own API has a rate.
+- **`crypto_slug=bitcoin` also returns pairs where BTC is the quote**; we filter on `market_pair_base.crypto_id`. Querying by `crypto_id` avoids slug renames (Toncoin's CMC symbol is now GRAM).
 
 ## Archive method
 
-Each hour, [`scripts/archive-derivatives.ts`](scripts/archive-derivatives.ts) calls CMC for the perp markets of 20 coins, the exchange fee list and both liquidation lists. It appends the trimmed responses, with receipts and SHA-256 hashes, to `data/archive/derivatives/YYYY-MM-DD.jsonl.gz` (append-only gzip members) and commits them.
+Each hour, [`scripts/archive-derivatives.ts`](scripts/archive-derivatives.ts) (GitHub Actions, [`.github/workflows/archive.yml`](.github/workflows/archive.yml)) calls endpoints 1–4 and 6 and appends the trimmed responses, each with its receipt and SHA-256, to `data/archive/derivatives/YYYY-MM-DD.jsonl.gz` (append-only gzip members), then commits them. Once a day [`scripts/fetch-intervals.ts`](scripts/fetch-intervals.ts) stores every contract's funding interval from the venues' own APIs.
 
-For `/findings`, [`lib/findings.ts`](lib/findings.ts):
+[`lib/findings.ts`](lib/findings.ts) then:
 
-1. Takes each venue's best stablecoin pair (USDT, then USDC, then USD).
-2. Keeps venues with a known interval, a reported fee, a rate in at least 80% of snapshots and at least $50M average open interest.
-3. Accrues funding between consecutive snapshots as `size × rate × hours_elapsed ÷ interval` and adds taker fees × 2.
-4. Reports the biggest gap between two venues whose open interest is within 10× of each other.
+1. Takes each venue's market for the coin (USDT, then USDC, then USD, else the most open interest).
+2. Keeps **liquid** venues: mean open interest ≥ $10M, mean 24h volume ≥ $10M, a verified interval, and a fee reported as a percent.
+3. **Replays settlements.** For every settlement time (UTC multiples of the contract's interval) it takes the last archived reading in the hour before; funding due = size × rate. A settlement with no reading is missing, not guessed; a venue needs 90% coverage.
+4. Adds taker fees × 2 and compares venues for the same position.
 
-**This is an estimate, not a ledger.** CMC's rate is each venue's current (predicted) rate, which moves during the interval, while venues charge only at fixed settlement times. A short-lived spike can therefore count here and never be settled. Example: on 2026-12-05 around 10:00 UTC, Gate's predicted rate for BTC, ETH and SOL dropped to about −0.14% to −0.20% per 8h for a few hours, and that accounts for roughly $0.35 of Gate's SOL-short cost above. Hours missed before 2026-12-05 07:54 UTC are filled by carrying the last reading forward.
+## Architecture
 
-## Setup
+```mermaid
+flowchart TD
+  CMC[(CoinMarketCap API)]
+  V[(Venue APIs: funding intervals)]
+  GA[GitHub Actions, hourly] -->|5 endpoints, 57 credits| CMC
+  GA --> AR[data/archive/derivatives/*.jsonl.gz]
+  IV[fetch-intervals, daily] --> V
+  IV --> IT[data/intervals/latest.json]
+  AR --> F[npm run findings]
+  IT --> F
+  F --> FJ[data/findings/findings.json]
+  F --> RM[README block]
+  AR --> D[build-derived: catalog, 72h series]
+  subgraph Vercel [Next.js on Vercel]
+    P["/ calculator"]
+    FP["/findings"]
+    RP["/receipts"]
+  end
+  P -->|live, 60s cache, server-side key| CMC
+  D --> P
+  IT --> P
+  FJ --> FP
+  RP -->|/v1/key/info| CMC
+```
+
+**Stack:** Next.js 15 (App Router, server components), TypeScript, Vitest, GitHub Actions, Vercel. No database: the archive is files in the repo.
+
+**Setup**
 
 ```bash
 npm ci
-cp .env.example .env.local        # then put your key in CMC_API_KEY (never commit it)
+cp .env.example .env.local        # put your key in CMC_API_KEY (never commit it)
 npm run dev                       # http://localhost:3000
-npm test                          # 75 tests: cost math, ranking, exclusions, archive replay
-npm run archive:derivatives       # one archive snapshot (23 credits)
+npm test                          # unit tests
+npm run findings                  # recompute data/findings/ and the README table from the archive
+npm run archive:derivatives       # one archive snapshot (57 credits)
+npm run intervals                 # refresh funding intervals from venue APIs
 npx tsx scripts/bill.ts SOL long 1000 168   # a bill from the latest snapshot, no API call
-npx tsx scripts/headline.ts                 # recompute the /findings headline
 ```
 
-The hourly archive runs as a GitHub Action ([`.github/workflows/archive.yml`](.github/workflows/archive.yml)) using the `CMC_API_KEY` Actions secret. Deployed on Vercel with `CMC_API_KEY` set as an environment variable.
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `CMC_API_KEY` | Vercel env, GitHub Actions secret, `.env.local` | CoinMarketCap Pro API key; read server-side only |
+
+**Project structure**
+
+```
+app/            page.tsx (calculator), findings/, receipts/, api/raw/[id] (raw JSON for a receipt)
+lib/            cmc.ts (client + receipts), cost.ts (bill), live.ts (cached live calls), resolve.ts (coin lookup),
+                intervals.ts, venues.ts, markets.ts, venuePairs.ts, archive.ts, findings.ts, context.ts
+scripts/        archive-derivatives.ts, fetch-intervals.ts, findings.ts, build-derived.ts, bill.ts
+data/           archive/ (hourly CMC snapshots), intervals/, findings/, validation/, probe-derivatives/
+tests/          Vitest suites for every lib module
+```
+
+**Tests and CI:** `npm test` covers the cost math, ranking and exclusions, coin resolution, pagination, interval parsing, the settlement replay and the README block. [CI](.github/workflows/ci.yml) runs typecheck, tests and build on every push.
 
 ## Limits
 
-- Funding is projected from today's rate; real funding will differ. That's why we show sparklines, not a promise.
-- Base taker fees only. VIP tiers, rebates, spread and slippage aren't included (enter your own fee to approximate tiers).
-- Only venues in our interval table are ranked, roughly 10 major exchanges. CMC lists many more, which we show unranked rather than guess.
-- The archive has about 2 days of history at submission. The headline is small in dollars ($1.34 per $1,000 over 2 days, about 0.13%), but it scales with size and hold time.
-- 20 coins in the selector.
+- The calculator assumes today's funding rate holds; real funding moves every interval. The sparklines and `/findings` show how much it moved.
+- Base taker fees only. VIP tiers, rebates, spread and slippage aren't included; enter your own fee, or follow each venue's fee-schedule link.
+- Ten venues are ranked; CMC lists many more, which are shown unranked rather than guessed.
+- Binance and Bybit block our servers' region, so their 8h interval is assumed only where every other venue agrees the coin settles every 8h.
+- The archive began on 2026-12-04, so findings cover days, not months. The dollar gaps are per $1,000; they scale with size and hold time.
 - Not financial advice.
 
 ## AI-tool usage
 
-Built with Claude Code (Anthropic) as a pair programmer: code, tests, the archive pipeline and this README were written in that session under the author's direction and review. Every data point comes from real CoinMarketCap API calls; nothing is mocked or invented, and failures are shown as failures.
+Built with Claude Code (Anthropic) as a pair programmer: code, tests, the archive pipeline and this README were written in that session under the author's direction and review. Every data point comes from real CoinMarketCap API calls or the venues' public APIs; nothing is mocked or invented, and failures are shown as failures.
+
+## Builder
+
+**Ahmard** · X [@ahmardchain](https://x.com/ahmardchain) · Telegram [@ahmardchain](https://t.me/ahmardchain) · GitHub [@ahmardchain](https://github.com/ahmardchain)
+
+License: [MIT](LICENSE)

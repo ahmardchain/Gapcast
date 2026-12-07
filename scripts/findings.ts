@@ -18,6 +18,7 @@ import {
 } from "../lib/findings";
 import { intervalMix } from "../lib/intervals";
 import type { PairRow } from "../lib/markets";
+import { renderBlock, replaceBlock } from "../lib/readmeBlock";
 import { INTERVALS } from "../lib/venues";
 
 const OUT = join(process.cwd(), "data", "findings");
@@ -163,3 +164,13 @@ console.log(`spread: ${over.length} of ${spreads.length} coins > ${SPREAD_THRESH
 for (const p of persistence) console.log(`persist ${p.coin} ${p.side}: ${p.counts.map((c) => `${c.name} ${c.hours}`).join(", ")} of ${p.hours}h; changes ${p.changes}`);
 console.log(`market persistence: ${marketPersistence.length} coins, median top share ${median(topShare)?.toFixed(2)}, median changes ${median(marketPersistence.map((p) => p.changes))}`);
 console.log(`issues: fees 0/0 ${dataIssues.fees.notReported.length}/${dataIssues.fees.total}, fraction ${dataIssues.fees.suspectFraction.length}, missing funding ${dataIssues.missing_funding.missing}/${dataIssues.missing_funding.markets}, mismapped ${dataIssues.mismapped.length}, not-8h share ${(dataIssues.interval_not_reported.not_8h_share! * 100).toFixed(0)}%`);
+
+// README "What it found" block, rendered from the same file
+const readmePath = join(process.cwd(), "README.md");
+const readme = readFileSync(readmePath, "utf8");
+const next = replaceBlock(readme, renderBlock(JSON.parse(JSON.stringify(findings))));
+if (next == null) console.log("README has no findings markers; not updated");
+else if (next !== readme) {
+  writeFileSync(readmePath, next);
+  console.log("README findings block updated");
+}
