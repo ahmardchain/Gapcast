@@ -18,7 +18,7 @@ import {
 } from "../lib/findings";
 import { intervalMix } from "../lib/intervals";
 import type { PairRow } from "../lib/markets";
-import { EX_END, EX_START, renderBlock, renderExample, renderSubmissionBlock, replaceBetween, replaceBlock, SUB_END, SUB_START } from "../lib/readmeBlock";
+import { EX_END, EX_START, renderBlock, renderExample, renderVerdict, V_END, V_START, renderSubmissionBlock, replaceBetween, replaceBlock, SUB_END, SUB_START } from "../lib/readmeBlock";
 import { INTERVALS } from "../lib/venues";
 
 const OUT = join(process.cwd(), "data", "findings");
@@ -171,7 +171,11 @@ const readme = readFileSync(readmePath, "utf8");
 let next = replaceBlock(readme, renderBlock(JSON.parse(JSON.stringify(findings))));
 // worked example, from the inputs saved with docs/screenshots/calculator-desktop.png
 const examplePath = join(process.cwd(), "docs", "screenshots", "calculator-desktop.json");
-if (next != null && existsSync(examplePath)) next = replaceBetween(next, renderExample(JSON.parse(readFileSync(examplePath, "utf8"))), EX_START, EX_END) ?? next;
+if (next != null && existsSync(examplePath)) {
+  const ex = JSON.parse(readFileSync(examplePath, "utf8"));
+  next = replaceBetween(next, renderExample(ex), EX_START, EX_END) ?? next;
+  next = replaceBetween(next, renderVerdict(ex), V_START, V_END) ?? next;
+}
 if (next == null) console.log("README has no findings markers; not updated");
 else if (next !== readme) {
   writeFileSync(readmePath, next);

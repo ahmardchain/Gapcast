@@ -61,7 +61,7 @@ A perp trader compares trading fees, but fees are paid once. Funding is paid eve
 ## Try it in 60 seconds
 
 1. Open **[gapcast.vercel.app/?coin=SOL&side=long&size=1000&days=7](https://gapcast.vercel.app/?coin=SOL&side=long&size=1000&days=7)**: a $1,000 SOL long held for 7 days.
-2. Read the verdict line ("holding it on HTX costs $X more than on Bybit"), then the ranked venues, each with fees, funding, total, a link to the venue's own fee schedule and a 72-hour funding sparkline from our archive.
+2. Read the verdict line, e.g. <!-- verdict:start -->“$1,000 SOL long, 7 days: holding it on HTX costs $4.01 more than on MEXC.” (when the screenshot was taken, 2026-12-07 02:54 UTC)<!-- verdict:end -->, then the ranked venues, each with fees, funding, total, a link to the venue's own fee schedule and a 72-hour funding sparkline from our archive.
 3. Type **any** coin: `wif`, `ethena`, `TON`, `dogwifhat`. It is resolved through CMC's coin map and priced live. A coin with no perps says so.
 4. Click any underlined number to reach the CMC request behind it (endpoint, params, time, credits, SHA-256), then **View raw JSON**.
 5. Open **`/findings`** for the archive results and **`/receipts`** for every call and live credit usage.

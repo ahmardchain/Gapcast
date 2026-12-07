@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { RANKABLE_VENUES } from "../lib/venues";
 import { describe, expect, it } from "vitest";
-import { END, EX_END, EX_START, exampleLeg, gapClaim, renderExample, headlineDollars, headlineQuote, headlineSentence, renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, START, SUB_END, SUB_START } from "../lib/readmeBlock";
+import { END, EX_END, EX_START, exampleLeg, gapClaim, renderExample, renderVerdict, V_END, V_START, headlineDollars, headlineQuote, headlineSentence, renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, START, SUB_END, SUB_START } from "../lib/readmeBlock";
 
 const f = JSON.parse(readFileSync("data/findings/findings.json", "utf8"));
 
@@ -67,5 +67,13 @@ describe("README findings block", () => {
   });
   it("the README intro states the real number of rankable venues", () => {
     expect(readFileSync("README.md", "utf8")).toContain(`up to ${RANKABLE_VENUES.length} ranked cheapest first`);
+  });
+  it("the README quotes the screenshot's real verdict line, and no placeholders", () => {
+    const ex = JSON.parse(readFileSync("docs/screenshots/calculator-desktop.json", "utf8"));
+    const readme = readFileSync("README.md", "utf8");
+    expect(readme).toContain(V_START);
+    expect(replaceBetween(readme, renderVerdict(ex), V_START, V_END)).toBe(readme);
+    expect(readme).not.toContain("$X");
+    expect(readme).not.toMatch(/\bTODO\b/);
   });
 });

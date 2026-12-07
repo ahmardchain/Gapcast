@@ -235,3 +235,11 @@ export function renderExample(ex: any): string {
     EX_END,
   ].join("\n");
 }
+
+export const V_START = "<!-- verdict:start -->";
+export const V_END = "<!-- verdict:end -->";
+
+/** The verdict line quoted in "Try it", from the same capture as the calculator screenshot. */
+export function renderVerdict(ex: any): string {
+  return `${V_START}“${ex.verdict}” (when the screenshot was taken, ${String(ex.taken_at).slice(0, 16).replace("T", " ")} UTC)${V_END}`;
+}
