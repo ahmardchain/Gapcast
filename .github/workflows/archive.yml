@@ -2,7 +2,7 @@ name: Hourly derivatives archive
 
 # Appends one snapshot of funding, open interest, fees and liquidations (CMC) to
 # data/archive/derivatives/YYYY-MM-DD.jsonl.gz every hour and commits it.
-# The CMC key lives only in the CMC_API_KEY Actions secret.
+# The CMC key lives only in a GitHub Actions secret (environment CMC_API_KEY).
 # Runs from main (GitHub schedules workflows only on the default branch) and commits to main.
 
 on:
@@ -23,6 +23,9 @@ env:
 jobs:
   archive:
     runs-on: ubuntu-latest
+    # The key is stored as a secret in the GitHub environment named CMC_API_KEY
+    # (a repository-level secret with the same name also works).
+    environment: CMC_API_KEY
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
