@@ -36,7 +36,7 @@ export default async function Findings() {
     <>
       <h1>Findings from our funding archive</h1>
       <p className="lede">
-        CoinMarketCap gives the current funding rate but no history, so we record every venue&apos;s rate each hour. This page uses what was actually paid, not a projection.
+        CoinMarketCap gives the current funding rate but no history, so we record every venue&apos;s rate each hour. This page replays those hourly readings over the time that passed, instead of projecting one reading forward.
       </p>
 
       {err && <div className="alert err">Archive could not be read: {err}</div>}
@@ -53,7 +53,7 @@ export default async function Findings() {
             {top.priciest.name}.
           </div>
           <p>
-            A {usd(top.gap)} gap between two liquid venues (open interest {compactUsd(top.cheapest.meanOiUsd)} and {compactUsd(top.priciest.meanOiUsd)}), from funding actually charged plus fees.
+            A {usd(top.gap)} gap between two liquid venues (open interest {compactUsd(top.cheapest.meanOiUsd)} and {compactUsd(top.priciest.meanOiUsd)}), from funding accrued at each hour&apos;s reported rate, plus fees.
             That is {((top.gap! / SIZE) * 100).toFixed(2)}% of the position; of the gap, {usd(top.priciest.funding - top.cheapest.funding)} is funding and{" "}
             {usd(top.priciest.fees - top.cheapest.fees)} is fees.{" "}
             <Link href={`/?coin=${label(top.coin)}&side=${top.side}&size=${SIZE}&days=7`}>See today&apos;s bill for this position →</Link>
@@ -63,7 +63,7 @@ export default async function Findings() {
         !err && <div className="alert info">Not enough archived data yet to compare venues.</div>
       )}
 
-      <h2>Biggest gap per coin (realized, {usd(SIZE, 0)} position)</h2>
+      <h2>Biggest gap per coin ({usd(SIZE, 0)} position, accrued from hourly readings)</h2>
       <div className="scroll">
         <table className="plain">
           <thead>
@@ -101,10 +101,14 @@ export default async function Findings() {
       <div className="panel small">
         <ul style={{ margin: 0, paddingLeft: 18 }}>
           <li>
-            Window: {snaps[0]?.run ?? "—"} → {snaps.at(-1)?.run ?? "—"} ({snaps.length} snapshots). Some hours were missed early on, before the archiver moved to GitHub Actions; for each gap we
+            Window: {snaps[0]?.run ?? "—"} → {snaps.at(-1)?.run ?? "—"} ({snaps.length} snapshots). Some hours were missed early on (before 2026-12-05 07:54 UTC); for each gap between snapshots we
             assume the last recorded rate applied for the elapsed time.
           </li>
           <li>Funding accrued between snapshots = size × rate × (hours elapsed ÷ venue funding interval). Longs pay positive rates; shorts pay negative rates.</li>
+          <li>
+            This is an estimate. CMC&apos;s rate is each venue&apos;s current (predicted) rate, which moves during the interval; venues charge it only at fixed settlement times, so the amount
+            actually settled can differ from an hourly average. A short-lived spike can count here but never be settled.
+          </li>
           <li>Fees = size × the venue&apos;s base taker fee (as reported to CMC) × 2.</li>
           <li>
             Venues compared: funding interval known, fee reported (not 0/0 or a suspected fraction), a rate in at least 80% of snapshots, and average open interest of at least $50M. Only pairs of venues

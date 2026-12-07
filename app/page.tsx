@@ -135,7 +135,9 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
       {crowd && crowd.side && (
         <div className={`alert ${crowd.side === side ? "warn" : "info"}`}>
           {crowd.side === side ? <b>Crowded side: </b> : null}
-          {crowd.sentence} {crowd1h && crowd1h.totalUsd > 0 ? `Last hour: ${crowd1h.sentence.replace(/^[^:]+: /, "")}` : ""}{" "}
+          {crowd.sentence} {crowd1h && crowd1h.totalUsd > 0
+            ? `${crowd1h.side && crowd1h.side !== crowd.side ? "The last hour went the other way" : "Last hour"}: ${crowd1h.sentence.replace(/^[^:]+: /, "")}`
+            : ""}{" "}
           {crowd.side === side ? `You're opening a ${side} into that.` : ""} <a href={`#r-${live.calls.liq.id}`} className="r">source</a>
         </div>
       )}

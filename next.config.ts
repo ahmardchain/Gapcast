@@ -8,6 +8,7 @@ const config: NextConfig = {
     "/receipts": ["./data/archive/derivatives/*.jsonl.gz"],
   },
   poweredByHeader: false,
+  devIndicators: false,
 };
 
 export default config;
