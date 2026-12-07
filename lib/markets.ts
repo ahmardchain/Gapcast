@@ -26,6 +26,11 @@ export interface PairRow {
   outlier: boolean | null;
   last_updated: string | null;
   price?: number | null;
+  /** CMC base symbol and the venue's own base symbol (archived since per-venue recording began) */
+  base?: string;
+  base_xsym?: string | null;
+  base_id?: number;
+  index_basis?: number | null;
 }
 
 /** Map a raw CMC /v5/exchange/derivatives/list exchange into ExchangeRow. */
@@ -59,6 +64,10 @@ export function pairRowFromCmc(p: any, cryptoId?: number): PairRow | null {
     outlier: !!p.outlier_detected,
     last_updated: er.last_updated ?? q.last_updated ?? null,
     price: q.price ?? null,
+    base: p.market_pair_base?.symbol,
+    base_xsym: p.market_pair_base?.exchange_symbol ?? null,
+    base_id: p.market_pair_base?.crypto_id,
+    index_basis: er.index_basis ?? null,
   };
 }
 
@@ -82,6 +91,8 @@ export function toVenueMarkets(pairs: PairRow[], exchanges: ExchangeRow[]): Venu
         liquidityScore: e?.liquidity_score ?? null,
         excludedByCmc: p.exclusions ?? [],
         outlier: !!p.outlier,
+        base: p.base,
+        baseExchangeSymbol: p.base_xsym ?? null,
       };
     });
 }

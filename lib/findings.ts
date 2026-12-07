@@ -72,7 +72,9 @@ export function realizedForCoin(snaps: Snapshot[], coin: string, side: Side, opt
 
   const venues: VenueRealized[] = [];
   for (const slug of slugs) {
-    const iv = intervalFor(slug, coin);
+    let ref: PairRow | null = null;
+    for (const s of snaps) ref = bestPair(s.pairs[coin] ?? [], slug) ?? ref;
+    const iv = ref ? intervalFor(slug, coin, ref.quote, ref.base_xsym) : null;
     const ex = exchanges.get(slug);
     if (!iv || !ex || classifyFee(ex.maker_fees, ex.taker_fees) !== "ok") continue;
     const series: Point[] = [];

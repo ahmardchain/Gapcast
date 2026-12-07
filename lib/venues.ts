@@ -1,41 +1,20 @@
 /**
- * Funding intervals per venue. CMC returns each venue's RAW per-interval funding rate and no
- * interval (validated 2026-12-05: Hyperliquid's CMC rate equals its own hourly rate; OKX's
- * matches its 8h rate). A venue not in this table is shown as "interval unknown" and is not
- * ranked. `checked` says how the interval was confirmed.
- *
- * Caveat: some venues move individual symbols to 4h or 1h funding. We use the venue default
- * for the top coins we archive; per-symbol overrides are listed where we know them.
+ * Funding interval for a market. CMC returns each venue's RAW per-interval funding rate
+ * (validated 2026-12-05: Hyperliquid's CMC rate equals its own hourly rate; OKX's matches its
+ * own rate) but no interval, and the interval varies by contract. We look it up per contract in
+ * data/intervals/latest.json (fetched from each venue's API by scripts/fetch-intervals.ts).
+ * A market we can't look up is shown as "interval unknown" and is not ranked.
  */
-export interface VenueInterval {
-  slug: string; // CMC exchange_slug
-  name: string;
-  intervalHours: number;
-  /** "api": read from the venue's own API; "docs": from the venue's documentation */
-  checked: "api" | "docs";
-  source: string;
-  overrides?: Record<string, number>; // coin symbol -> interval hours
-}
+import table from "../data/intervals/latest.json";
+import { CONSENSUS_VENUES, INTERVAL_SOURCES, lookupInterval, VENUE_RULES, type IntervalLookup, type IntervalTable } from "./intervals";
 
-export const VENUE_INTERVALS: VenueInterval[] = [
-  { slug: "binance", name: "Binance", intervalHours: 8, checked: "docs", source: "https://www.binance.com/en/support/faq/introduction-to-binance-futures-funding-rates-360033525031" },
-  { slug: "bybit", name: "Bybit", intervalHours: 8, checked: "docs", source: "https://www.bybit.com/en/help-center/article/Introduction-to-Funding-Rate" },
-  { slug: "okx", name: "OKX", intervalHours: 8, checked: "api", source: "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP (nextFundingTime - fundingTime = 8h, checked 2026-12-05)" },
-  { slug: "hyperliquid", name: "Hyperliquid", intervalHours: 1, checked: "api", source: "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding (hourly; CMC rate equals Hyperliquid's own hourly rate, checked 2026-12-05)" },
-  { slug: "bitget", name: "Bitget", intervalHours: 8, checked: "docs", source: "https://www.bitget.com/support/articles/12560603790233" },
-  { slug: "gate", name: "Gate", intervalHours: 8, checked: "docs", source: "https://www.gate.com/help/futures/futures-logic/22162" },
-  { slug: "mexc", name: "MEXC", intervalHours: 8, checked: "docs", source: "https://www.mexc.com/support/articles/360044641332" },
-  { slug: "bingx", name: "BingX", intervalHours: 8, checked: "docs", source: "https://bingx.com/en/support/articles/360037208733" },
-  { slug: "kucoin", name: "KuCoin", intervalHours: 8, checked: "docs", source: "https://www.kucoin.com/support/360053093133" },
-  { slug: "htx", name: "HTX", intervalHours: 8, checked: "docs", source: "https://www.htx.com/support/900000089966" },
-];
+export const INTERVALS = table as IntervalTable;
 
-const BY_SLUG = new Map(VENUE_INTERVALS.map((v) => [v.slug, v]));
+/** Venues we can rank (an interval source exists for them). */
+export const RANKABLE_VENUES = [...Object.keys(INTERVAL_SOURCES), ...Object.keys(VENUE_RULES), ...Object.keys(CONSENSUS_VENUES)];
 
-export function intervalFor(slug: string, coin: string): { hours: number; venue: VenueInterval } | null {
-  const v = BY_SLUG.get(slug);
-  if (!v) return null;
-  return { hours: v.overrides?.[coin.toUpperCase()] ?? v.intervalHours, venue: v };
+export function intervalFor(slug: string, base: string, quote: string, exchangeSymbol?: string | null): IntervalLookup | null {
+  return lookupInterval(INTERVALS, slug, base, quote, exchangeSymbol);
 }
 
 export type FeeStatus = "ok" | "not_reported" | "suspect_fraction" | "missing";

@@ -11,7 +11,8 @@
     "validate:funding": "NODE_USE_ENV_PROXY=1 tsx scripts/validate-funding.ts",
     "dev": "NODE_USE_ENV_PROXY=1 next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "intervals": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-intervals.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",

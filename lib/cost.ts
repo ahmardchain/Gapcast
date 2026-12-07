@@ -11,7 +11,11 @@
  * holdHours / interval; actual payment count depends on when you open relative to the
  * funding timestamps.
  */
+import type { IntervalLookup } from "./intervals";
 import { classifyFee, intervalFor, type FeeStatus } from "./venues";
+
+/** Interval resolver: (venue slug, base, quote, venue's own base symbol) -> interval or null. */
+export type IntervalOf = (slug: string, base: string, quote: string, exchangeSymbol?: string | null) => IntervalLookup | null;
 
 export type Side = "long" | "short";
 
@@ -55,6 +59,10 @@ export interface VenueMarket {
   liquidityScore: number | null;
   excludedByCmc: string[];
   outlier: boolean;
+  /** CMC base symbol (e.g. BTC); falls back to the coin being priced */
+  base?: string;
+  /** the venue's own base symbol from CMC (e.g. XBT on KuCoin, 1000PEPE) */
+  baseExchangeSymbol?: string | null;
 }
 
 export type Exclusion =
@@ -71,6 +79,7 @@ export interface VenueCost {
   market: VenueMarket;
   intervalHours: number | null;
   intervalSource: string | null;
+  intervalBasis: "venue_api" | "venue_rule" | "consensus" | null;
   feeStatus: FeeStatus;
   takerUsed: number | null;
   fees: number | null;
@@ -90,6 +99,8 @@ export interface RankOptions {
   staleMinutes?: number;
   /** minimum open interest (USD) to be ranked at all */
   minOiUsd?: number;
+  /** defaults to the committed per-contract table (data/intervals/latest.json) */
+  intervalOf?: IntervalOf;
 }
 
 export interface Bill {
@@ -102,9 +113,9 @@ export interface Bill {
   spread: number | null;
 }
 
-export function costVenue(m: VenueMarket, coin: string, pos: PositionInput, now: Date, staleMinutes: number): VenueCost {
+export function costVenue(m: VenueMarket, coin: string, pos: PositionInput, now: Date, staleMinutes: number, intervalOf: IntervalOf = intervalFor): VenueCost {
   const exclusions: Exclusion[] = [];
-  const iv = intervalFor(m.exchangeSlug, coin);
+  const iv = intervalOf(m.exchangeSlug, m.base ?? coin, m.quote, m.baseExchangeSymbol);
   const feeStatus = pos.takerPctOverride != null ? "ok" : classifyFee(m.makerPct, m.takerPct);
   const takerUsed = pos.takerPctOverride != null ? pos.takerPctOverride : feeStatus === "ok" ? m.takerPct : null;
   if (m.fundingRate == null) exclusions.push("no_funding_rate");
@@ -122,7 +133,8 @@ export function costVenue(m: VenueMarket, coin: string, pos: PositionInput, now:
   return {
     market: m,
     intervalHours: iv?.hours ?? null,
-    intervalSource: iv?.venue.source ?? null,
+    intervalSource: iv?.source ?? null,
+    intervalBasis: iv?.basis ?? null,
     feeStatus,
     takerUsed,
     fees,
@@ -138,7 +150,7 @@ export function buildBill(markets: VenueMarket[], coin: string, pos: PositionInp
   const now = opts.now ?? new Date();
   const maxRanked = opts.maxRanked ?? 15;
   const minOi = opts.minOiUsd ?? 1_000_000;
-  const costs = markets.map((m) => costVenue(m, coin, pos, now, opts.staleMinutes ?? 60));
+  const costs = markets.map((m) => costVenue(m, coin, pos, now, opts.staleMinutes ?? 60, opts.intervalOf));
   const rankable = costs.filter((c) => c.exclusions.length === 0 && c.total != null);
   const unranked = costs.filter((c) => c.exclusions.length > 0 || c.total == null);
   const byOi = [...rankable].sort((a, b) => (b.market.oiUsd ?? 0) - (a.market.oiUsd ?? 0));
