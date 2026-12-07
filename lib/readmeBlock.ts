@@ -17,6 +17,56 @@ export function headlineSentence(f: any): string | null {
   return `Holding the same $${h.sizeUsd.toLocaleString("en-US")} ${LABEL[h.coin] ?? h.coin} ${h.side} for ${dur(h.days)} cost ${usd(h.gap)} more on ${h.priciest.name} (${usd(h.priciest.total)}) than on ${h.cheapest.name} (${usd(h.cheapest.total)}).`;
 }
 
+const times = (r: number) => (r >= 3 ? `${Math.round(r)}×` : `${r.toFixed(1)}×`);
+const pctTxt = (x: number) => (x < 0 ? "−" : "") + (Math.abs(x) >= 10 ? `${Math.round(Math.abs(x))}%` : `${Math.abs(x).toFixed(1)}%`);
+
+/** One reading of a gap, strongest true claim first: "HTX charged 8× what MEXC did" or "MEXC paid you, HTX charged you". */
+export function gapClaim(g: any): string | null {
+  const fr = g?.framing;
+  if (!fr || !g.cheapest || !g.priciest) return null;
+  const ch = g.cheapest.name, pr = g.priciest.name;
+  if (fr.signs === "both_charged" && fr.ratio != null && fr.ratio >= 2) return `${pr} charged ${times(fr.ratio)} what ${ch} did`;
+  if (fr.signs === "one_paid") return `${ch} paid you, ${pr} charged you`;
+  if (fr.signs === "both_paid") return `both paid you, ${ch} ${usd(-g.cheapest.total)} and ${pr} ${usd(-g.priciest.total)}`;
+  return `${pr} cost ${usd(g.gap)} more than ${ch}`;
+}
+
+/** The headline quote: same position, same window, the strongest true claim, the funding gap as a yearly rate. */
+export function headlineQuote(f: any): string | null {
+  const h = f.headline;
+  const claim = gapClaim(h);
+  if (!claim) return null;
+  const fr = h.framing;
+  const annual =
+    fr.fundingGapAnnualPct > 0
+      ? `, a funding gap worth ~${pctTxt(fr.fundingGapAnnualPct)} a year (annualised from ${fr.settlements.priciest} ${h.priciest.name} and ${fr.settlements.cheapest} ${h.cheapest.name} settlements)`
+      : "";
+  return `Same $${h.sizeUsd.toLocaleString("en-US")} ${LABEL[h.coin] ?? h.coin} ${h.side}, same ${dur(h.days)}: ${claim}${annual}.`;
+}
+
+/** The dollar figures that follow the quote, plus the share of margin at the example leverage. */
+export function headlineDollars(f: any): string | null {
+  const h = f.headline;
+  if (!h?.framing) return null;
+  const margin = h.sizeUsd / h.framing.leverage;
+  return `${h.priciest.name} ${usd(h.priciest.total)}, ${h.cheapest.name} ${usd(h.cheapest.total)}: ${usd(h.gap)} more on $${h.sizeUsd.toLocaleString("en-US")}. At ${h.framing.leverage}× leverage (an example), that gap is ${h.framing.marginSharePct.toFixed(1)}% of the $${margin.toLocaleString("en-US")} margin.`;
+}
+
+/** Every coin/side gap with its three readings. */
+export function renderGapTable(f: any): string {
+  const rows = (f.holding as any[]).filter((g) => g.framing);
+  if (!rows.length) return "";
+  const lev = rows[0].framing.leverage;
+  return [
+    `| Position | Cheapest | Most expensive | Gap | Reading | Funding gap, % a year | Gap ÷ margin at ${lev}× |`,
+    "| --- | --- | --- | --- | --- | --- | --- |",
+    ...rows.map(
+      (g) =>
+        `| ${LABEL[g.coin] ?? g.coin} ${g.side} | ${g.cheapest.name} ${usd(g.cheapest.total)} | ${g.priciest.name} ${usd(g.priciest.total)} | ${usd(g.gap)} | ${gapClaim(g)} | ${pctTxt(g.framing.fundingGapAnnualPct)} | ${g.framing.marginSharePct.toFixed(1)}% |`,
+    ),
+  ].join("\n");
+}
+
 export function renderBlock(f: any): string {
   const h = f.headline;
   const di = f.data_issues;
@@ -28,10 +78,7 @@ export function renderBlock(f: any): string {
   if (hs)
     rows.push([
       "**Same position, different bill**",
-      `${hs} Both liquid. ${usd(h.gapFunding)} of the gap is funding charged at ${h.priciest.settlements} real settlements, ${usd(h.gapFees)} is fees. Gaps for BTC, ETH and SOL, long and short: ${f.holding
-        .filter((g: any) => g.gap != null)
-        .map((g: any) => `${LABEL[g.coin] ?? g.coin} ${g.side} ${usd(g.gap)}`)
-        .join(", ")}.`,
+      `${hs} Both liquid. ${usd(h.gapFunding)} of the gap is funding charged at ${h.priciest.settlements} real settlements, ${usd(h.gapFees)} is fees. BTC, ETH and SOL, long and short, are in the table below.`,
       `${day(win.from)} → ${day(win.to)}`,
       `${data}, [every settlement](${REPO}/data/findings/headline-settlements.json)`,
     ]);
@@ -71,15 +118,25 @@ export function renderBlock(f: any): string {
     `${data}, [intervals](${REPO}/data/intervals/latest.json), [validation](${REPO}/${di.validation.file})`,
   ]);
   const esc = (s: string) => s.replace(/\|/g, "\\|");
+  const q = headlineQuote(f);
+  const gt = renderGapTable(f);
   return [
     START,
-    hs ? `> **${hs}**` : "",
+    q ? `> **${q}**\n>\n> ${headlineDollars(f)}` : hs ? `> **${hs}**` : "",
     "",
     `From ${f.inputs.archive.snapshots} hourly snapshots of CoinMarketCap's derivatives data (${day(f.inputs.archive.first_run)} → ${day(f.inputs.archive.latest_run)}). Recompute with \`npm run findings\`.`,
     "",
     "| Finding | Result | Window | Data |",
     "| --- | --- | --- | --- |",
     ...rows.map((r) => `| ${r.map(esc).join(" | ")} |`),
+    ...(gt
+      ? [
+          "",
+          `**Same position, every coin and side** (${day(win.from)} → ${day(win.to)}). Funding gap a year = funding gap ÷ size × 8,760 ÷ hours in the window, annualised from real settlements. ${f.holding.find((g: any) => g.framing)?.framing.leverage}× leverage is an example, not a recommendation.`,
+          "",
+          gt,
+        ]
+      : []),
     END,
   ].join("\n");
 }
@@ -102,7 +159,9 @@ export function renderSubmissionBlock(f: any): string {
   const sp = f.spread;
   const out: string[] = [SUB_START];
   const hs = headlineSentence(f);
-  if (hs) out.push(`- **Same position, different bill.** ${hs} Both are liquid venues; ${usd(h.gapFunding)} of the gap is funding charged at ${h.priciest.settlements} real settlements.`);
+  const q = headlineQuote(f);
+  if (q) out.push(`- **Same position, different bill.** ${q} ${headlineDollars(f)} Both are liquid venues; ${usd(h.gapFunding)} of the gap is funding charged at ${h.priciest.settlements} real settlements.`);
+  else if (hs) out.push(`- **Same position, different bill.** ${hs} Both are liquid venues; ${usd(h.gapFunding)} of the gap is funding charged at ${h.priciest.settlements} real settlements.`);
   if (sp.coins_compared > 0)
     out.push(
       `- **Spread across the market.** On **${sp.over_threshold} of ${sp.coins_compared}** coins listed on two or more liquid venues, the cheapest and most expensive venue differed by more than ${f.inputs.spread_threshold_pct_a_year}% a year in funding (median ${sp.median_spread_pct?.toFixed(1)}% a year, over ${Math.round(sp.hours)} hours).`,

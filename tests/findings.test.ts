@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Snapshot } from "../lib/archive";
 import {
-  cheapestPersistence, feeIssues, fundingSpread, holdingGap, likelyMismapped, median, missingFunding, settledFunding, settlementTimes, venueSeries,
+  cheapestPersistence, feeIssues, fundingSpread, gapFraming, holdingGap, likelyMismapped, median, missingFunding, settledFunding, settlementTimes, venueSeries,
   type IntervalOf,
 } from "../lib/findings";
 import type { ExchangeRow, PairRow } from "../lib/markets";
@@ -89,6 +89,38 @@ describe("venueSeries + holdingGap", () => {
     const g = holdingGap(venueSeries(SNAPS, ETH, EXCHANGES, () => null), "ETH", "long", 1000, FROM, TO);
     expect(g.venues).toHaveLength(0);
     expect(g.gap).toBeNull();
+  });
+});
+
+describe("gapFraming", () => {
+  const leg = (name: string, total: number, funding: number, settlements = 6) => ({ name, total, funding, settlements }) as any;
+  const gap = (lo: any, hi: any) =>
+    ({ sizeUsd: 1000, from: "2026-12-05T00:00:00.000Z", to: "2026-12-06T19:00:00.000Z", cheapest: lo, priciest: hi, gap: hi.total - lo.total, gapFunding: hi.funding - lo.funding }) as any;
+  it("ratio, yearly funding gap and share of margin when both venues charged", () => {
+    const fr = gapFraming(gap(leg("MEXC", 0.26, -0.14), leg("HTX", 2.18, 0.98)))!;
+    expect(fr.hours).toBe(43);
+    expect(fr.signs).toBe("both_charged");
+    expect(fr.ratio).toBeCloseTo(2.18 / 0.26);
+    expect(fr.fundingGapAnnualPct).toBeCloseTo((1.12 / 1000) * (8760 / 43) * 100); // 22.8%
+    expect(fr.marginSharePct).toBeCloseTo((1.92 / 100) * 100); // 10x: $100 margin
+    expect(fr.settlements).toEqual({ priciest: 6, cheapest: 6 });
+  });
+  it("no ratio when one venue paid you", () => {
+    const fr = gapFraming(gap(leg("A", -0.5, -1.0), leg("B", 1.5, 1.0)))!;
+    expect(fr.signs).toBe("one_paid");
+    expect(fr.ratio).toBeNull();
+  });
+  it("no ratio when both paid you", () => {
+    const fr = gapFraming(gap(leg("A", -2, -2.5), leg("B", -0.5, -1)))!;
+    expect(fr.signs).toBe("both_paid");
+    expect(fr.ratio).toBeNull();
+  });
+  it("null without two venues", () => {
+    expect(gapFraming({ ...gap(leg("A", 1, 0), leg("B", 2, 1)), priciest: null, gap: null })).toBeNull();
+  });
+  it("holdingGap carries the framing", () => {
+    const g = holdingGap(venueSeries(SNAPS, ETH, EXCHANGES, IV), "ETH", "long", 1000, FROM, TO);
+    expect(g.framing?.fundingGapAnnualPct).toBeCloseTo((g.gapFunding! / 1000) * (8760 / 24) * 100, 3);
   });
 });
 

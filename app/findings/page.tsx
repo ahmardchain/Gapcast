@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
 import { compactUsd, usd } from "@/lib/format";
+import { headlineQuote } from "@/lib/readmeBlock";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Findings — Gapcast" };
@@ -58,7 +59,8 @@ export default function Findings() {
 
       {h && h.cheapest && h.priciest && (
         <section className="verdict">
-          <div className="big">
+          {headlineQuote(f) && <div className="big">{headlineQuote(f)}</div>}
+          <div className={headlineQuote(f) ? "" : "big"}>
             Holding the same {usd(h.sizeUsd, 0)} {label(h.coin)} {h.side} for {dur(h.days)} cost <b>{usd(h.priciest.total)}</b> on {h.priciest.name} and <b>{usd(h.cheapest.total)}</b> on{" "}
             {h.cheapest.name}: <b>{usd(h.gap)}</b> more.
           </div>

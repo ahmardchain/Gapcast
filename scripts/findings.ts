@@ -44,7 +44,7 @@ const venueFromIdx = snaps.findIndex((s) => Object.keys(s.venuePairs).length > 0
 const venueFrom = venueFromIdx >= 0 ? t(snaps[venueFromIdx]) : to;
 
 // ---- 1. same position, different bill (BTC, ETH, SOL; long and short)
-const holding: GapResult[] = [];
+const holding: ReturnType<typeof holdingGap>[] = [];
 const series = new Map(FEATURED.map((c) => [c.symbol, venueSeries(snaps, c, last.exchanges)]));
 for (const c of FEATURED) for (const side of ["long", "short"] as const) holding.push(holdingGap(series.get(c.symbol)!, c.symbol, side, SIZE, contFrom, to));
 const headline = [...holding].filter((h) => h.gap != null).sort((a, b) => b.gap! - a.gap!)[0] ?? null;

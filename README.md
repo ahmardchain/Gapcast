@@ -27,16 +27,29 @@ Gapcast prices a perpetual-futures position on every exchange CoinMarketCap list
 ## What it found
 
 <!-- findings:start -->
-> **Holding the same $1,000 BTC short for 43 hours cost $1.92 more on HTX ($2.18) than on MEXC ($0.26).**
+> **Same $1,000 BTC short, same 43 hours: HTX charged 8× what MEXC did, a funding gap worth ~23% a year (annualised from 6 HTX and 6 MEXC settlements).**
+>
+> HTX $2.18, MEXC $0.26: $1.92 more on $1,000. At 10× leverage (an example), that gap is 1.9% of the $100 margin.
 
 From 49 hourly snapshots of CoinMarketCap's derivatives data (2026-12-04 22:53 UTC → 2026-12-07 02:26 UTC). Recompute with `npm run findings`.
 
 | Finding | Result | Window | Data |
 | --- | --- | --- | --- |
-| **Same position, different bill** | Holding the same $1,000 BTC short for 43 hours cost $1.92 more on HTX ($2.18) than on MEXC ($0.26). Both liquid. $1.12 of the gap is funding charged at 6 real settlements, $0.80 is fees. Gaps for BTC, ETH and SOL, long and short: BTC long $1.27, BTC short $1.92, ETH long $1.07, ETH short $1.13, SOL long $0.79, SOL short $1.31. | 2026-12-05 07:54 UTC → 2026-12-07 02:26 UTC | [findings.json](https://github.com/ahmardchain/Gapcast/blob/main/data/findings/findings.json), [every settlement](https://github.com/ahmardchain/Gapcast/blob/main/data/findings/headline-settlements.json) |
+| **Same position, different bill** | Holding the same $1,000 BTC short for 43 hours cost $1.92 more on HTX ($2.18) than on MEXC ($0.26). Both liquid. $1.12 of the gap is funding charged at 6 real settlements, $0.80 is fees. BTC, ETH and SOL, long and short, are in the table below. | 2026-12-05 07:54 UTC → 2026-12-07 02:26 UTC | [findings.json](https://github.com/ahmardchain/Gapcast/blob/main/data/findings/findings.json), [every settlement](https://github.com/ahmardchain/Gapcast/blob/main/data/findings/headline-settlements.json) |
 | **Spread across the market** | Collecting: per-venue recording began recently; this fills in as the archive grows. | 2026-12-07 01:41 UTC → 2026-12-07 02:26 UTC (1h) | [findings.json](https://github.com/ahmardchain/Gapcast/blob/main/data/findings/findings.json) |
 | **Does the cheapest venue stay cheapest?** | Sometimes. BTC long: HTX was cheapest 40 of 45 hours. BTC short: the cheapest venue changed 19 times in 45 hours. | 2026-12-05 07:54 UTC → 2026-12-07 02:26 UTC | [findings.json](https://github.com/ahmardchain/Gapcast/blob/main/data/findings/findings.json) |
 | **Problems in CMC's own data** | 50 of 122 derivatives exchanges report fees as 0/0; 1 reports fees that look like fractions (AEGET); 23 of 8,752 perp markets have no funding rate; 7 markets mapped to the wrong coin (e.g. gate DOGE/USDT → id 32778, not 74); no funding interval, though 43% of 5,868 contracts are not on 8h. | snapshot 2026-12-07 02:26 UTC | [findings.json](https://github.com/ahmardchain/Gapcast/blob/main/data/findings/findings.json), [intervals](https://github.com/ahmardchain/Gapcast/blob/main/data/intervals/latest.json), [validation](https://github.com/ahmardchain/Gapcast/blob/main/data/validation/funding-check-2026-12-05T02-12-52-194Z.json) |
+
+**Same position, every coin and side** (2026-12-05 07:54 UTC → 2026-12-07 02:26 UTC). Funding gap a year = funding gap ÷ size × 8,760 ÷ hours in the window, annualised from real settlements. 10× leverage is an example, not a recommendation.
+
+| Position | Cheapest | Most expensive | Gap | Reading | Funding gap, % a year | Gap ÷ margin at 10× |
+| --- | --- | --- | --- | --- | --- | --- |
+| BTC long | HTX $0.22 | KuCoin $1.49 | $1.27 | KuCoin charged 7× what HTX did | 26% | 1.3% |
+| BTC short | MEXC $0.26 | HTX $2.18 | $1.92 | HTX charged 8× what MEXC did | 23% | 1.9% |
+| ETH long | MEXC $0.53 | HTX $1.60 | $1.07 | HTX charged 3× what MEXC did | 5.6% | 1.1% |
+| ETH short | MEXC $0.27 | Bitget $1.40 | $1.13 | Bitget charged 5× what MEXC did | 6.9% | 1.1% |
+| SOL long | MEXC $0.51 | HTX $1.30 | $0.79 | HTX charged 2.6× what MEXC did | −0.1% | 0.8% |
+| SOL short | MEXC $0.29 | Bitget $1.60 | $1.31 | Bitget charged 5× what MEXC did | 11% | 1.3% |
 <!-- findings:end -->
 
 Each number is recomputed from the archive by [`scripts/findings.ts`](scripts/findings.ts) using [`lib/findings.ts`](lib/findings.ts) (unit-tested in [`tests/findings.test.ts`](tests/findings.test.ts)). The same file drives `/findings` and this table.

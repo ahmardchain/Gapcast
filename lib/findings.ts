@@ -174,16 +174,52 @@ export interface GapResult {
   gapFees: number | null;
 }
 
-export function holdingGap(vs: VenueSeries[], coin: string, side: Side, sizeUsd: number, fromMs: number, toMs: number, liq: Liquidity = LIQUID): GapResult {
+export function holdingGap(vs: VenueSeries[], coin: string, side: Side, sizeUsd: number, fromMs: number, toMs: number, liq: Liquidity = LIQUID): GapResult & { framing: GapFraming | null } {
   const { costs, skipped } = realizedCosts(vs, side, sizeUsd, fromMs, toMs, liq);
   const cheapest = costs[0] ?? null;
   const priciest = costs.length > 1 ? costs.at(-1)! : null;
-  return {
+  const g: GapResult = {
     coin, side, sizeUsd, from: new Date(fromMs).toISOString(), to: new Date(toMs).toISOString(), days: (toMs - fromMs) / (24 * H),
     venues: costs, skipped, cheapest, priciest,
     gap: cheapest && priciest ? priciest.total - cheapest.total : null,
     gapFunding: cheapest && priciest ? priciest.funding - cheapest.funding : null,
     gapFees: cheapest && priciest ? priciest.fees - cheapest.fees : null,
+  };
+  return { ...g, framing: gapFraming(g) };
+}
+
+/** Example leverage for "share of margin"; an illustration, not a recommendation. */
+export const EXAMPLE_LEVERAGE = 10;
+
+export interface GapFraming {
+  hours: number;
+  /** both_charged: both totals > 0; one_paid: the cheap venue paid, the dear one charged; both_paid: both totals <= 0 */
+  signs: "both_charged" | "one_paid" | "both_paid";
+  /** priciest total ÷ cheapest total, only when both are positive */
+  ratio: number | null;
+  /** funding gap ÷ size × 8,760 ÷ hours in the window, in % */
+  fundingGapAnnualPct: number;
+  settlements: { priciest: number; cheapest: number };
+  leverage: number;
+  /** gap ÷ (size ÷ leverage), in % */
+  marginSharePct: number;
+}
+
+/** Three ways to read a gap: how many times more, the funding gap as a yearly rate, and its share of margin at an example leverage. */
+export function gapFraming(g: GapResult, leverage = EXAMPLE_LEVERAGE): GapFraming | null {
+  if (!g.cheapest || !g.priciest || g.gap == null || g.gapFunding == null) return null;
+  const hours = (Date.parse(g.to) - Date.parse(g.from)) / H;
+  if (!(hours > 0)) return null;
+  const lo = g.cheapest.total, hi = g.priciest.total;
+  const signs = lo > 0 && hi > 0 ? "both_charged" : lo <= 0 && hi > 0 ? "one_paid" : hi <= 0 ? "both_paid" : "both_charged";
+  return {
+    hours,
+    signs,
+    ratio: lo > 0 && hi > 0 ? hi / lo : null,
+    fundingGapAnnualPct: (g.gapFunding / g.sizeUsd) * (8760 / hours) * 100,
+    settlements: { priciest: g.priciest.settlements, cheapest: g.cheapest.settlements },
+    leverage,
+    marginSharePct: (g.gap / (g.sizeUsd / leverage)) * 100,
   };
 }
 

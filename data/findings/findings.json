@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T02:36:23.480Z",
+ "generated_at": "2026-12-07T02:49:49.513Z",
  "inputs": {
   "archive": {
    "files": [
@@ -235,6 +235,18 @@
   "gap": 1.91816639345403,
   "gapFunding": 1.1181663934540302,
   "gapFees": 0.7999999999999999,
+  "framing": {
+   "hours": 42.54080638888889,
+   "signs": "both_charged",
+   "ratio": 8.3212457765421,
+   "fundingGapAnnualPct": 23.02527487870016,
+   "settlements": {
+    "priciest": 6,
+    "cheapest": 6
+   },
+   "leverage": 10,
+   "marginSharePct": 1.91816639345403
+  },
   "skipped": {
    "interval_unknown": {
     "count": 110
@@ -436,6 +448,18 @@
    "gap": 1.2711663934540303,
    "gapFunding": 1.2711663934540303,
    "gapFees": 0,
+   "framing": {
+    "hours": 42.54080638888889,
+    "signs": "both_charged",
+    "ratio": 6.782402488075517,
+    "fundingGapAnnualPct": 26.17584985310888,
+    "settlements": {
+     "priciest": 6,
+     "cheapest": 6
+    },
+    "leverage": 10,
+    "marginSharePct": 1.2711663934540303
+   },
    "skipped": {
     "interval_unknown": {
      "count": 110
@@ -636,6 +660,18 @@
    "gap": 1.91816639345403,
    "gapFunding": 1.1181663934540302,
    "gapFees": 0.7999999999999999,
+   "framing": {
+    "hours": 42.54080638888889,
+    "signs": "both_charged",
+    "ratio": 8.3212457765421,
+    "fundingGapAnnualPct": 23.02527487870016,
+    "settlements": {
+     "priciest": 6,
+     "cheapest": 6
+    },
+    "leverage": 10,
+    "marginSharePct": 1.91816639345403
+   },
    "skipped": {
     "interval_unknown": {
      "count": 110
@@ -836,6 +872,18 @@
    "gap": 1.07291419227084,
    "gapFunding": 0.27291419227084,
    "gapFees": 0.7999999999999999,
+   "framing": {
+    "hours": 42.54080638888889,
+    "signs": "both_charged",
+    "ratio": 3.0205540344083612,
+    "fundingGapAnnualPct": 5.61984721783973,
+    "settlements": {
+     "priciest": 6,
+     "cheapest": 6
+    },
+    "leverage": 10,
+    "marginSharePct": 1.07291419227084
+   },
    "skipped": {
     "interval_unknown": {
      "count": 110
@@ -1036,6 +1084,18 @@
    "gap": 1.1349999999999998,
    "gapFunding": 0.335,
    "gapFees": 0.7999999999999999,
+   "framing": {
+    "hours": 42.54080638888889,
+    "signs": "both_charged",
+    "ratio": 5.219330855018587,
+    "fundingGapAnnualPct": 6.898317754424325,
+    "settlements": {
+     "priciest": 6,
+     "cheapest": 6
+    },
+    "leverage": 10,
+    "marginSharePct": 1.1349999999999998
+   },
    "skipped": {
     "interval_unknown": {
      "count": 110
@@ -1236,6 +1296,18 @@
    "gap": 0.794681746200254,
    "gapFunding": -0.005318253799745973,
    "gapFees": 0.7999999999999999,
+   "framing": {
+    "hours": 42.54080638888889,
+    "signs": "both_charged",
+    "ratio": 2.570517284980739,
+    "fundingGapAnnualPct": -0.10951344659499186,
+    "settlements": {
+     "priciest": 6,
+     "cheapest": 6
+    },
+    "leverage": 10,
+    "marginSharePct": 0.794681746200254
+   },
    "skipped": {
     "interval_unknown": {
      "count": 105
@@ -1436,6 +1508,18 @@
    "gap": 1.311,
    "gapFunding": 0.511,
    "gapFees": 0.7999999999999999,
+   "framing": {
+    "hours": 42.54080638888889,
+    "signs": "both_charged",
+    "ratio": 5.459183673469387,
+    "fundingGapAnnualPct": 10.522508574659197,
+    "settlements": {
+     "priciest": 6,
+     "cheapest": 6
+    },
+    "leverage": 10,
+    "marginSharePct": 1.311
+   },
    "skipped": {
     "interval_unknown": {
      "count": 105
