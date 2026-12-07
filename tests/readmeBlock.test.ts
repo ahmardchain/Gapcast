@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { RANKABLE_VENUES } from "../lib/venues";
 import { describe, expect, it } from "vitest";
 import { END, EX_END, EX_START, exampleLeg, gapClaim, renderExample, headlineDollars, headlineQuote, headlineSentence, renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, START, SUB_END, SUB_START } from "../lib/readmeBlock";
 
@@ -63,5 +64,8 @@ describe("README findings block", () => {
     const ex = JSON.parse(readFileSync("docs/screenshots/calculator-desktop.json", "utf8"));
     const readme = readFileSync("README.md", "utf8");
     expect(replaceBetween(readme, renderExample(ex), EX_START, EX_END)).toBe(readme);
+  });
+  it("the README intro states the real number of rankable venues", () => {
+    expect(readFileSync("README.md", "utf8")).toContain(`up to ${RANKABLE_VENUES.length} ranked cheapest first`);
   });
 });

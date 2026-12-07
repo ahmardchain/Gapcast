@@ -4,6 +4,7 @@ import { buildBill, crowdedSide, type Exclusion, type Side, type VenueCost } fro
 import { age, compactUsd, holdLabel, pct, usd } from "@/lib/format";
 import { longShare } from "@/lib/context";
 import { contextInputs, liveInputs, resolveLive, type Coin, type LiveInputs } from "@/lib/live";
+import { RANKABLE_VENUES } from "@/lib/venues";
 import { Sparkline, ReceiptLine } from "./components";
 
 export const dynamic = "force-dynamic";
@@ -72,8 +73,10 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
 
   return (
     <>
-      <h1>What your perp really costs to hold — on every exchange, before you open it.</h1>
-      <p className="lede">Entry and exit fees plus funding over your hold time, for every venue CoinMarketCap lists for this perp, ranked cheapest first.</p>
+      <h1>What your perp really costs to hold — on every major exchange, before you open it.</h1>
+      <p className="lede">
+        Entry and exit fees plus funding over your hold time, on every major exchange CoinMarketCap lists for this perp: up to {RANKABLE_VENUES.length} ranked cheapest first, every other venue shown with the reason it isn&apos;t ranked.
+      </p>
 
       <form className="calc panel" method="get">
         <label>
@@ -391,7 +394,7 @@ function CoinInput({ value, suggestions }: { value: string; suggestions: { id: n
 function NoCoin(p: { q: string; res: Awaited<ReturnType<typeof resolveLive>>; side: Side; size: number; holdHours: number; fee: number | null; suggestions: { id: number; symbol: string }[] }) {
   return (
     <>
-      <h1>What your perp really costs to hold — on every exchange, before you open it.</h1>
+      <h1>What your perp really costs to hold — on every major exchange, before you open it.</h1>
       <form className="calc panel" method="get">
         <label>
           Coin

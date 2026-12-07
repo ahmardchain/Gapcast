@@ -6,7 +6,7 @@
 
 **See the bill before you open the trade.**
 
-Gapcast prices a perpetual-futures position on every exchange CoinMarketCap lists (fees plus funding, for your size and hold time) and ranks the venues cheapest first. Underneath is an hourly archive of CMC's derivatives data, which CMC itself does not keep.
+Gapcast prices a perpetual-futures position (fees plus funding, for your size and hold time) on every major exchange CoinMarketCap lists for that perp: up to 10 ranked cheapest first, every other venue shown with the reason it isn't ranked. Underneath is an hourly archive of CMC's derivatives data, which CMC itself does not keep.
 
 [![CI](https://github.com/ahmardchain/Gapcast/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmardchain/Gapcast/actions/workflows/ci.yml)
 [![Hourly archive](https://github.com/ahmardchain/Gapcast/actions/workflows/archive.yml/badge.svg)](https://github.com/ahmardchain/Gapcast/actions/workflows/archive.yml)
@@ -98,15 +98,15 @@ total    = fees + funding                               (negative = you are paid
 The calculator projects funding **if the current rate holds** for the whole hold time. The findings don't project; they replay what each venue actually charged at each settlement.
 
 <!-- example:start -->
-**Worked example**: the [calculator screenshot](docs/screenshots/calculator-desktop.png), taken 2026-12-07 02:51:57 UTC ($1,000 SOL long, 7 days = 168 hours; CMC data requested 2026-12-07 02:51:16 UTC). Inputs and receipts: [docs/screenshots/calculator-desktop.json](docs/screenshots/calculator-desktop.json).
+**Worked example**: the [calculator screenshot](docs/screenshots/calculator-desktop.png), taken 2026-12-07 02:54:41 UTC ($1,000 SOL long, 7 days = 168 hours; CMC data requested 2026-12-07 02:54:38 UTC). Inputs and receipts: [docs/screenshots/calculator-desktop.json](docs/screenshots/calculator-desktop.json).
 
-**MEXC** (SOL/USDT): CMC funding_rate −0.000052 per 8h (shown as −0.0052%), base taker fee 0.02%.  
-Fees = 1,000 × 0.02% × 2 = **$0.40**. Funding = 1,000 × −0.000052 × 168 ÷ 8 = −1.092 ≈ **−$1.09** (longs are paid). Total = 0.4 + (−1.092) = −0.692 ≈ **−$0.69**, i.e. $0.69 paid to you.
+**MEXC** (SOL/USDT): CMC funding_rate −0.000053 per 8h (shown as −0.0053%), base taker fee 0.02%.  
+Fees = 1,000 × 0.02% × 2 = **$0.40**. Funding = 1,000 × −0.000053 × 168 ÷ 8 = −1.113 ≈ **−$1.11** (longs are paid). Total = 0.4 + (−1.113) = −0.713 ≈ **−$0.71**, i.e. $0.71 paid to you.
 
 **HTX** (SOL/USDT): CMC funding_rate 0.0001 per 8h (shown as 0.01%), base taker fee 0.06%.  
 Fees = 1,000 × 0.06% × 2 = **$1.20**. Funding = 1,000 × 0.0001 × 168 ÷ 8 = 2.1 ≈ **$2.10** (longs pay). Total = 1.2 + (2.1) = 3.3 ≈ **$3.30**.
 
-Gap = 3.3 − (−0.692) = 3.992 ≈ **$3.99**. The page's verdict line: “$1,000 SOL long, 7 days: holding it on HTX costs $3.99 more than on MEXC.”
+Gap = 3.3 − (−0.713) = 4.013 ≈ **$4.01**. The page's verdict line: “$1,000 SOL long, 7 days: holding it on HTX costs $4.01 more than on MEXC.”
 <!-- example:end -->
 
 A venue is **ranked** when it has a funding rate, an interval we can verify, a fee reported as a percent and at least $1M open interest (top 15 by open interest). Others are listed under *thin liquidity* or *not ranked* with the reason in plain words. Enter your own taker fee to apply a VIP rate to every venue. The math is in [`lib/cost.ts`](lib/cost.ts) ([tests](tests/cost.test.ts)).
