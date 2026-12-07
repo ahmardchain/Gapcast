@@ -7,7 +7,7 @@ name: Hourly derivatives archive
 
 on:
   schedule:
-    - cron: "7 * * * *"
+    - cron: "40 * * * *" # a reading 5-20 min before each hourly settlement (Actions often starts late)
   workflow_dispatch:
 
 permissions:
@@ -25,10 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ env.DATA_BRANCH }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
