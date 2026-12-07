@@ -3,7 +3,7 @@ name: Hourly derivatives archive
 # Appends one snapshot of funding, open interest, fees and liquidations (CMC) to
 # data/archive/derivatives/YYYY-MM-DD.jsonl.gz every hour and commits it.
 # The CMC key lives only in the CMC_API_KEY Actions secret.
-# Note: GitHub runs scheduled workflows only from the default branch's copy of this file.
+# Runs from main (GitHub schedules workflows only on the default branch) and commits to main.
 
 on:
   schedule:
@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DATA_BRANCH: claude/new-session-qc2nwe
+  DATA_BRANCH: main
 
 jobs:
   archive:

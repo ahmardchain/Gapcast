@@ -1,0 +1,24 @@
+name: CI
+
+# Typecheck, tests and a production build. No CMC key needed: the build makes no API calls.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["data/archive/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
