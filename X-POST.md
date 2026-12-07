@@ -1,41 +1,74 @@
-# X post drafts
+# X post
 
-CoinMarketCap's X handle: **@CoinMarketCap** (linked from coinmarketcap.com). Refresh the numbers from the README "What it found" table before posting. Attach `docs/screenshots/findings-desktop.png` or `calculator-desktop.png`.
+CoinMarketCap's X handle: **@CoinMarketCap** (linked from coinmarketcap.com). Numbers below match `data/findings/findings.json` (archive to 2026-12-07 02:26 UTC). After the Dec 9 rerun, re-render the image with `npm run findings && node scripts/x-card.cjs` and update the numbers from the README headline.
+
+**Post as a thread. Tweet 1 carries the image.**
 
 ---
 
-**Draft 1: lead with the number**
+**1/** (attach `docs/social/x-card.png`)
 
+```
+Perp traders pick an exchange by its fee. But the fee is paid once; funding is charged every 1–8h you hold.
+
+Same $1,000 BTC short, same 43 hours:
+HTX: $2.18
+MEXC: $0.26
+
+8× the bill. Both liquid.
+
+Gapcast shows it before you trade, via @CoinMarketCap:
+gapcast.vercel.app
+```
+
+**2/**
+
+```
+How: every hour I archive every perp on 10 exchanges through the CoinMarketCap API (~6,700 contracts), then replay what each venue actually charged at each funding settlement.
+
+CMC shows today's funding rate but keeps no history. So I built one.
+```
+
+**3/** (attach `docs/screenshots/calculator-desktop.png`)
+
+```
+The calculator: type any coin, side, size and hold time. Fees + funding on every major venue, ranked cheapest first.
+
+Each row uses the contract's real funding interval, read from the exchange itself. CMC doesn't report it, and 43% of contracts aren't on 8h.
+```
+
+**4/** (attach `docs/screenshots/findings-desktop.png`)
+
+```
+Building it surfaced problems in CMC's own data, shared as feedback:
+
+• 50 of 122 derivatives exchanges report 0/0 fees
+• 7 markets mapped to the wrong coin
+• no funding interval anywhere
+
+Every number on the site links to the CMC request behind it.
+```
+
+**5/**
+
+```
+Demo (2 min): VIDEO_LINK
+Code: github.com/ahmardchain/Gapcast
+
+Built for the @CoinMarketCap API hackathon #BuildwithCMC
+```
+
+---
+
+**Single-post version** (if you don't want a thread; attach `docs/social/x-card.png`)
+
+```
 Same $1,000 BTC short. Same 43 hours.
 
 HTX: $2.18
 MEXC: $0.26
 
-Both liquid. I recorded every perp on 10 exchanges every hour and replayed each funding settlement.
-
-Gapcast prices your perp on every venue before you open it.
-
-gapcast.vercel.app
-@CoinMarketCap #BuildwithCMC
-
----
-
-**Draft 2: the tool**
-
-Fees are paid once. Funding is paid every 1–8h for as long as you hold.
-
-Gapcast: type any coin, size and hold time; see the full bill on every exchange, cheapest first, live from the @CoinMarketCap API. Every number has a receipt.
+Fees are paid once; funding is charged every 1–8h you hold. Gapcast prices the whole bill on every exchange before you trade, live from @CoinMarketCap.
 
 gapcast.vercel.app #BuildwithCMC
-
----
-
-**Draft 3: the data story (thread opener)**
-
-I archived ~6,700 perps on 10 exchanges every hour with the @CoinMarketCap API:
-
-• same $1,000 BTC short: $1.92 more on HTX than MEXC in 43h
-• 43% of contracts don't settle funding every 8h
-• 50 of 122 exchanges report 0/0 fees
-
-Gapcast: gapcast.vercel.app #BuildwithCMC
+```
