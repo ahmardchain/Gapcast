@@ -1,6 +1,6 @@
 # X post
 
-CoinMarketCap's X handle: **@CoinMarketCap** (linked from coinmarketcap.com). Numbers below match `data/findings/findings.json` (archive to 2026-12-07 02:26 UTC). After the Dec 9 rerun, re-render the image with `npm run findings && node scripts/x-card.cjs` and update the numbers from the README headline.
+CoinMarketCap's X handle: **@CoinMarketCap** (linked from coinmarketcap.com). Numbers below match `data/findings/findings.json` (headline window 2026-12-05 07:54 → 2026-12-07 02:26 UTC; data-problem counts from the 2026-12-08 04:08 UTC snapshot). After the Dec 9 rerun, re-render the image with `npm run findings && node scripts/x-card.cjs` and update the numbers from the README headline.
 
 **Post as a thread. Tweet 1 carries the image.**
 
@@ -42,17 +42,17 @@ Each row uses the contract's real funding interval, read from the exchange itsel
 ```
 Building it surfaced problems in CMC's own data, shared as feedback:
 
-• 50 of 122 derivatives exchanges report 0/0 fees
-• 7 markets mapped to the wrong coin
+• 51 of 123 derivatives exchanges report 0/0 fees
+• 8 markets mapped to the wrong coin
 • no funding interval anywhere
 
 Every number on the site links to the CMC request behind it.
 ```
 
-**5/**
+**5/** (attach `gapcast-demo.mp4` as a native video; 2:01 fits X's 2:20 limit)
 
 ```
-Demo (2 min): VIDEO_LINK
+Demo (2 min) ↓
 Code: github.com/ahmardchain/Gapcast
 
 Built for the @CoinMarketCap API hackathon #BuildwithCMC
