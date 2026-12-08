@@ -15,8 +15,9 @@ export default async function Receipts() {
   const archiveErr = st ? null : "the archive summary (data/derived/archive-stats.json) wasn't built for this deploy";
   return (
     <>
+      <p className="kicker">Sources</p>
       <h1>Receipts</h1>
-      <p className="lede">Every number on Gapcast comes from a CoinMarketCap API request. Here is each request this server made, what our archive recorded, and how much of the plan we have used.</p>
+      <p className="deck">Every number on Gapcast comes from a CoinMarketCap API request. Here is each request, what the archive recorded, and how much of the plan we have used.</p>
 
       <h2>Credit usage (live from /v1/key/info)</h2>
       {k ? (
@@ -40,15 +41,16 @@ export default async function Receipts() {
         </div>
       ) : (
         <div className="alert err">
-          /v1/key/info failed: HTTP {key.call.receipt.http_status} {key.call.receipt.error_message ?? ""}. Credit usage can&apos;t be shown.
+          /v1/key/info failed: HTTP {key.call.receipt.http_status}
+          {key.call.receipt.error_message ? ` ${key.call.receipt.error_message.replace(/\.$/, "")}` : ""}. Credit usage can&apos;t be shown.
         </div>
       )}
-      <div className="panel" style={{ marginTop: 10 }}>
+      <div>
         <ReceiptLine call={key.call} label="Key info" />
       </div>
 
       <h2>Recent calls ({log.length})</h2>
-      <div className="panel">
+      <div>
         {log.length ? log.map((c) => <ReceiptLine key={c.id} call={c} />) : <p className="dim">No calls yet.</p>}
         <p className="small dim" style={{ marginBottom: 0 }}>
           The most recent 200 calls. View raw JSON is the exact response CoinMarketCap returned for that request.

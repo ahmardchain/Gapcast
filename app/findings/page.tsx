@@ -35,7 +35,8 @@ export default function Findings() {
   if (!f)
     return (
       <>
-        <h1>Findings from our funding archive</h1>
+        <p className="kicker">Findings</p>
+        <h1>The archive could not be read</h1>
         <div className="alert err">data/findings/findings.json could not be read: {err}. Run <code>npm run findings</code>.</div>
       </>
     );
@@ -48,29 +49,24 @@ export default function Findings() {
 
   return (
     <>
-      <h1>Findings from our funding archive</h1>
-      <p className="lede">
+      <p className="kicker">Findings · the hourly archive</p>
+      <h1>{(h && headlineQuote(f)) || "Findings from our funding archive"}</h1>
+      <p className="deck">
         CoinMarketCap gives each venue&apos;s current funding rate but no history, so we record every perpetual on ten major venues each hour. Everything below is recomputed
-        from that archive by <code>npm run findings</code>; the inputs and results are in <a href={`${REPO}/data/findings/findings.json`}>data/findings/findings.json</a>.
+        from that archive by <code>npm run findings</code>. Inputs and results: <a href={`${REPO}/data/findings/findings.json`}>findings.json</a>.
       </p>
       <p className="small muted">
         Archive: {f.inputs.archive.snapshots} hourly snapshots, {utc(f.inputs.archive.first_run)} → {utc(f.inputs.archive.latest_run)}. Computed {utc(f.generated_at)}.
       </p>
 
       {h && h.cheapest && h.priciest && (
-        <section className="verdict">
-          {headlineQuote(f) && <div className="big">{headlineQuote(f)}</div>}
-          <div className={headlineQuote(f) ? "" : "big"}>
-            Holding the same {usd(h.sizeUsd, 0)} {label(h.coin)} {h.side} for {dur(h.days)} cost <b>{usd(h.priciest.total)}</b> on {h.priciest.name} and <b>{usd(h.cheapest.total)}</b> on{" "}
-            {h.cheapest.name}: <b>{usd(h.gap)}</b> more.
-          </div>
-          <p>
-            Both liquid ({h.priciest.name}: open interest {compactUsd(h.priciest.meanOiUsd)}, 24h volume {compactUsd(h.priciest.meanVolUsd)}; {h.cheapest.name}: {compactUsd(h.cheapest.meanOiUsd)},{" "}
-            {compactUsd(h.cheapest.meanVolUsd)}). Of the gap, {usd(h.gapFunding)} is funding charged at {h.priciest.settlements} real settlements and {usd(h.gapFees)} is fees. Window{" "}
-            {utc(h.from)} → {utc(h.to)}. Every settlement: <a href={`${REPO}/data/findings/headline-settlements.json`}>headline-settlements.json</a>.{" "}
-            <Link href={`/?coin=${label(h.coin)}&side=${h.side}&size=${h.sizeUsd}&days=7`}>Today&apos;s bill for this position →</Link>
-          </p>
-        </section>
+        <p>
+          Holding the same {usd(h.sizeUsd, 0)} {label(h.coin)} {h.side} for {dur(h.days)} cost {usd(h.priciest.total)} on {h.priciest.name} and {usd(h.cheapest.total)} on {h.cheapest.name}:{" "}
+          {usd(h.gap)} more. Both liquid ({h.priciest.name}: open interest {compactUsd(h.priciest.meanOiUsd)}, 24h volume {compactUsd(h.priciest.meanVolUsd)}; {h.cheapest.name}:{" "}
+          {compactUsd(h.cheapest.meanOiUsd)}, {compactUsd(h.cheapest.meanVolUsd)}). Of the gap, {usd(h.gapFunding)} is funding charged at {h.priciest.settlements} real settlements and {usd(h.gapFees)}{" "}
+          is fees. Window {utc(h.from)} → {utc(h.to)}. <a href={`${REPO}/data/findings/headline-settlements.json`}>Every settlement</a>.{" "}
+          <Link href={`/?coin=${label(h.coin)}&side=${h.side}&size=${h.sizeUsd}&days=7`}>Today&apos;s bill for this position</Link>.
+        </p>
       )}
 
       <h2>1. Same position, different bill</h2>
@@ -252,7 +248,7 @@ export default function Findings() {
       </ul>
 
       <h2>Method</h2>
-      <div className="panel small">
+      <div className="small">
         <ul style={{ margin: 0, paddingLeft: 18 }}>
           {(f.method as string[]).map((m) => (
             <li key={m}>{m}</li>
