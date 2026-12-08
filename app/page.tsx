@@ -8,6 +8,7 @@ import { RANKABLE_VENUES } from "@/lib/venues";
 import { Sparkline, ReceiptLine } from "./components";
 
 export const dynamic = "force-dynamic";
+export const preferredRegion = "iad1";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
@@ -77,6 +78,70 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
       <p className="lede">
         Entry and exit fees plus funding over your hold time, on every major exchange CoinMarketCap lists for this perp: up to {RANKABLE_VENUES.length} ranked cheapest first, every other venue shown with the reason it isn&apos;t ranked.
       </p>
+      <TryLine onExample={coin.label === "SOL" && side === "long" && size === 1000 && holdHours === 168 && fee == null} />
+
+      <div className="leadstack">
+      <div className="coinbar">
+        {ctx.logo && <img src={ctx.logo} alt="" width={28} height={28} />}
+        <b>{coin.name}</b> <span className="dim">{coin.label}</span>
+        {ctx.spot && (
+          <a className="r" href={`#r-${ctx.calls.spot.id}`}>
+            {usd(ctx.spot.price, ctx.spot.price < 1 ? 4 : 2)}
+          </a>
+        )}
+        {ctx.spot?.change24hPct != null && <span className={ctx.spot.change24hPct < 0 ? "bad" : "good"}>{ctx.spot.change24hPct >= 0 ? "+" : ""}{ctx.spot.change24hPct.toFixed(2)}% 24h</span>}
+        <span className="dim small">CMC id {coin.id}</span>
+      </div>
+
+      {[...live.errors, ...ctx.errors].map((e) => (
+        <div className="alert err" key={e.what}>
+          CoinMarketCap request for {e.what} failed: HTTP {e.call.receipt.http_status}
+          {e.call.receipt.error_code ? `, error ${e.call.receipt.error_code}` : ""}
+          {e.call.receipt.error_message ? ` — “${e.call.receipt.error_message}”` : ""}. No numbers are shown in its place. <a href={`#r-${e.call.id}`}>See the receipt</a>.
+        </div>
+      ))}
+
+      {bill.cheapest && bill.priciest && bill.ranked.length > 1 ? (
+        <section className="verdict" id="verdict">
+          <div className="big">
+            {usd(size, 0)} {coin.label} {side}, {holdLabel(holdHours)}: holding it on <b>{bill.priciest.market.exchangeName}</b> costs <b>{usd(bill.spread)}</b> more than on{" "}
+            <b>{bill.cheapest.market.exchangeName}</b>.
+          </div>
+          <p>
+            Cheapest: {bill.cheapest.market.exchangeName} at {totalWords(bill.cheapest.total!)}. Most expensive: {bill.priciest.market.exchangeName} at {totalWords(bill.priciest.total!)}. Across{" "}
+            {bill.ranked.length} liquid venues, if today&apos;s funding rates hold.
+          </p>
+        </section>
+      ) : (
+        !live.errors.length &&
+        (live.allPairs === 0 ? (
+          <div className="alert info" id="verdict">
+            CoinMarketCap lists no perpetual futures for {coin.name} ({coin.symbol}), so there is no holding cost to compare. <a href={`#r-${live.calls.pairs.id}`}>See the request</a>.
+          </div>
+        ) : (
+          <div className="alert info" id="verdict">Not enough venues with complete data to rank {coin.label} right now. Venues and the reason each is left out are listed below.</div>
+        ))
+      )}
+
+      {crowd && crowd.side && (
+        <div className={`alert ${crowd.side === side ? "warn" : "info"}`}>
+          {crowd.side === side ? <b>Crowded side: </b> : null}
+          {crowd.sentence} {crowd1h && crowd1h.totalUsd > 0
+            ? `${crowd1h.side && crowd1h.side !== crowd.side ? "The last hour went the other way" : "Last hour"}: ${crowd1h.sentence.replace(/^[^:]+: /, "")}`
+            : ""}{" "}
+          {crowd.side === side ? `You're opening a ${side} into that.` : ""} <a href={`#r-${live.calls.liq.id}`} className="r">source</a>
+          {mktLong24 != null && (
+            <>
+              {" "}
+              Market-wide, {(mktLong24 * 100).toFixed(0)}% of the last 24h&apos;s {compactUsd(mkt!.long24h + mkt!.short24h)} of liquidations were longs
+              {crowd.longShare != null && Math.abs(mktLong24 - crowd.longShare) < 0.1 ? ", so this is the whole market, not just " + coin.label : ""}.{" "}
+              <a href={`#r-${ctx.calls.marketLiq.id}`} className="r">
+                source
+              </a>
+            </>
+          )}
+        </div>
+      )}
 
       <form className="calc panel" method="get">
         <label>
@@ -114,68 +179,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
         <QuickCoins current={coin.label} side={side} size={size} holdHours={holdHours} fee={fee} count={cat?.coins.length ?? null} />
         <p className="hint">Leave the fee empty to use each exchange&apos;s base taker fee as reported to CMC. If you pay a VIP or discounted rate, enter it — it then applies to every venue. Each venue links to its own fee schedule.</p>
       </form>
-
-      <div className="coinbar">
-        {ctx.logo && <img src={ctx.logo} alt="" width={28} height={28} />}
-        <b>{coin.name}</b> <span className="dim">{coin.label}</span>
-        {ctx.spot && (
-          <a className="r" href={`#r-${ctx.calls.spot.id}`}>
-            {usd(ctx.spot.price, ctx.spot.price < 1 ? 4 : 2)}
-          </a>
-        )}
-        {ctx.spot?.change24hPct != null && <span className={ctx.spot.change24hPct < 0 ? "bad" : "good"}>{ctx.spot.change24hPct >= 0 ? "+" : ""}{ctx.spot.change24hPct.toFixed(2)}% 24h</span>}
-        <span className="dim small">CMC id {coin.id}</span>
       </div>
-
-      {[...live.errors, ...ctx.errors].map((e) => (
-        <div className="alert err" key={e.what}>
-          CoinMarketCap request for {e.what} failed: HTTP {e.call.receipt.http_status}
-          {e.call.receipt.error_code ? `, error ${e.call.receipt.error_code}` : ""}
-          {e.call.receipt.error_message ? ` — “${e.call.receipt.error_message}”` : ""}. No numbers are shown in its place. <a href={`#r-${e.call.id}`}>See the receipt</a>.
-        </div>
-      ))}
-
-      {bill.cheapest && bill.priciest && bill.ranked.length > 1 ? (
-        <section className="verdict">
-          <div className="big">
-            {usd(size, 0)} {coin.label} {side}, {holdLabel(holdHours)}: holding it on <b>{bill.priciest.market.exchangeName}</b> costs <b>{usd(bill.spread)}</b> more than on{" "}
-            <b>{bill.cheapest.market.exchangeName}</b>.
-          </div>
-          <p>
-            Cheapest: {bill.cheapest.market.exchangeName} at {totalWords(bill.cheapest.total!)}. Most expensive: {bill.priciest.market.exchangeName} at {totalWords(bill.priciest.total!)}. Across{" "}
-            {bill.ranked.length} liquid venues, if today&apos;s funding rates hold.
-          </p>
-        </section>
-      ) : (
-        !live.errors.length &&
-        (live.allPairs === 0 ? (
-          <div className="alert info">
-            CoinMarketCap lists no perpetual futures for {coin.name} ({coin.symbol}), so there is no holding cost to compare. <a href={`#r-${live.calls.pairs.id}`}>See the request</a>.
-          </div>
-        ) : (
-          <div className="alert info">Not enough venues with complete data to rank {coin.label} right now. Venues and the reason each is left out are listed below.</div>
-        ))
-      )}
-
-      {crowd && crowd.side && (
-        <div className={`alert ${crowd.side === side ? "warn" : "info"}`}>
-          {crowd.side === side ? <b>Crowded side: </b> : null}
-          {crowd.sentence} {crowd1h && crowd1h.totalUsd > 0
-            ? `${crowd1h.side && crowd1h.side !== crowd.side ? "The last hour went the other way" : "Last hour"}: ${crowd1h.sentence.replace(/^[^:]+: /, "")}`
-            : ""}{" "}
-          {crowd.side === side ? `You're opening a ${side} into that.` : ""} <a href={`#r-${live.calls.liq.id}`} className="r">source</a>
-          {mktLong24 != null && (
-            <>
-              {" "}
-              Market-wide, {(mktLong24 * 100).toFixed(0)}% of the last 24h&apos;s {compactUsd(mkt!.long24h + mkt!.short24h)} of liquidations were longs
-              {crowd.longShare != null && Math.abs(mktLong24 - crowd.longShare) < 0.1 ? ", so this is the whole market, not just " + coin.label : ""}.{" "}
-              <a href={`#r-${ctx.calls.marketLiq.id}`} className="r">
-                source
-              </a>
-            </>
-          )}
-        </div>
-      )}
 
       <p className="small muted">
         Over several days, funding usually costs far more than fees.
@@ -349,10 +353,27 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
           <ReceiptLine key={c.id} call={c} label="Coin lookup (0 credits)" />
         ))}
         <p className="small dim" style={{ marginBottom: 0 }}>
-          Each request is made server-side with our CMC key and cached for 60 seconds. The hash is SHA-256 of the JSON response. All calls: <Link href="/receipts">/receipts</Link>.
+          Each request is made server-side with our CMC key. The same figures are reused for 60 seconds. The hash is SHA-256 of the JSON response, and View raw JSON opens that response. All calls: <Link href="/receipts">/receipts</Link>.
         </p>
       </div>
     </>
+  );
+}
+
+function TryLine({ onExample }: { onExample: boolean }) {
+  return (
+    <p className="try">
+      <b>Try it in 60 seconds.</b>{" "}
+      {onExample ? (
+        <>
+          This page is a $1,000 SOL long held for 7 days. <a href="#verdict">Read the verdict</a>, then the venues ranked cheapest first.
+        </>
+      ) : (
+        <>
+          <a href="/?coin=SOL&side=long&size=1000&days=7">Open a $1,000 SOL long held for 7 days</a>, or set the coin, side, size and hold and press Show the bill.
+        </>
+      )}
+    </p>
   );
 }
 
@@ -395,6 +416,7 @@ function NoCoin(p: { q: string; res: Awaited<ReturnType<typeof resolveLive>>; si
   return (
     <>
       <h1>What your perp really costs to hold — on every major exchange, before you open it.</h1>
+      <TryLine onExample={false} />
       <form className="calc panel" method="get">
         <label>
           Coin

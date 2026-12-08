@@ -1,6 +1,7 @@
 /**
  * Server-only CMC access for the web app: a 60-second in-memory cache in front of the CMC
- * client, and a log of every real call (receipt + sha256 of the response) for /receipts.
+ * client. Every real call is also recorded, with the raw response, in the shared raw store
+ * (lib/rawStore.ts) so /receipts and /api/raw/:id work on every serverless instance.
  * The API key is read from CMC_API_KEY on the server and never sent to the browser.
  */
 import "server-only";
@@ -11,6 +12,7 @@ import { ALIASES, normalizeQuery, resolveCoin, type MapRow } from "./resolve";
 import { onePerExchange, type VenueMarket } from "./cost";
 import { parseCoinLogo, parseExchangeInfo, parseMarketLiq, parseQuote, type MarketLiq, type SpotQuote, type VenueInfo } from "./context";
 import { exchangeRowFromCmc, pairRowFromCmc, toVenueMarkets } from "./markets";
+import { getRawStore } from "./rawStore";
 
 export const TTL_MS = 60_000;
 
@@ -23,9 +25,9 @@ export interface Call {
   curl: string;
 }
 
-type State = { cache: Map<string, { at: number; r: CmcResult; call: Call }>; log: Call[] };
+type State = { cache: Map<string, { at: number; r: CmcResult; call: Call }> };
 const g = globalThis as unknown as { __gapcast?: State };
-const state: State = (g.__gapcast ??= { cache: new Map(), log: [] });
+const state: State = (g.__gapcast ??= { cache: new Map() });
 const client = createClient();
 
 export function sha256(body: unknown) {
@@ -100,7 +102,11 @@ export async function cmcGet(endpoint: string, params: Params, ttl = TTL_MS): Pr
   if (!ALLOWED.has(endpoint)) throw new Error(`endpoint not allowed: ${endpoint}`);
   const key = endpoint + "?" + new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)])).toString();
   const hit = state.cache.get(key);
-  if (hit && Date.now() - hit.at < ttl && hit.r.ok) return { r: hit.r, call: { ...hit.call, cached: true } };
+  if (hit && Date.now() - hit.at < ttl && hit.r.ok) {
+    // The response cache can outlive a raw-store write (another bundle, a failed write).
+    await getRawStore().ensureCall(hit.call, hit.r.body);
+    return { r: hit.r, call: { ...hit.call, cached: true } };
+  }
   const r = await client.get(endpoint, params);
   const call: Call = {
     id: createHash("sha1").update(key + r.receipt.requested_at).digest("hex").slice(0, 10),
@@ -111,19 +117,19 @@ export async function cmcGet(endpoint: string, params: Params, ttl = TTL_MS): Pr
     curl: curlFor(r.receipt),
   };
   state.cache.set(key, { at: Date.now(), r, call });
-  state.log.unshift(call);
-  state.log.length = Math.min(state.log.length, 200);
+  // By id, not by request key: a later call to the same endpoint must not erase this body.
+  await getRawStore().publishCall(call, r.body);
   return { r, call };
 }
 
-/** Body of a cached call by id (for the "View raw" drawer). */
-export function rawById(id: string): { call: Call; body: unknown } | null {
-  for (const v of state.cache.values()) if (v.call.id === id) return { call: v.call, body: v.r.body };
-  return null;
+/** Exact CMC body for a receipt id, including one stored by another instance. */
+export async function rawById(id: string): Promise<{ call: Call; body: unknown } | null> {
+  return getRawStore().loadRaw(id);
 }
 
-export function callLog(): Call[] {
-  return state.log;
+/** Recent calls from every instance, newest first (capped in the store). */
+export async function callLog(): Promise<Call[]> {
+  return getRawStore().loadCalls();
 }
 
 export interface LiveInputs {

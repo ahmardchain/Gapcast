@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { Nav } from "./nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,11 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Link href="/" className="brand">
             gap<span>cast</span>
           </Link>
-          <nav>
-            <Link href="/">Calculator</Link>
-            <Link href="/findings">Findings</Link>
-            <Link href="/receipts">Receipts</Link>
-          </nav>
+          <Nav />
         </header>
         <main>{children}</main>
         <footer className="foot">
