@@ -26,7 +26,7 @@ Record at 1280×800 or larger, browser zoom 110%. Have three tabs ready: the cal
 > "Every call, and live credit usage. The hourly archive costs 57 credits a run, under 10% of the monthly plan."
 
 **5. CMC data issues (1:55–2:20), back on `/findings`, section 4**
-> "Building this surfaced problems in CMC's own data, which I'm sharing as feedback: 50 of 122 derivatives exchanges report fees as zero; Gate's DOGE perp, 126 million dollars of open interest, is mapped to the wrong coin; and no funding intervals, though 43% of contracts aren't on eight hours. Each has the evidence linked."
+> "Building this surfaced problems in CMC's own data, which I'm sharing as feedback: 50 of 122 derivatives exchanges report fees as zero; Gate's DOGE perp, over 100 million dollars of open interest, is mapped to the wrong coin; and no funding intervals, though 43% of contracts aren't on eight hours. Each has the evidence linked."
 
 **6. Close (2:20–2:35)**
 > "Eleven CoinMarketCap endpoints, an archive CMC doesn't have, and a receipt for every number. Gapcast: see the bill before you open the trade."

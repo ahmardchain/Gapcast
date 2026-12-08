@@ -41,7 +41,7 @@ That became Gapcast, a calculator that shows the bill before you trade:
 • venues it can't price honestly are listed with the reason, never guessed
 
 Building it surfaced problems in CMC's own data, shared as feedback:
-• 51 of 123 derivatives exchanges report 0/0 fees
+• 50 of 122 derivatives exchanges report 0/0 fees
 • 8 markets mapped to the wrong coin
 • no funding interval anywhere
 
@@ -93,7 +93,7 @@ Each row uses the contract's real funding interval, read from the exchange itsel
 ```
 Building it surfaced problems in CMC's own data, shared as feedback:
 
-• 51 of 123 derivatives exchanges report 0/0 fees
+• 50 of 122 derivatives exchanges report 0/0 fees
 • 8 markets mapped to the wrong coin
 • no funding interval anywhere
 
