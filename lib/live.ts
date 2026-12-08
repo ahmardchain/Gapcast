@@ -11,6 +11,7 @@ import { catalog, perpIds } from "./derived";
 import { ALIASES, normalizeQuery, resolveCoin, type MapRow } from "./resolve";
 import { onePerExchange, type VenueMarket } from "./cost";
 import { parseCoinLogo, parseExchangeInfo, parseMarketLiq, parseQuote, type MarketLiq, type SpotQuote, type VenueInfo } from "./context";
+import { withNames, type ListedCoin } from "./coinList";
 import { exchangeRowFromCmc, pairRowFromCmc, toVenueMarkets } from "./markets";
 import { getRawStore } from "./rawStore";
 
@@ -65,6 +66,36 @@ export interface Resolution {
 }
 
 const LABELS: Record<number, string> = { 11419: "TON" };
+
+const coinListCache = globalThis as unknown as { __gapcastCoins?: { at: number; ttl: number; coins: ListedCoin[] } };
+const NAME_MISS_MS = 10 * 60_000;
+
+/**
+ * Every archived perp coin, named from /v1/cryptocurrency/map when that call works.
+ * The map is cached for a day; a failed map still returns the catalog (symbol as name)
+ * and is retried after a short wait so a missing key does not refetch on every page.
+ */
+export async function supportedCoinList(): Promise<ListedCoin[]> {
+  const base = catalog()?.coins ?? [];
+  const hit = coinListCache.__gapcastCoins;
+  if (hit && Date.now() - hit.at < hit.ttl && hit.coins.length === base.length) return hit.coins;
+  const names = new Map<number, string>();
+  try {
+    for (const start of [1, 5001, 10001]) {
+      const page = await cmcGet("/v1/cryptocurrency/map", { listing_status: "active", start, limit: 5000 }, DAY_MS);
+      if (!page.r.ok) break;
+      for (const row of page.r.data ?? []) {
+        if (row && typeof row.id === "number" && typeof row.name === "string" && row.name.trim()) names.set(row.id, row.name.trim());
+      }
+      if ((page.r.data ?? []).length < 5000) break;
+    }
+  } catch {
+    // The catalog list is still usable without names.
+  }
+  const coins = withNames(base, names);
+  coinListCache.__gapcastCoins = { at: Date.now(), ttl: names.size > 0 ? DAY_MS : NAME_MISS_MS, coins };
+  return coins;
+}
 
 /**
  * Resolve a typed coin with /v1/cryptocurrency/map (0 credits, cached 24h): first by symbol,

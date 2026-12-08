@@ -1,23 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { IBM_Plex_Mono, Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { Big_Shoulders, Geist, Geist_Mono } from "next/font/google";
 import { Nav } from "./nav";
 import "./globals.css";
 
-const serif = Source_Serif_4({ subsets: ["latin"], display: "swap", variable: "--font-serif", weight: ["400", "500", "600"] });
-const sans = Source_Sans_3({ subsets: ["latin"], display: "swap", variable: "--font-sans", weight: ["400", "500", "600"] });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], display: "swap", variable: "--font-mono", weight: ["400", "500"] });
+const display = Big_Shoulders({ subsets: ["latin"], display: "swap", variable: "--font-display", weight: "variable", axes: ["opsz"] });
+const sans = Geist({ subsets: ["latin"], display: "swap", variable: "--font-sans", weight: "variable" });
+const mono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-mono", weight: ["400", "500"] });
 
 export const metadata: Metadata = {
   title: "Gapcast — what your perp really costs to hold",
   description: "Fees plus funding over your hold time, on every exchange listing the perp, before you open it. Data from the CoinMarketCap API.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#111111" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0e0f11" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         <header className="mast">
           <div className="mast-in">
