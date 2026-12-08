@@ -354,3 +354,25 @@ export function likelyMismapped(rows: PairRow[], tol = 0.03, minOiUsd = 1_000_00
   }
   return out.sort((a, b) => b.oiUsd - a.oiUsd);
 }
+
+// ---------------------------------------------------------------- archive windows
+
+/** Index ranges [first, last] of runs whose consecutive readings are at most `maxGapMs` apart. */
+export function gapFreeStretches(times: number[], maxGapMs: number): [number, number][] {
+  const out: [number, number][] = [];
+  let start = 0;
+  for (let i = 1; i <= times.length; i++) {
+    if (i === times.length || times[i] - times[i - 1] > maxGapMs) {
+      if (times.length) out.push([start, i - 1]);
+      start = i;
+    }
+  }
+  return out;
+}
+
+/** The longest stretch by duration; on a tie, the later one. */
+export function longestStretch(times: number[], stretches: [number, number][]): [number, number] | null {
+  let best: [number, number] | null = null;
+  for (const r of stretches) if (!best || times[r[1]] - times[r[0]] >= times[best[1]] - times[best[0]]) best = r;
+  return best;
+}

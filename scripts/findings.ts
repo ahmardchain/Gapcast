@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { archiveFiles, loadSnapshots, readLines, type Snapshot } from "../lib/archive";
 import {
-  cheapestPersistence, feeIssues, fundingSpread, holdingGap, LIQUID, likelyMismapped, median, missingFunding, settledFunding, venueSeries,
+  cheapestPersistence, feeIssues, fundingSpread, gapFreeStretches, holdingGap, longestStretch, LIQUID, likelyMismapped, median, missingFunding, settledFunding, venueSeries,
   type GapResult, type SpreadRow,
 } from "../lib/findings";
 import { intervalMix } from "../lib/intervals";
@@ -40,21 +40,28 @@ const last = snaps.at(-1)!;
 const t = (s: Snapshot) => Date.parse(s.run);
 
 // longest gap-free stretch at the end of the archive (readings at most 70 minutes apart)
-let contIdx = snaps.length - 1;
-while (contIdx > 0 && t(snaps[contIdx]) - t(snaps[contIdx - 1]) <= MAX_GAP_MIN * 60_000) contIdx--;
-const contFrom = t(snaps[contIdx]);
+// Holding costs and persistence use the archive's LONGEST gap-free stretch (readings at most
+// MAX_GAP_MIN apart): a missed hour means a missed settlement, so windows never span a gap.
+const times = snaps.map(t);
+const stretches = gapFreeStretches(times, MAX_GAP_MIN * 60_000);
+const [contIdx, contEndIdx] = longestStretch(times, stretches)!;
+const contFrom = times[contIdx];
+const contTo = times[contEndIdx];
 const to = t(last);
+// the market spread uses the latest stretch, from when per-venue recording began
+const tailIdx = stretches.at(-1)![0];
 const venueFromIdx = snaps.findIndex((s) => Object.keys(s.venuePairs).length > 0);
-const venueFrom = venueFromIdx >= 0 ? t(snaps[venueFromIdx]) : to;
+const venueStartIdx = venueFromIdx >= 0 ? Math.max(venueFromIdx, tailIdx) : snaps.length - 1;
+const venueFrom = times[venueStartIdx];
 
 // ---- 1. same position, different bill (BTC, ETH, SOL; long and short)
 const holding: ReturnType<typeof holdingGap>[] = [];
 const series = new Map(FEATURED.map((c) => [c.symbol, venueSeries(snaps, c, last.exchanges)]));
-for (const c of FEATURED) for (const side of ["long", "short"] as const) holding.push(holdingGap(series.get(c.symbol)!, c.symbol, side, SIZE, contFrom, to));
+for (const c of FEATURED) for (const side of ["long", "short"] as const) holding.push(holdingGap(series.get(c.symbol)!, c.symbol, side, SIZE, contFrom, contTo));
 const headline = [...holding].filter((h) => h.gap != null).sort((a, b) => b.gap! - a.gap!)[0] ?? null;
 
 // ---- 2. spread across the market (every coin on the rankable venues, since per-venue recording began)
-const recent = snaps.slice(Math.max(0, venueFromIdx));
+const recent = snaps.slice(venueStartIdx);
 const coinIds = new Map<number, string>();
 for (const rows of Object.values(last.venuePairs)) for (const p of rows) if (p.base_id != null && !coinIds.has(p.base_id)) coinIds.set(p.base_id, p.base ?? p.pair.split("/")[0]);
 const spreads: SpreadRow[] = [];
@@ -66,7 +73,7 @@ spreads.sort((a, b) => b.spreadPct - a.spreadPct);
 const over = spreads.filter((r) => r.spreadPct > SPREAD_THRESHOLD_PCT);
 
 // ---- 3. persistence of the cheapest venue
-const persistence = FEATURED.flatMap((c) => (["long", "short"] as const).map((side) => cheapestPersistence(series.get(c.symbol)!, c.symbol, side, contFrom, to)));
+const persistence = FEATURED.flatMap((c) => (["long", "short"] as const).map((side) => cheapestPersistence(series.get(c.symbol)!, c.symbol, side, contFrom, contTo)));
 const marketPersistence = [...coinIds].map(([id, symbol]) => cheapestPersistence(venueSeries(recent, { id, symbol }, last.exchanges), symbol, "long", venueFrom, to)).filter((p) => p.hours >= 6);
 const topShare = marketPersistence.map((p) => p.counts[0].hours / p.hours);
 
@@ -127,13 +134,16 @@ const findings = {
     credit_check: creditCheck && { file: `data/validation/${creditFile}`, checked_at: creditCheck.checked_at, credits: creditCheck.credits, usage_before: creditCheck.usage_before, usage_after: creditCheck.usage_after },
     windows: {
       holding_and_persistence: {
-        from: new Date(contFrom).toISOString(), to: last.run, note: "the gap-free hourly stretch of the archive",
+        from: new Date(contFrom).toISOString(), to: snaps[contEndIdx].run, note: "the longest gap-free hourly stretch of the archive",
+        // why it ends before the latest run: the next reading came more than MAX_GAP_MIN later
+        next_run: contEndIdx < snaps.length - 1 ? snaps[contEndIdx + 1].run : null,
+        gap_after_minutes: contEndIdx < snaps.length - 1 ? Math.round((times[contEndIdx + 1] - contTo) / 60_000) : null,
         // why it doesn't start at the archive's first run: the reading before it is more than 70 minutes earlier
         previous_run: contIdx > 0 ? snaps[contIdx - 1].run : null,
         gap_before_minutes: contIdx > 0 ? Math.round((contFrom - t(snaps[contIdx - 1])) / 60_000) : null,
         max_gap_minutes: MAX_GAP_MIN,
       },
-      market_spread: { from: new Date(venueFrom).toISOString(), to: last.run, note: "since we began recording every perp on the 10 rankable venues" },
+      market_spread: { from: new Date(venueFrom).toISOString(), to: last.run, note: "the latest gap-free stretch since we began recording every perp on the 10 rankable venues", per_venue_recording_began: venueFromIdx >= 0 ? snaps[venueFromIdx].run : null },
     },
     size_usd: SIZE,
     liquid: LIQUID,
@@ -173,13 +183,13 @@ if (headline) {
   const vs = series.get(headline.coin)!;
   const evidence = [headline.cheapest!, headline.priciest!].map((c) => {
     const v = vs.find((x) => x.slug === c.slug)!;
-    return { venue: c.name, pair: c.pair, interval_h: c.intervalH, ...settledFunding(v.points, c.intervalH, SIZE, contFrom, to) };
+    return { venue: c.name, pair: c.pair, interval_h: c.intervalH, ...settledFunding(v.points, c.intervalH, SIZE, contFrom, contTo) };
   });
   writeFileSync(join(OUT, "headline-settlements.json"), JSON.stringify({ coin: headline.coin, side: headline.side, size_usd: SIZE, from: headline.from, to: headline.to, venues: evidence }, null, 1) + "\n");
 }
 
 const f = (x: number | null | undefined) => (x == null ? "—" : `$${x.toFixed(2)}`);
-console.log(`archive ${snaps.length} snapshots ${snaps[0].run} -> ${last.run}; gap-free from ${new Date(contFrom).toISOString()}`);
+console.log(`archive ${snaps.length} snapshots ${snaps[0].run} -> ${last.run}; longest gap-free ${new Date(contFrom).toISOString()} -> ${new Date(contTo).toISOString()}; stretches ${stretches.length}; spread from ${new Date(venueFrom).toISOString()}`);
 for (const h of holding)
   console.log(`${h.coin} ${h.side.padEnd(5)} ${h.days.toFixed(2)}d venues ${h.venues.length}: gap ${f(h.gap)} = ${f(h.gapFunding)} funding + ${f(h.gapFees)} fees | cheapest ${h.cheapest?.name} ${f(h.cheapest?.total)} | priciest ${h.priciest?.name} ${f(h.priciest?.total)} | skipped ${Object.entries(compactGap(h).skipped).map(([k, v]) => `${k} ${v.count}`).join(", ")}`);
 console.log(`spread: ${over.length} of ${spreads.length} coins > ${SPREAD_THRESHOLD_PCT}%/yr over ${((to - venueFrom) / 3.6e6).toFixed(1)}h; median ${median(spreads.map((r) => r.spreadPct))?.toFixed(1)}%/yr; top: ${spreads.slice(0, 5).map((r) => `${r.coin} ${r.spreadPct.toFixed(0)}% (${r.low.name}→${r.high.name})`).join("; ")}`);

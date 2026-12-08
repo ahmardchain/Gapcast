@@ -87,8 +87,10 @@ describe("README findings block", () => {
     expect(readme).toMatch(new RegExp(`\\| \`/v1/key/info\` \\|.*\\| ${cc.credits["/v1/key/info"]} \\|`));
   });
   it("window note explains a late start", () => {
-    const g = { inputs: { windows: { holding_and_persistence: { from: "2026-12-05T07:54:00Z", previous_run: "2026-12-04T23:53:00Z", gap_before_minutes: 481, max_gap_minutes: 70 } } } };
+    const g = { inputs: { windows: { holding_and_persistence: { from: "2026-12-05T07:54:00Z", to: "2026-12-07T02:26:00Z", previous_run: "2026-12-04T23:53:00Z", gap_before_minutes: 481, max_gap_minutes: 70 } } } };
     expect(windowNote(g)).toContain("the run before it (2026-12-04 23:53 UTC) is 8 h 1 min earlier, more than 70 min");
+    const g2 = { inputs: { windows: { holding_and_persistence: { ...g.inputs.windows.holding_and_persistence, to: "2026-12-07T02:26:00Z", next_run: "2026-12-07T12:02:00Z", gap_after_minutes: 576 } } } };
+    expect(windowNote(g2)).toContain("and the run after it (2026-12-07 12:02 UTC) is 9 h 36 min later");
     expect(windowNote({ inputs: { windows: { holding_and_persistence: { previous_run: null } } } })).toBe("");
   });
   it("SUBMISSION.md budget line matches findings.json", () => {

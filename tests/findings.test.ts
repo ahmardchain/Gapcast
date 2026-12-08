@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Snapshot } from "../lib/archive";
 import {
-  cheapestPersistence, feeIssues, fundingSpread, gapFraming, holdingGap, likelyMismapped, median, missingFunding, settledFunding, settlementTimes, venueSeries,
+  cheapestPersistence, feeIssues, fundingSpread, gapFraming, gapFreeStretches, holdingGap, longestStretch, likelyMismapped, median, missingFunding, settledFunding, settlementTimes, venueSeries,
   type IntervalOf,
 } from "../lib/findings";
 import type { ExchangeRow, PairRow } from "../lib/markets";
@@ -177,5 +177,19 @@ describe("data issues", () => {
     expect(median([3, 1, 2])).toBe(2);
     expect(median([1, 2, 3, 4])).toBe(2.5);
     expect(median([])).toBeNull();
+  });
+});
+
+describe("gapFreeStretches / longestStretch", () => {
+  const h = 3_600_000;
+  const times = [0, 1, 2, 10, 11, 12, 13, 20].map((x) => x * h);
+  it("splits at gaps over the limit", () => {
+    expect(gapFreeStretches(times, 70 * 60_000)).toEqual([[0, 2], [3, 6], [7, 7]]);
+    expect(gapFreeStretches([], h)).toEqual([]);
+  });
+  it("picks the longest stretch, the later one on a tie", () => {
+    expect(longestStretch(times, gapFreeStretches(times, 70 * 60_000))).toEqual([3, 6]);
+    const tie = [0, 1, 5, 6].map((x) => x * h);
+    expect(longestStretch(tie, gapFreeStretches(tie, 70 * 60_000))).toEqual([2, 3]);
   });
 });

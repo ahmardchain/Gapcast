@@ -1,18 +1,19 @@
 {
- "generated_at": "2026-12-07T09:14:25.505Z",
+ "generated_at": "2026-12-08T04:09:39.913Z",
  "inputs": {
   "archive": {
    "files": [
     "data/archive/derivatives/2026-12-04.jsonl.gz",
     "data/archive/derivatives/2026-12-05.jsonl.gz",
     "data/archive/derivatives/2026-12-06.jsonl.gz",
-    "data/archive/derivatives/2026-12-07.jsonl.gz"
+    "data/archive/derivatives/2026-12-07.jsonl.gz",
+    "data/archive/derivatives/2026-12-08.jsonl.gz"
    ],
-   "snapshots": 49,
+   "snapshots": 52,
    "first_run": "2026-12-04T22:53:29.153Z",
-   "latest_run": "2026-12-07T02:26:56.851Z",
+   "latest_run": "2026-12-08T04:08:28.663Z",
    "credits_per_run": {
-    "run": "2026-12-07T02:26:56.851Z",
+    "run": "2026-12-08T04:08:28.663Z",
     "total": 57,
     "by_kind": {
      "exchanges": 1,
@@ -45,15 +46,18 @@
    "holding_and_persistence": {
     "from": "2026-12-05T07:54:29.948Z",
     "to": "2026-12-07T02:26:56.851Z",
-    "note": "the gap-free hourly stretch of the archive",
+    "note": "the longest gap-free hourly stretch of the archive",
+    "next_run": "2026-12-07T12:02:20.156Z",
+    "gap_after_minutes": 575,
     "previous_run": "2026-12-05T02:54:26.353Z",
     "gap_before_minutes": 300,
     "max_gap_minutes": 70
    },
    "market_spread": {
-    "from": "2026-12-07T01:41:55.239Z",
-    "to": "2026-12-07T02:26:56.851Z",
-    "note": "since we began recording every perp on the 10 rankable venues"
+    "from": "2026-12-08T04:08:28.663Z",
+    "to": "2026-12-08T04:08:28.663Z",
+    "note": "the latest gap-free stretch since we began recording every perp on the 10 rankable venues",
+    "per_venue_recording_began": "2026-12-07T01:41:55.239Z"
    }
   },
   "size_usd": 1000,
@@ -65,7 +69,7 @@
   "spread_threshold_pct_a_year": 10,
   "intervals": {
    "file": "data/intervals/latest.json",
-   "generated_at": "2026-12-07T01:39:21.466Z"
+   "generated_at": "2026-12-08T02:32:21.026Z"
   },
   "code": [
    "lib/findings.ts",
@@ -94,8 +98,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.02,
-    "meanOiUsd": 2049075198.775578,
-    "meanVolUsd": 5213083202.512659,
+    "meanOiUsd": 2053404204.69386,
+    "meanVolUsd": 5168185314.945658,
     "settlements": 6,
     "expected": 6,
     "fees": 0.4,
@@ -110,8 +114,8 @@
     "intervalH": 8,
     "intervalBasis": "consensus",
     "takerPct": 0.04,
-    "meanOiUsd": 5133551841.602235,
-    "meanVolUsd": 33242372877.651535,
+    "meanOiUsd": 5140239985.525801,
+    "meanVolUsd": 32529684565.470093,
     "settlements": 6,
     "expected": 6,
     "fees": 0.8,
@@ -126,8 +130,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.05,
-    "meanOiUsd": 1025644364.3203613,
-    "meanVolUsd": 1607796776.520523,
+    "meanOiUsd": 1026676092.8987333,
+    "meanVolUsd": 1585868598.7705073,
     "settlements": 6,
     "expected": 6,
     "fees": 1,
@@ -142,8 +146,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 581365417.9894347,
-    "meanVolUsd": 1766869060.8595412,
+    "meanOiUsd": 584283529.3691231,
+    "meanVolUsd": 1724651063.9368117,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
@@ -158,8 +162,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.05,
-    "meanOiUsd": 2951752246.146293,
-    "meanVolUsd": 6349165545.448339,
+    "meanOiUsd": 2966820512.562106,
+    "meanVolUsd": 6244700389.929402,
     "settlements": 6,
     "expected": 6,
     "fees": 1,
@@ -174,8 +178,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.05,
-    "meanOiUsd": 1435345211.5953774,
-    "meanVolUsd": 17150256333.28535,
+    "meanOiUsd": 1444075969.0086088,
+    "meanVolUsd": 16795945173.795267,
     "settlements": 6,
     "expected": 6,
     "fees": 1,
@@ -190,8 +194,8 @@
     "intervalH": 8,
     "intervalBasis": "consensus",
     "takerPct": 0.055,
-    "meanOiUsd": 1589446085.2620296,
-    "meanVolUsd": 10951083883.02517,
+    "meanOiUsd": 1595269629.3100152,
+    "meanVolUsd": 10689612528.886723,
     "settlements": 6,
     "expected": 6,
     "fees": 1.1,
@@ -206,8 +210,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 795054348.592712,
-    "meanVolUsd": 6146022242.318779,
+    "meanOiUsd": 799028198.1618022,
+    "meanVolUsd": 6001853195.184184,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
@@ -222,8 +226,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 29412097.138233673,
-    "meanVolUsd": 1302924487.1430523,
+    "meanOiUsd": 29247329.506040387,
+    "meanVolUsd": 1263303419.9315493,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
@@ -239,8 +243,8 @@
    "intervalH": 8,
    "intervalBasis": "venue_api",
    "takerPct": 0.02,
-   "meanOiUsd": 2049075198.775578,
-   "meanVolUsd": 5213083202.512659,
+   "meanOiUsd": 2053404204.69386,
+   "meanVolUsd": 5168185314.945658,
    "settlements": 6,
    "expected": 6,
    "fees": 0.4,
@@ -255,8 +259,8 @@
    "intervalH": 8,
    "intervalBasis": "venue_api",
    "takerPct": 0.06,
-   "meanOiUsd": 29412097.138233673,
-   "meanVolUsd": 1302924487.1430523,
+   "meanOiUsd": 29247329.506040387,
+   "meanVolUsd": 1263303419.9315493,
    "settlements": 6,
    "expected": 6,
    "fees": 1.2,
@@ -307,8 +311,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 29412097.138233673,
-     "meanVolUsd": 1302924487.1430523,
+     "meanOiUsd": 29247329.506040387,
+     "meanVolUsd": 1263303419.9315493,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -323,8 +327,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.02,
-     "meanOiUsd": 2049075198.775578,
-     "meanVolUsd": 5213083202.512659,
+     "meanOiUsd": 2053404204.69386,
+     "meanVolUsd": 5168185314.945658,
      "settlements": 6,
      "expected": 6,
      "fees": 0.4,
@@ -339,8 +343,8 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.04,
-     "meanOiUsd": 5133551841.602235,
-     "meanVolUsd": 33242372877.651535,
+     "meanOiUsd": 5140239985.525801,
+     "meanVolUsd": 32529684565.470093,
      "settlements": 6,
      "expected": 6,
      "fees": 0.8,
@@ -355,8 +359,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 1435345211.5953774,
-     "meanVolUsd": 17150256333.28535,
+     "meanOiUsd": 1444075969.0086088,
+     "meanVolUsd": 16795945173.795267,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -371,8 +375,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 2951752246.146293,
-     "meanVolUsd": 6349165545.448339,
+     "meanOiUsd": 2966820512.562106,
+     "meanVolUsd": 6244700389.929402,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -387,8 +391,8 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.055,
-     "meanOiUsd": 1589446085.2620296,
-     "meanVolUsd": 10951083883.02517,
+     "meanOiUsd": 1595269629.3100152,
+     "meanVolUsd": 10689612528.886723,
      "settlements": 6,
      "expected": 6,
      "fees": 1.1,
@@ -403,8 +407,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 1025644364.3203613,
-     "meanVolUsd": 1607796776.520523,
+     "meanOiUsd": 1026676092.8987333,
+     "meanVolUsd": 1585868598.7705073,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -419,8 +423,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 795054348.592712,
-     "meanVolUsd": 6146022242.318779,
+     "meanOiUsd": 799028198.1618022,
+     "meanVolUsd": 6001853195.184184,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -435,8 +439,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 581365417.9894347,
-     "meanVolUsd": 1766869060.8595412,
+     "meanOiUsd": 584283529.3691231,
+     "meanVolUsd": 1724651063.9368117,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -452,8 +456,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 29412097.138233673,
-    "meanVolUsd": 1302924487.1430523,
+    "meanOiUsd": 29247329.506040387,
+    "meanVolUsd": 1263303419.9315493,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
@@ -468,8 +472,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 581365417.9894347,
-    "meanVolUsd": 1766869060.8595412,
+    "meanOiUsd": 584283529.3691231,
+    "meanVolUsd": 1724651063.9368117,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
@@ -519,8 +523,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.02,
-     "meanOiUsd": 2049075198.775578,
-     "meanVolUsd": 5213083202.512659,
+     "meanOiUsd": 2053404204.69386,
+     "meanVolUsd": 5168185314.945658,
      "settlements": 6,
      "expected": 6,
      "fees": 0.4,
@@ -535,8 +539,8 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.04,
-     "meanOiUsd": 5133551841.602235,
-     "meanVolUsd": 33242372877.651535,
+     "meanOiUsd": 5140239985.525801,
+     "meanVolUsd": 32529684565.470093,
      "settlements": 6,
      "expected": 6,
      "fees": 0.8,
@@ -551,8 +555,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 1025644364.3203613,
-     "meanVolUsd": 1607796776.520523,
+     "meanOiUsd": 1026676092.8987333,
+     "meanVolUsd": 1585868598.7705073,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -567,8 +571,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 581365417.9894347,
-     "meanVolUsd": 1766869060.8595412,
+     "meanOiUsd": 584283529.3691231,
+     "meanVolUsd": 1724651063.9368117,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -583,8 +587,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 2951752246.146293,
-     "meanVolUsd": 6349165545.448339,
+     "meanOiUsd": 2966820512.562106,
+     "meanVolUsd": 6244700389.929402,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -599,8 +603,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 1435345211.5953774,
-     "meanVolUsd": 17150256333.28535,
+     "meanOiUsd": 1444075969.0086088,
+     "meanVolUsd": 16795945173.795267,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -615,8 +619,8 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.055,
-     "meanOiUsd": 1589446085.2620296,
-     "meanVolUsd": 10951083883.02517,
+     "meanOiUsd": 1595269629.3100152,
+     "meanVolUsd": 10689612528.886723,
      "settlements": 6,
      "expected": 6,
      "fees": 1.1,
@@ -631,8 +635,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 795054348.592712,
-     "meanVolUsd": 6146022242.318779,
+     "meanOiUsd": 799028198.1618022,
+     "meanVolUsd": 6001853195.184184,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -647,8 +651,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 29412097.138233673,
-     "meanVolUsd": 1302924487.1430523,
+     "meanOiUsd": 29247329.506040387,
+     "meanVolUsd": 1263303419.9315493,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -664,8 +668,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.02,
-    "meanOiUsd": 2049075198.775578,
-    "meanVolUsd": 5213083202.512659,
+    "meanOiUsd": 2053404204.69386,
+    "meanVolUsd": 5168185314.945658,
     "settlements": 6,
     "expected": 6,
     "fees": 0.4,
@@ -680,8 +684,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 29412097.138233673,
-    "meanVolUsd": 1302924487.1430523,
+    "meanOiUsd": 29247329.506040387,
+    "meanVolUsd": 1263303419.9315493,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
@@ -731,8 +735,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.02,
-     "meanOiUsd": 312060723.72200364,
-     "meanVolUsd": 1194341158.7090044,
+     "meanOiUsd": 315388277.3027245,
+     "meanVolUsd": 1180554454.9450858,
      "settlements": 6,
      "expected": 6,
      "fees": 0.4,
@@ -747,8 +751,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 1124647250.757159,
-     "meanVolUsd": 5321340993.5806465,
+     "meanOiUsd": 1123848045.310038,
+     "meanVolUsd": 5206201255.992228,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -763,8 +767,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 950506620.0199172,
-     "meanVolUsd": 10463773327.024908,
+     "meanOiUsd": 951703600.4503014,
+     "meanVolUsd": 10255218030.492846,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -779,8 +783,8 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.04,
-     "meanOiUsd": 3716435216.111874,
-     "meanVolUsd": 14575833477.115509,
+     "meanOiUsd": 3720439852.6171494,
+     "meanVolUsd": 14222758051.94807,
      "settlements": 6,
      "expected": 6,
      "fees": 0.8,
@@ -795,8 +799,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 493007026.49827266,
-     "meanVolUsd": 2262139040.3631954,
+     "meanOiUsd": 495294178.18840027,
+     "meanVolUsd": 2197846107.1671715,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -811,8 +815,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 234453919.51631224,
-     "meanVolUsd": 958602268.7892926,
+     "meanOiUsd": 233607843.26426345,
+     "meanVolUsd": 935644152.0024128,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -827,8 +831,8 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.055,
-     "meanOiUsd": 540552010.8540616,
-     "meanVolUsd": 3892663252.9552193,
+     "meanOiUsd": 540363429.9247197,
+     "meanVolUsd": 3786563836.939623,
      "settlements": 6,
      "expected": 6,
      "fees": 1.1,
@@ -843,8 +847,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 457250834.3038066,
-     "meanVolUsd": 538139006.582185,
+     "meanOiUsd": 453001242.242568,
+     "meanVolUsd": 533167148.5829038,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -859,8 +863,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 22174447.298561227,
-     "meanVolUsd": 1094844221.8716488,
+     "meanOiUsd": 22198662.093784615,
+     "meanVolUsd": 1062843639.2422098,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -876,8 +880,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.02,
-    "meanOiUsd": 312060723.72200364,
-    "meanVolUsd": 1194341158.7090044,
+    "meanOiUsd": 315388277.3027245,
+    "meanVolUsd": 1180554454.9450858,
     "settlements": 6,
     "expected": 6,
     "fees": 0.4,
@@ -892,8 +896,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 22174447.298561227,
-    "meanVolUsd": 1094844221.8716488,
+    "meanOiUsd": 22198662.093784615,
+    "meanVolUsd": 1062843639.2422098,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
@@ -943,8 +947,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.02,
-     "meanOiUsd": 312060723.72200364,
-     "meanVolUsd": 1194341158.7090044,
+     "meanOiUsd": 315388277.3027245,
+     "meanVolUsd": 1180554454.9450858,
      "settlements": 6,
      "expected": 6,
      "fees": 0.4,
@@ -959,8 +963,8 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.04,
-     "meanOiUsd": 3716435216.111874,
-     "meanVolUsd": 14575833477.115509,
+     "meanOiUsd": 3720439852.6171494,
+     "meanVolUsd": 14222758051.94807,
      "settlements": 6,
      "expected": 6,
      "fees": 0.8,
@@ -975,8 +979,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 457250834.3038066,
-     "meanVolUsd": 538139006.582185,
+     "meanOiUsd": 453001242.242568,
+     "meanVolUsd": 533167148.5829038,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -991,8 +995,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 22174447.298561227,
-     "meanVolUsd": 1094844221.8716488,
+     "meanOiUsd": 22198662.093784615,
+     "meanVolUsd": 1062843639.2422098,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -1007,8 +1011,8 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.055,
-     "meanOiUsd": 540552010.8540616,
-     "meanVolUsd": 3892663252.9552193,
+     "meanOiUsd": 540363429.9247197,
+     "meanVolUsd": 3786563836.939623,
      "settlements": 6,
      "expected": 6,
      "fees": 1.1,
@@ -1023,8 +1027,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 950506620.0199172,
-     "meanVolUsd": 10463773327.024908,
+     "meanOiUsd": 951703600.4503014,
+     "meanVolUsd": 10255218030.492846,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -1039,8 +1043,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 1124647250.757159,
-     "meanVolUsd": 5321340993.5806465,
+     "meanOiUsd": 1123848045.310038,
+     "meanVolUsd": 5206201255.992228,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -1055,8 +1059,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 234453919.51631224,
-     "meanVolUsd": 958602268.7892926,
+     "meanOiUsd": 233607843.26426345,
+     "meanVolUsd": 935644152.0024128,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -1071,8 +1075,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 493007026.49827266,
-     "meanVolUsd": 2262139040.3631954,
+     "meanOiUsd": 495294178.18840027,
+     "meanVolUsd": 2197846107.1671715,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -1088,8 +1092,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.02,
-    "meanOiUsd": 312060723.72200364,
-    "meanVolUsd": 1194341158.7090044,
+    "meanOiUsd": 315388277.3027245,
+    "meanVolUsd": 1180554454.9450858,
     "settlements": 6,
     "expected": 6,
     "fees": 0.4,
@@ -1104,8 +1108,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 493007026.49827266,
-    "meanVolUsd": 2262139040.3631954,
+    "meanOiUsd": 495294178.18840027,
+    "meanVolUsd": 2197846107.1671715,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
@@ -1155,8 +1159,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.02,
-     "meanOiUsd": 75737097.76983403,
-     "meanVolUsd": 562330390.8691939,
+     "meanOiUsd": 75620158.72565,
+     "meanVolUsd": 560884115.8534358,
      "settlements": 6,
      "expected": 6,
      "fees": 0.4,
@@ -1171,8 +1175,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 150007765.00676852,
-     "meanVolUsd": 1445111104.7478044,
+     "meanOiUsd": 150654246.22625273,
+     "meanVolUsd": 1414174030.388462,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -1187,8 +1191,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 511884027.1983673,
-     "meanVolUsd": 885917546.733316,
+     "meanOiUsd": 509369591.3907691,
+     "meanVolUsd": 861894624.4316806,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -1203,8 +1207,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 117870084.90532225,
-     "meanVolUsd": 326551728.8668898,
+     "meanOiUsd": 118059663.82611428,
+     "meanVolUsd": 317226780.8523864,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -1219,8 +1223,8 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.04,
-     "meanOiUsd": 601159394.4205369,
-     "meanVolUsd": 3099327860.8613853,
+     "meanOiUsd": 600413590.6439347,
+     "meanVolUsd": 3034516071.0359144,
      "settlements": 6,
      "expected": 6,
      "fees": 0.8,
@@ -1235,8 +1239,8 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.055,
-     "meanOiUsd": 140121342.43561473,
-     "meanVolUsd": 1015125365.8096318,
+     "meanOiUsd": 140509702.12219837,
+     "meanVolUsd": 988532655.5545444,
      "settlements": 6,
      "expected": 6,
      "fees": 1.1,
@@ -1251,8 +1255,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 67489089.13528368,
-     "meanVolUsd": 167786156.1492498,
+     "meanOiUsd": 67436495.72305577,
+     "meanVolUsd": 165577125.41173252,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -1267,8 +1271,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 113197426.93609104,
-     "meanVolUsd": 221299664.84303007,
+     "meanOiUsd": 113920959.59457326,
+     "meanVolUsd": 217099000.09729397,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -1283,8 +1287,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 21377874.497419387,
-     "meanVolUsd": 66419894.52158158,
+     "meanOiUsd": 21299445.778600965,
+     "meanVolUsd": 64214230.31874613,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -1300,8 +1304,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.02,
-    "meanOiUsd": 75737097.76983403,
-    "meanVolUsd": 562330390.8691939,
+    "meanOiUsd": 75620158.72565,
+    "meanVolUsd": 560884115.8534358,
     "settlements": 6,
     "expected": 6,
     "fees": 0.4,
@@ -1316,8 +1320,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 21377874.497419387,
-    "meanVolUsd": 66419894.52158158,
+    "meanOiUsd": 21299445.778600965,
+    "meanVolUsd": 64214230.31874613,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
@@ -1367,8 +1371,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.02,
-     "meanOiUsd": 75737097.76983403,
-     "meanVolUsd": 562330390.8691939,
+     "meanOiUsd": 75620158.72565,
+     "meanVolUsd": 560884115.8534358,
      "settlements": 6,
      "expected": 6,
      "fees": 0.4,
@@ -1383,8 +1387,8 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.04,
-     "meanOiUsd": 601159394.4205369,
-     "meanVolUsd": 3099327860.8613853,
+     "meanOiUsd": 600413590.6439347,
+     "meanVolUsd": 3034516071.0359144,
      "settlements": 6,
      "expected": 6,
      "fees": 0.8,
@@ -1399,8 +1403,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 113197426.93609104,
-     "meanVolUsd": 221299664.84303007,
+     "meanOiUsd": 113920959.59457326,
+     "meanVolUsd": 217099000.09729397,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -1415,8 +1419,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 21377874.497419387,
-     "meanVolUsd": 66419894.52158158,
+     "meanOiUsd": 21299445.778600965,
+     "meanVolUsd": 64214230.31874613,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -1431,8 +1435,8 @@
      "intervalH": 8,
      "intervalBasis": "consensus",
      "takerPct": 0.055,
-     "meanOiUsd": 140121342.43561473,
-     "meanVolUsd": 1015125365.8096318,
+     "meanOiUsd": 140509702.12219837,
+     "meanVolUsd": 988532655.5545444,
      "settlements": 6,
      "expected": 6,
      "fees": 1.1,
@@ -1447,8 +1451,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 511884027.1983673,
-     "meanVolUsd": 885917546.733316,
+     "meanOiUsd": 509369591.3907691,
+     "meanVolUsd": 861894624.4316806,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -1463,8 +1467,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 67489089.13528368,
-     "meanVolUsd": 167786156.1492498,
+     "meanOiUsd": 67436495.72305577,
+     "meanVolUsd": 165577125.41173252,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -1479,8 +1483,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.05,
-     "meanOiUsd": 150007765.00676852,
-     "meanVolUsd": 1445111104.7478044,
+     "meanOiUsd": 150654246.22625273,
+     "meanVolUsd": 1414174030.388462,
      "settlements": 6,
      "expected": 6,
      "fees": 1,
@@ -1495,8 +1499,8 @@
      "intervalH": 8,
      "intervalBasis": "venue_api",
      "takerPct": 0.06,
-     "meanOiUsd": 117870084.90532225,
-     "meanVolUsd": 326551728.8668898,
+     "meanOiUsd": 118059663.82611428,
+     "meanVolUsd": 317226780.8523864,
      "settlements": 6,
      "expected": 6,
      "fees": 1.2,
@@ -1512,8 +1516,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.02,
-    "meanOiUsd": 75737097.76983403,
-    "meanVolUsd": 562330390.8691939,
+    "meanOiUsd": 75620158.72565,
+    "meanVolUsd": 560884115.8534358,
     "settlements": 6,
     "expected": 6,
     "fees": 0.4,
@@ -1528,8 +1532,8 @@
     "intervalH": 8,
     "intervalBasis": "venue_api",
     "takerPct": 0.06,
-    "meanOiUsd": 117870084.90532225,
-    "meanVolUsd": 326551728.8668898,
+    "meanOiUsd": 118059663.82611428,
+    "meanVolUsd": 317226780.8523864,
     "settlements": 6,
     "expected": 6,
     "fees": 1.2,
@@ -1566,9 +1570,9 @@
   }
  ],
  "spread": {
-  "hours": 0.7504477777777778,
+  "hours": 0,
   "min_hours": 24,
-  "since": "2026-12-07T01:41:55.239Z",
+  "since": "2026-12-08T04:08:28.663Z",
   "coins_compared": 0,
   "over_threshold": 0,
   "median_spread_pct": null,
@@ -1750,338 +1754,345 @@
   }
  },
  "data_issues": {
-  "snapshot": "2026-12-07T02:26:56.851Z",
+  "snapshot": "2026-12-08T04:08:28.663Z",
   "fees": {
-   "total": 122,
+   "total": 123,
    "notReported": [
     {
      "slug": "cofinex",
      "name": "Cofinex",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 23174919687.518513
+     "oiUsd": 22313258800.037373
     },
     {
      "slug": "hyperliquid",
      "name": "Hyperliquid",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 4718212502.637299
+     "oiUsd": 4532608031.769183
     },
     {
      "slug": "ceex-exchange",
      "name": "CEEX exchange",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 2701617943.86814
+     "oiUsd": 2416933521.33086
     },
     {
      "slug": "bitbabyexchange",
      "name": "Bitbaby",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 965508321.3593905
+     "oiUsd": 965456719.5062679
     },
     {
      "slug": "evedex",
      "name": "EVEDEX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 939606088.611418
+     "oiUsd": 947128265.2988375
     },
     {
      "slug": "onebullex",
      "name": "OneBullEx",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 857900831.6414806
+     "oiUsd": 826765751.373584
     },
     {
      "slug": "variational",
      "name": "Variational",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 551496688.365915
-    },
-    {
-     "slug": "aivora-exchange",
-     "name": "Aivora Exchange",
-     "maker": 0,
-     "taker": 0,
-     "oiUsd": 545495522.9062297
-    },
-    {
-     "slug": "bitfinex",
-     "name": "Bitfinex",
-     "maker": 0,
-     "taker": 0,
-     "oiUsd": 505771326.23189217
+     "oiUsd": 541140003.78119
     },
     {
      "slug": "astx",
      "name": "ASTX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 413228466.5987892
+     "oiUsd": 521050746.9398921
     },
     {
-     "slug": "bitrue",
-     "name": "Bitrue",
+     "slug": "bitfinex",
+     "name": "Bitfinex",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 393383364.49030066
-    },
-    {
-     "slug": "coinbase-derivatives-exchange",
-     "name": "Coinbase Derivatives Exchange",
-     "maker": 0,
-     "taker": 0,
-     "oiUsd": 350098621.05
-    },
-    {
-     "slug": "lighter",
-     "name": "Lighter",
-     "maker": 0,
-     "taker": 0,
-     "oiUsd": 342780601.78984267
+     "oiUsd": 489483093.21369386
     },
     {
      "slug": "xex",
      "name": "BitxEX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 339714809.0472547
+     "oiUsd": 478585603.3841794
     },
     {
-     "slug": "edgex",
-     "name": "EdgeX",
+     "slug": "aivora-exchange",
+     "name": "Aivora Exchange",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 224142693.8983747
+     "oiUsd": 401004189.59969753
+    },
+    {
+     "slug": "coinbase-derivatives-exchange",
+     "name": "Coinbase Derivatives Exchange",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 338668003.65
+    },
+    {
+     "slug": "lighter",
+     "name": "Lighter",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 331687177.554978
+    },
+    {
+     "slug": "bitrue",
+     "name": "Bitrue",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 303992971.0818699
+    },
+    {
+     "slug": "grvt",
+     "name": "Grvt",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 254534170.21370482
     },
     {
      "slug": "alphax",
      "name": "AlphaX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 219401564.02330965
+     "oiUsd": 247562461.67521417
+    },
+    {
+     "slug": "edgex",
+     "name": "EdgeX",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 213373068.1502905
     },
     {
      "slug": "wisebitcoin",
      "name": "Batonex",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 171032232.47857007
+     "oiUsd": 169625678.8178978
     },
     {
      "slug": "websea",
      "name": "Websea",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 143930061.59306023
-    },
-    {
-     "slug": "b2z-exchange",
-     "name": "B2Z Exchange",
-     "maker": 0,
-     "taker": 0,
-     "oiUsd": 140596515.56
+     "oiUsd": 144520896.532108
     },
     {
      "slug": "bittap",
      "name": "BitTap",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 138693577.0092934
+     "oiUsd": 139022356.8348197
+    },
+    {
+     "slug": "b2z-exchange",
+     "name": "B2Z Exchange",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 138877933.33
     },
     {
      "slug": "antarctic-exchange",
      "name": "Antarctic",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 111883487.70757148
+     "oiUsd": 110737266.49652874
     },
     {
      "slug": "hedgerx",
      "name": "HedgerX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 84397237.78253
+     "oiUsd": 83474199.62714002
     },
     {
      "slug": "apex-omni",
      "name": "ApeX Omni",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 82396913.33289112
+     "oiUsd": 79316294.37741727
     },
     {
      "slug": "pacifica",
      "name": "Pacifica",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 65673257.64781761
+     "oiUsd": 64318164.26069143
     },
     {
      "slug": "arcus",
      "name": "Arcus",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 55110795.88933182
+     "oiUsd": 53371521.25496644
     },
     {
      "slug": "ondoperps",
      "name": "Ondo Perps",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 49438904.89
+     "oiUsd": 51042567.6
     },
     {
      "slug": "idax-exchange",
      "name": "idax exchange",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 34350595.56171618
+     "oiUsd": 33202793.82628149
     },
     {
      "slug": "bitmarkets",
      "name": "BITmarkets",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 32511058.74647029
+     "oiUsd": 32086864.61825367
     },
     {
      "slug": "polymarket-perps",
      "name": "Polymarket Perps",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 27704731.427546
+     "oiUsd": 26454289.24989
     },
     {
      "slug": "extended",
      "name": "Extended",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 21569236.6507945
+     "oiUsd": 21752209.5053395
     },
     {
      "slug": "txflow",
      "name": "TxFlow",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 17088287.41459297
+     "oiUsd": 16881918.59441079
     },
     {
      "slug": "aevo",
      "name": "Aevo",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 14981899.06970127
+     "oiUsd": 14575484.08764102
     },
     {
      "slug": "orderly-network-evm",
      "name": "Orderly",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 9857734.84880164
+     "oiUsd": 9074968.06389016
     },
     {
      "slug": "paradex-trade",
      "name": "Paradex",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 8066672.1718416
+     "oiUsd": 7935505.1440608
     },
     {
      "slug": "aden-decentralized-derivatives-exchange",
      "name": "ADEN",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 7545867.74656402
+     "oiUsd": 6857751.80162724
     },
     {
      "slug": "sunperp",
      "name": "SunX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 6271559.31476755
+     "oiUsd": 6271717.3600951
     },
     {
      "slug": "uzx",
      "name": "UZX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 2932562.55333524
+     "oiUsd": 3137315.83109276
     },
     {
      "slug": "imbx",
      "name": "IMBX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 1229823.15369934
+     "oiUsd": 1198399.67592922
     },
     {
      "slug": "gemini",
      "name": "Gemini",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 801105.12589573
+     "oiUsd": 725979.14085674
     },
     {
      "slug": "hashkey-global",
      "name": "HashKey Global",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 632542.91597528
+     "oiUsd": 717192.42780114
     },
     {
      "slug": "fillx",
      "name": "Fillx",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 558905.30286979
-    },
-    {
-     "slug": "bullbit",
-     "name": "Bullbit",
-     "maker": 0,
-     "taker": 0,
-     "oiUsd": 324038.53327838
-    },
-    {
-     "slug": "mandala",
-     "name": "Mandala Exchange",
-     "maker": 0,
-     "taker": 0,
-     "oiUsd": 280726.3520853
-    },
-    {
-     "slug": "hitbtc",
-     "name": "HitBTC",
-     "maker": 0,
-     "taker": 0,
-     "oiUsd": 280505.69151839
-    },
-    {
-     "slug": "bitcastle",
-     "name": "Bitcastle",
-     "maker": 0,
-     "taker": 0,
-     "oiUsd": 40781.15520466
-    },
-    {
-     "slug": "deriw",
-     "name": "DeriW",
-     "maker": 0,
-     "taker": 0,
-     "oiUsd": 2943.43844473
+     "oiUsd": 488545.75412493
     },
     {
      "slug": "ktx",
      "name": "KTX",
      "maker": 0,
      "taker": 0,
-     "oiUsd": 0
+     "oiUsd": 428115.717192
+    },
+    {
+     "slug": "bullbit",
+     "name": "Bullbit",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 339166.54351077
+    },
+    {
+     "slug": "mandala",
+     "name": "Mandala Exchange",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 284656.3076689
+    },
+    {
+     "slug": "hitbtc",
+     "name": "HitBTC",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 284419.17598321
+    },
+    {
+     "slug": "bitcastle",
+     "name": "Bitcastle",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 40875.52782763
+    },
+    {
+     "slug": "deriw",
+     "name": "DeriW",
+     "maker": 0,
+     "taker": 0,
+     "oiUsd": 1725.88307956
     },
     {
      "slug": "koinbay",
@@ -2111,26 +2122,26 @@
      "name": "AEGET",
      "maker": 0.0004,
      "taker": 0.0004,
-     "oiUsd": 81563321.7966633
+     "oiUsd": 124933306.25324133
     }
    ],
    "missing": []
   },
   "missing_funding": {
-   "markets": 8752,
+   "markets": 8758,
    "missing": 23,
    "venues": [
     {
      "slug": "dydx-v4",
      "missing": 19,
      "total": 19,
-     "oiUsd": 18244635.92331336
+     "oiUsd": 31487381.42088826
     },
     {
      "slug": "xt",
      "missing": 3,
      "total": 36,
-     "oiUsd": 1193869.16945221
+     "oiUsd": 1912961.49178252
     },
     {
      "slug": "bitflyer",
@@ -2147,9 +2158,9 @@
     "mappedId": 32778,
     "expectedId": 74,
     "symbol": "DOGE",
-    "price": 0.04954274,
-    "referencePrice": 0.04953275,
-    "oiUsd": 130627160.028
+    "price": 0.04827221,
+    "referencePrice": 0.0482695,
+    "oiUsd": 121740942.4044
    },
    {
     "venue": "gate",
@@ -2157,9 +2168,9 @@
     "mappedId": 40757,
     "expectedId": 39470,
     "symbol": "GOOGL",
-    "price": 286.92421135,
-    "referencePrice": 286.835925685,
-    "oiUsd": 94382900.5704
+    "price": 288.93382438,
+    "referencePrice": 288.84389477,
+    "oiUsd": 94509603.36
    },
    {
     "venue": "gate",
@@ -2167,9 +2178,9 @@
     "mappedId": 40686,
     "expectedId": 39517,
     "symbol": "QQQ",
-    "price": 655.17725729,
-    "referencePrice": 655.15727232,
-    "oiUsd": 48001574.4732
+    "price": 647.91281782,
+    "referencePrice": 647.85286475,
+    "oiUsd": 47600102.004
    },
    {
     "venue": "gate",
@@ -2177,9 +2188,9 @@
     "mappedId": 27872,
     "expectedId": 35336,
     "symbol": "TRUMP",
-    "price": 0.73045065,
-    "referencePrice": 0.73045065,
-    "oiUsd": 16122304.624
+    "price": 0.75341024,
+    "referencePrice": 0.75341024,
+    "oiUsd": 16100401.3632
    },
    {
     "venue": "gate",
@@ -2187,9 +2198,9 @@
     "mappedId": 40718,
     "expectedId": 39471,
     "symbol": "AMZN",
-    "price": 255.12812441,
-    "referencePrice": 255.03819204,
-    "oiUsd": 4622834.6368
+    "price": 255.85971459,
+    "referencePrice": 255.86970676,
+    "oiUsd": 4600130.56
    },
    {
     "venue": "gate",
@@ -2197,9 +2208,9 @@
     "mappedId": 40694,
     "expectedId": 39732,
     "symbol": "SPY",
-    "price": 728.86184092,
-    "referencePrice": 728.68197619,
-    "oiUsd": 2209619.5704
+    "price": 723.05399777,
+    "referencePrice": 722.83416985,
+    "oiUsd": 2376571.1778
    },
    {
     "venue": "mexc",
@@ -2207,25 +2218,35 @@
     "mappedId": 32778,
     "expectedId": 74,
     "symbol": "DOGE",
-    "price": 0.04951426,
-    "referencePrice": 0.04953275,
-    "oiUsd": 1339920
+    "price": 0.04827083,
+    "referencePrice": 0.0482695,
+    "oiUsd": 1076635
+   },
+   {
+    "venue": "gate",
+    "pair": "ARC/USDT",
+    "mappedId": 23486,
+    "expectedId": 34926,
+    "symbol": "ARC",
+    "price": 0.03226474,
+    "referencePrice": 0.032299715,
+    "oiUsd": 1068852.2
    }
   ],
   "interval_not_reported": {
-   "contracts": 5868,
+   "contracts": 5873,
    "mix": {
-    "4h": 2442,
-    "8h": 3354,
-    "1h": 70,
+    "4h": 2447,
+    "8h": 3366,
+    "1h": 58,
     "2h": 1,
     "24h": 1
    },
    "by_venue": {
     "okx": {
-     "4h": 213,
+     "4h": 214,
      "8h": 344,
-     "1h": 2
+     "1h": 1
     },
     "gate": {
      "8h": 669,
@@ -2234,33 +2255,33 @@
      "2h": 1
     },
     "mexc": {
-     "8h": 671,
-     "4h": 500,
-     "1h": 11,
+     "8h": 682,
+     "4h": 501,
+     "1h": 9,
      "24h": 1
     },
     "kucoin": {
-     "8h": 303,
+     "8h": 302,
      "4h": 425,
      "1h": 6
     },
     "bitget": {
      "8h": 543,
-     "4h": 382,
-     "1h": 5
+     "4h": 383,
+     "1h": 4
     },
     "bingx": {
-     "8h": 493,
-     "4h": 464,
-     "1h": 21
+     "8h": 494,
+     "4h": 466,
+     "1h": 15
     },
     "htx": {
-     "8h": 331,
+     "8h": 332,
      "4h": 95,
-     "1h": 20
+     "1h": 18
     }
    },
-   "not_8h_share": 0.4284253578732107,
+   "not_8h_share": 0.4268687212668142,
    "source": "data/intervals/latest.json"
   },
   "validation": {

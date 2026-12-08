@@ -240,12 +240,18 @@ export function renderVerdict(ex: any): string {
   return `${V_START}“${ex.verdict}” (when the screenshot was taken, ${String(ex.taken_at).slice(0, 16).replace("T", " ")} UTC)${V_END}`;
 }
 
-/** Half a line on why the holding window starts after the archive's first run. */
+/** Half a line on why the holding window doesn't cover the whole archive. */
 export function windowNote(f: any): string {
   const w = f.inputs.windows.holding_and_persistence;
-  if (!w.previous_run || w.gap_before_minutes == null) return "";
-  const h = Math.floor(w.gap_before_minutes / 60), m = w.gap_before_minutes % 60;
-  return ` Holding costs and persistence start at ${day(w.from)}, where the archive's gap-free hourly stretch begins: the run before it (${day(w.previous_run)}) is ${[h ? `${h} h` : "", m ? `${m} min` : ""].filter(Boolean).join(" ")} earlier, more than ${w.max_gap_minutes} min, so settlements in between would have no reading.`;
+  const hm = (min: number) => {
+    const h = Math.floor(min / 60), m = min % 60;
+    return [h ? `${h} h` : "", m ? `${m} min` : ""].filter(Boolean).join(" ");
+  };
+  const parts: string[] = [];
+  if (w.previous_run && w.gap_before_minutes != null) parts.push(`the run before it (${day(w.previous_run)}) is ${hm(w.gap_before_minutes)} earlier`);
+  if (w.next_run && w.gap_after_minutes != null) parts.push(`the run after it (${day(w.next_run)}) is ${hm(w.gap_after_minutes)} later`);
+  if (!parts.length) return "";
+  return ` Holding costs and persistence use ${day(w.from)} → ${day(w.to)}, the archive's longest gap-free hourly stretch: ${parts.join(" and ")}, more than ${w.max_gap_minutes} min, so settlements in between would have no reading.`;
 }
 
 export const B_START = "<!-- budget:start -->";
