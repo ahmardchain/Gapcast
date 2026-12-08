@@ -210,7 +210,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
           </thead>
           <tbody>
             {bill.ranked.map((c, i) => (
-              <tr key={c.market.exchangeSlug}>
+              <tr key={c.market.exchangeSlug} className={i === 0 ? "best" : undefined}>
                 <td className="venue" data-l="">
                   {i + 1}. {c.market.exchangeName}
                   <small>
