@@ -2,7 +2,20 @@
 
 CoinMarketCap's X handle: **@CoinMarketCap** (linked from coinmarketcap.com). Numbers below match `data/findings/findings.json` (headline window 2026-12-05 07:54 → 2026-12-07 02:26 UTC; data-problem counts from the 2026-12-08 04:08 UTC snapshot). After the Dec 9 rerun, re-render the image with `npm run findings && node scripts/x-card.cjs` and update the numbers from the README headline.
 
-**Post as a thread. Tweet 1 carries the image.**
+**Short version (recommended): one post, attach `docs/social/x-card.png`, reply with the video.**
+
+```
+Same $1,000 BTC short. Same 43 hours.
+
+HTX: $2.18
+MEXC: $0.26
+
+Gapcast shows the real bill on every exchange before you trade, via @CoinMarketCap.
+
+gapcast.vercel.app #BuildwithCMC
+```
+
+**Long version: post as a thread. Tweet 1 carries the image.**
 
 ---
 
