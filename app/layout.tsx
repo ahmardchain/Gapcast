@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "Fees plus funding over your hold time, on every exchange listing the perp, before you open it. Data from the CoinMarketCap API.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#111111" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

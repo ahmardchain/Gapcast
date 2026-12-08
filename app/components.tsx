@@ -17,7 +17,7 @@ export function Sparkline({ points, intervalHours, w = 110, h = 28 }: { points: 
   return (
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`Funding rate over the last ${hours} hours`}>
       <title>{`${points.length} archived readings over ${hours}h (8h-equivalent rate)`}</title>
-      <line x1="0" x2={w} y1={y(0)} y2={y(0)} stroke="#bdbdbd" />
+      <line x1="0" x2={w} y1={y(0)} y2={y(0)} stroke="#5c5c5c" />
       <path d={d} fill="none" stroke={last > 0 ? "var(--down)" : "var(--up)"} strokeWidth="1.25" />
     </svg>
   );
