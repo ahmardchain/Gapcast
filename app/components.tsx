@@ -17,8 +17,8 @@ export function Sparkline({ points, intervalHours, w = 110, h = 28 }: { points: 
   return (
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`Funding rate over the last ${hours} hours`}>
       <title>{`${points.length} archived readings over ${hours}h (8h-equivalent rate)`}</title>
-      <line x1="0" x2={w} y1={y(0)} y2={y(0)} stroke="#3a434d" strokeDasharray="2 3" />
-      <path d={d} fill="none" stroke={last > 0 ? "#ff6b5e" : "#3fcf8e"} strokeWidth="1.5" />
+      <line x1="0" x2={w} y1={y(0)} y2={y(0)} stroke="#5c5c5c" />
+      <path d={d} fill="none" stroke={last > 0 ? "var(--down)" : "var(--up)"} strokeWidth="1.25" />
     </svg>
   );
 }
@@ -45,7 +45,7 @@ export function ReceiptLine({ call, label }: { call: Call; label?: string }) {
       <div className="dim">response sha256 {call.sha256}</div>
       {r.error_message && <div className="bad">CMC said: {r.error_message}</div>}
       <div>
-        <a href={`/api/raw/${call.id}`} target="_blank" rel="noreferrer">
+        <a className="raw" href={`/api/raw/${call.id}`} target="_blank" rel="noreferrer">
           View raw JSON
         </a>
       </div>
