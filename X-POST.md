@@ -12,7 +12,8 @@ MEXC: $0.26
 
 Gapcast shows the real bill on every exchange before you trade, via @CoinMarketCap.
 
-gapcast.vercel.app #BuildwithCMC
+gapcast.vercel.app
+Markets and Trading Tools track #BuildwithCMC
 ```
 
 **Long post (X Premium, one post): attach `docs/social/x-card.png`, and the video in a reply.**
@@ -49,7 +50,7 @@ Every number on the site links to its receipt: the CMC endpoint, params, time, c
 Try it: gapcast.vercel.app
 Code: github.com/ahmardchain/Gapcast
 
-Built for the @CoinMarketCap API hackathon #BuildwithCMC
+Built for the @CoinMarketCap API hackathon, Markets and Trading Tools track #BuildwithCMC
 ```
 
 **Thread version: post as a thread. Tweet 1 carries the image.**
@@ -105,7 +106,7 @@ Every number on the site links to the CMC request behind it.
 Demo (2 min) ↓
 Code: github.com/ahmardchain/Gapcast
 
-Built for the @CoinMarketCap API hackathon #BuildwithCMC
+Built for the @CoinMarketCap API hackathon, Markets and Trading Tools track #BuildwithCMC
 ```
 
 ---
