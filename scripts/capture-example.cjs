@@ -13,11 +13,18 @@ const OUT = require("path").join(process.cwd(), "docs", "screenshots") + "/";
   await d.screenshot({ path: OUT + "calculator-desktop.png" });
   const page = await d.evaluate(() => {
     const txt = (el) => (el ? el.textContent.replace(/\s+/g, " ").trim() : null);
-    const rows = [...document.querySelectorAll(".venues .vrow:not(.head)")].map((r) => {
-      const nums = [...r.querySelectorAll(".num")].map((n) => txt(n));
-      return { name: txt(r.querySelector(".name b, .name strong")) || txt(r.querySelector(".name")), nums, rateHref: r.querySelector(".num a.r")?.getAttribute("href"), feeHref: r.querySelectorAll(".num a.r")[1]?.getAttribute("href") };
+    const rows = [...document.querySelectorAll("table.bill tbody tr")].map((r) => {
+      const venue = r.querySelector("td.venue");
+      const own = [...venue.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("");
+      const cell = (l) => txt(r.querySelector(`td[data-l="${l}"]`));
+      return {
+        name: own.replace(/^\s*\d+\.\s*/, "").trim(), pair: txt(venue.querySelector("small")).split(" · ")[0],
+        shown: { rate: cell("Rate"), fees: cell("Fees"), funding: cell("Funding"), total: cell("Total") },
+        rateHref: r.querySelector('td[data-l="Rate"] a')?.getAttribute("href"), feeHref: r.querySelector('td[data-l="Fees"] a')?.getAttribute("href"),
+      };
     });
-    return { verdict: txt(document.querySelector(".verdict .big")), sub: txt(document.querySelector(".verdict p")), rows };
+    const h1 = document.querySelector("h1#verdict");
+    return { verdict: txt(h1), sub: txt(h1?.nextElementSibling), rows };
   });
   const raw = async (anchor) => {
     const href = await d.getAttribute(`${anchor} a[href^="/api/raw/"]`, "href");
@@ -26,18 +33,16 @@ const OUT = require("path").join(process.cwd(), "docs", "screenshots") + "/";
   const pairs = await raw(page.rows[0].rateHref);
   const exch = await raw(page.rows[0].feeHref);
   const leg = (row) => {
-    const i = row.name.indexOf("SOL/");
-    const name = row.name.slice(0, i).trim(), pair = row.name.slice(i).match(/^SOL\/[A-Z]+/)[0];
+    const { name, pair, shown } = row;
     const ex = pairs.response.data.market_pairs.find((p) => p.exchange.exchange_name === name && p.market_pair_symbol === pair);
     const fee = (exch.response.data.exchanges || []).find((e) => e.exchange_name === name);
-    const shown = Object.fromEntries(row.nums.map((n) => [n.match(/^[a-z]+/)[0], n.replace(/^[a-z]+/, "")]));
     return {
       name, slug: ex.exchange.exchange_slug, pair,
       funding_rate: ex.exchange_reported_quotes[0].funding_rate,
       rate_last_updated: ex.exchange_reported_quotes[0].last_updated,
-      interval_h: Number(shown.rate.match(/\/ (\d+(?:\.\d+)?)h/)[1]),
+      interval_h: Number(shown.rate.match(/\/ ?(\d+(?:\.\d+)?)h/)[1]),
       taker_fee_pct: fee.quotes[0].taker_fees,
-      shown: { rate: shown.rate, fees: shown.fees, funding: shown.funding, total: shown.total },
+      shown,
     };
   };
   const out = {
