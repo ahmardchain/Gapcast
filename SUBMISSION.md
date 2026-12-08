@@ -60,7 +60,7 @@ Every number links to its receipt: endpoint, params, time, credits and a SHA-256
 
 ## How it's built
 
-Next.js 15 on Vercel (server-side calls, key never reaches the browser), TypeScript, Vitest (141 tests), GitHub Actions for CI and the hourly archive. No database: the archive is gzip JSONL committed to the repo. Built with Claude Code as a pair programmer under the author's direction.
+Next.js 15 on Vercel (server-side calls, key never reaches the browser), TypeScript, Vitest unit tests, GitHub Actions for CI and the hourly archive. No database: the archive is gzip JSONL committed to the repo. Built with Claude Code as a pair programmer under the author's direction.
 
 ## Builder
 
