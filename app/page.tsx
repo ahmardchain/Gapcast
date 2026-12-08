@@ -3,8 +3,9 @@ import { catalog, seriesFor } from "@/lib/derived";
 import { buildBill, crowdedSide, type Exclusion, type Side, type VenueCost } from "@/lib/cost";
 import { age, compactUsd, holdLabel, pct, usd } from "@/lib/format";
 import { longShare } from "@/lib/context";
-import { contextInputs, liveInputs, resolveLive, type Coin, type LiveInputs } from "@/lib/live";
+import { contextInputs, liveInputs, resolveLive, supportedCoinList, type Coin, type LiveInputs } from "@/lib/live";
 import { RANKABLE_VENUES } from "@/lib/venues";
+import { CoinField } from "./coin-field";
 import { Sparkline, ReceiptLine } from "./components";
 
 export const dynamic = "force-dynamic";
@@ -39,14 +40,13 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
   const feeRaw = one(sp.fee);
   const fee = feeRaw != null && feeRaw !== "" && Number.isFinite(Number(feeRaw)) ? Math.min(1, Math.max(0, Number(feeRaw))) : null;
 
-  const res = await resolveLive(q);
+  const [res, coins] = await Promise.all([resolveLive(q), supportedCoinList()]);
   const coin = res.coin;
   const live: LiveInputs | null = coin ? await liveInputs(coin) : null;
   const now = new Date();
   const bill = buildBill(live?.markets ?? [], coin?.symbol ?? "", { side, sizeUsd: size, holdHours, takerPctOverride: fee }, { now, staleMinutes: 60 });
 
   const cat = catalog();
-  const suggestions = (cat?.coins ?? []).slice(0, 400);
   const sr = coin ? seriesFor(coin.id) : null;
   const series: Record<string, { t: string; rate: number }[]> = Object.fromEntries(
     Object.entries(sr?.venues ?? {}).map(([ex, v]) => [ex, v.points.map(([t, rate]) => ({ t, rate }))]),
@@ -58,7 +58,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
       ? `Funding history for ${coin!.label} since ${since(sr.first_seen)} (our hourly archive; CMC has no funding history)`
       : `No archived funding history for ${coin?.label ?? q} yet: we record every perp on the ranked venues each hour, and this coin isn't among them`;
 
-  if (!coin || !live) return <NoCoin q={q} res={res} side={side} size={size} holdHours={holdHours} fee={fee} suggestions={suggestions} />;
+  if (!coin || !live) return <NoCoin q={q} res={res} side={side} size={size} holdHours={holdHours} fee={fee} coins={coins} />;
   const ctx = await contextInputs(coin, bill.ranked.map((c) => c.market.exchangeSlug));
   const liq = live.liq;
   const mkt = ctx.marketLiq;
@@ -157,7 +157,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
       <form className="calc" method="get">
         <label>
           Coin
-          <CoinInput value={coin.label} suggestions={suggestions} />
+          <CoinField coins={coins} value={coin.label} />
         </label>
         <div className="field">
           <span>Side</span>
@@ -187,7 +187,6 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
         <button className="go wide" type="submit">
           Show the bill
         </button>
-        <QuickCoins current={coin.label} side={side} size={size} holdHours={holdHours} fee={fee} count={cat?.coins.length ?? null} />
         <p className="hint">Leave the fee empty to use each exchange&apos;s base taker fee as reported to CMC. If you pay a VIP or discounted rate, enter it — it then applies to every venue. Each venue links to its own fee schedule.</p>
       </form>
 
@@ -366,42 +365,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
   );
 }
 
-const QUICK = ["BTC", "ETH", "SOL", "XRP", "DOGE", "BNB", "HYPE", "SUI", "WIF", "ENA", "PEPE", "TON", "LINK", "AVAX", "ADA", "LTC"];
-
-/** One-click coins: the input's suggestion list only shows matches for what is already typed. */
-function QuickCoins(p: { current: string; side: Side; size: number; holdHours: number; fee: number | null; count: number | null }) {
-  const href = (c: string) => {
-    const q = new URLSearchParams({ coin: c, side: p.side, size: String(p.size), days: String(+(p.holdHours / 24).toFixed(2)) });
-    if (p.fee != null) q.set("fee", String(p.fee));
-    return `/?${q}`;
-  };
-  return (
-    <div className="quick">
-      <span className="dim">Popular:</span>
-      {QUICK.map((c) => (
-        <a key={c} href={href(c)} className={c === p.current ? "on" : ""}>
-          {c}
-        </a>
-      ))}
-      <span className="dim">or type any coin{p.count ? ` (${p.count.toLocaleString("en-US")} with perps on the ranked venues, plus anything else on CMC)` : ""}: ticker or name.</span>
-    </div>
-  );
-}
-
-function CoinInput({ value, suggestions }: { value: string; suggestions: { id: number; symbol: string }[] }) {
-  return (
-    <>
-      <input name="coin" defaultValue={value} list="coins" autoComplete="off" spellCheck={false} placeholder="Type any coin: SOL, wif, ethena…" />
-      <datalist id="coins">
-        {[...new Set(suggestions.map((c) => (c.symbol === "GRAM" ? "TON" : c.symbol)))].map((s) => (
-          <option key={s} value={s} />
-        ))}
-      </datalist>
-    </>
-  );
-}
-
-function NoCoin(p: { q: string; res: Awaited<ReturnType<typeof resolveLive>>; side: Side; size: number; holdHours: number; fee: number | null; suggestions: { id: number; symbol: string }[] }) {
+function NoCoin(p: { q: string; res: Awaited<ReturnType<typeof resolveLive>>; side: Side; size: number; holdHours: number; fee: number | null; coins: Awaited<ReturnType<typeof supportedCoinList>> }) {
   return (
     <>
       <p className="kicker">
@@ -411,7 +375,7 @@ function NoCoin(p: { q: string; res: Awaited<ReturnType<typeof resolveLive>>; si
       <form className="calc" method="get">
         <label>
           Coin
-          <CoinInput value={p.q} suggestions={p.suggestions} />
+          <CoinField coins={p.coins} value={p.q} />
         </label>
         <input type="hidden" name="side" value={p.side} />
         <input type="hidden" name="size" value={p.size} />
