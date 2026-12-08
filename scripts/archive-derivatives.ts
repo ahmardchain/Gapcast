@@ -19,6 +19,7 @@ import { createHash } from "node:crypto";
 import { appendFileSync, mkdirSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { join } from "node:path";
+import { archiveFiles, readLines } from "../lib/archive";
 import { createClient, type CmcResult, type Params } from "../lib/cmc";
 import { fetchAllPages, PAGE_LIMIT, VENUE_PAIRS_ENDPOINT, venuePairRowFromCmc } from "../lib/venuePairs";
 import { RANKABLE_VENUES } from "../lib/venues";
@@ -31,6 +32,16 @@ export const ARCHIVE_COINS = [
 
 const client = createClient();
 const runAt = new Date().toISOString();
+
+// Two schedulers can fire in the same hour (GitHub's cron, which drops runs, and a backup).
+// Skip when the last reading is under MIN_GAP_MIN old, so each hour has one reading.
+const MIN_GAP_MIN = 40;
+const lastFile = archiveFiles().at(-1);
+const lastRun: string | undefined = lastFile ? readLines(lastFile).at(-1)?.run : undefined;
+if (lastRun && !process.argv.includes("--force") && Date.parse(runAt) - Date.parse(lastRun) < MIN_GAP_MIN * 60_000) {
+  console.log(`skip: last run ${lastRun} is under ${MIN_GAP_MIN} minutes old`);
+  process.exit(0);
+}
 const file = join(process.cwd(), "data", "archive", "derivatives", `${runAt.slice(0, 10)}.jsonl.gz`);
 mkdirSync(join(process.cwd(), "data", "archive", "derivatives"), { recursive: true });
 let credits = 0;
