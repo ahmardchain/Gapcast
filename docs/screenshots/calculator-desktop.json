@@ -1,6 +1,6 @@
 {
  "note": "Inputs behind the README worked example, from the same page load as calculator-desktop.png. funding_rate and taker_fee_pct are CMC's values from the receipts below; shown = what the page displayed.",
- "taken_at": "2026-12-08T04:11:59.913Z",
+ "taken_at": "2026-12-09T08:02:16.126Z",
  "url": "/?coin=SOL&side=long&size=1000&days=7",
  "position": {
   "coin": "SOL",
@@ -8,20 +8,20 @@
   "size_usd": 1000,
   "hold_hours": 168
  },
- "verdict": "$1,000 SOL long, 7 days: holding it on HTX costs $4.58 more than on Bybit.",
+ "verdict": "$1,000 SOL long, 7 days: holding it on HTX costs $2.90 more than on KuCoin.",
  "cheapest": {
-  "name": "Bybit",
-  "slug": "bybit",
+  "name": "KuCoin",
+  "slug": "kucoin",
   "pair": "SOL/USDT",
-  "funding_rate": -0.00011319,
-  "rate_last_updated": "2026-12-08T04:09:16.000Z",
+  "funding_rate": -0.000038,
+  "rate_last_updated": "2026-12-09T08:00:19.000Z",
   "interval_h": 8,
-  "taker_fee_pct": 0.055,
+  "taker_fee_pct": 0.06,
   "shown": {
-   "rate": "-0.0113% / 8h",
-   "fees": "$1.10",
-   "funding": "−$2.38",
-   "total": "−$1.28"
+   "rate": "-0.0038% / 8h",
+   "fees": "$1.20",
+   "funding": "−$0.80",
+   "total": "$0.40"
   }
  },
  "priciest": {
@@ -29,7 +29,7 @@
   "slug": "htx",
   "pair": "SOL/USDT",
   "funding_rate": 0.0001,
-  "rate_last_updated": "2026-12-08T04:09:16.000Z",
+  "rate_last_updated": "2026-12-09T08:00:16.000Z",
   "interval_h": 8,
   "taker_fee_pct": 0.06,
   "shown": {
@@ -48,14 +48,14 @@
     "limit": "1000"
    },
    "url": "https://pro-api.coinmarketcap.com/v5/cryptocurrency/derivatives/market-pairs/list/latest?crypto_id=5426&category=perpetual&limit=1000",
-   "requested_at": "2026-12-08T04:11:52.003Z",
+   "requested_at": "2026-12-09T08:02:13.194Z",
    "http_status": 200,
    "error_code": 0,
    "error_message": null,
    "credit_count": 1,
-   "elapsed_ms": 121,
+   "elapsed_ms": 687,
    "attempts": 1,
-   "response_sha256": "2c7a6a78f4905da85aa6da5ea39557069512dd6c36009754a5203d4bb6c068a1"
+   "response_sha256": "f8262d5343f5aced0a3f2128c4027f383273fc9635dd95dceb174602b328d479"
   },
   "exchanges": {
    "endpoint": "/v5/exchange/derivatives/list",
@@ -63,14 +63,14 @@
     "limit": "500"
    },
    "url": "https://pro-api.coinmarketcap.com/v5/exchange/derivatives/list?limit=500",
-   "requested_at": "2026-12-08T04:11:52.004Z",
+   "requested_at": "2026-12-09T08:02:13.195Z",
    "http_status": 200,
    "error_code": 0,
    "error_message": null,
    "credit_count": 1,
-   "elapsed_ms": 251,
+   "elapsed_ms": 314,
    "attempts": 1,
-   "response_sha256": "9241a8e068ee60f23ffc208cf58f0809d06718013f72aec1de183ecbf57922cd"
+   "response_sha256": "f938550f22553a8389b1d0370edb53dfc0858089b5eea7db68485c2193d72ea9"
   }
  }
 }

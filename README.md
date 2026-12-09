@@ -68,7 +68,7 @@ Each number is recomputed from the archive by [`scripts/findings.ts`](scripts/fi
 ## Try it in 60 seconds
 
 1. Open **[gapcast.vercel.app/?coin=SOL&side=long&size=1000&days=7](https://gapcast.vercel.app/?coin=SOL&side=long&size=1000&days=7)**: a $1,000 SOL long held for 7 days.
-2. Read the verdict line, e.g. <!-- verdict:start -->“$1,000 SOL long, 7 days: holding it on HTX costs $4.58 more than on Bybit.” (when the screenshot was taken, 2026-12-08 04:11 UTC)<!-- verdict:end -->, then the ranked venues, each with fees, funding, total, a link to the venue's own fee schedule and a 72-hour funding sparkline from our archive.
+2. Read the verdict line, e.g. <!-- verdict:start -->“$1,000 SOL long, 7 days: holding it on HTX costs $2.90 more than on KuCoin.” (when the screenshot was taken, 2026-12-09 08:02 UTC)<!-- verdict:end -->, then the ranked venues, each with fees, funding, total, a link to the venue's own fee schedule and a 72-hour funding sparkline from our archive.
 3. Type **any** coin: `wif`, `ethena`, `TON`, `dogwifhat`. It is resolved through CMC's coin map and priced live. A coin with no perps says so.
 4. Click any underlined number to reach the CMC request behind it (endpoint, params, time, credits, SHA-256), then **View raw JSON**.
 5. Open **`/findings`** for the archive results and **`/receipts`** for every call and live credit usage.
@@ -77,7 +77,7 @@ Each number is recomputed from the archive by [`scripts/findings.ts`](scripts/fi
 
 | Calculator | Any coin |
 | --- | --- |
-| ![Calculator: $1,000 SOL long for 7 days, ranked across 9 venues](docs/screenshots/calculator-desktop.png) | ![Calculator for WIF](docs/screenshots/calculator-any-coin.png) |
+| ![Calculator: $1,000 SOL long for 7 days, every liquid venue ranked cheapest first](docs/screenshots/calculator-desktop.png) | ![Calculator for WIF](docs/screenshots/calculator-any-coin.png) |
 | **Findings** | **Receipts** |
 | ![Findings from the archive](docs/screenshots/findings-desktop.png) | ![Every CMC call with its receipt](docs/screenshots/receipts-desktop.png) |
 | **Mobile** | |
@@ -105,15 +105,15 @@ total    = fees + funding                               (negative = you are paid
 The calculator projects funding **if the current rate holds** for the whole hold time. The findings don't project; they replay what each venue actually charged at each settlement.
 
 <!-- example:start -->
-**Worked example**: the [calculator screenshot](docs/screenshots/calculator-desktop.png), taken 2026-12-08 04:11:59 UTC ($1,000 SOL long, 7 days = 168 hours; CMC data requested 2026-12-08 04:11:52 UTC). Inputs and receipts: [docs/screenshots/calculator-desktop.json](docs/screenshots/calculator-desktop.json).
+**Worked example**: the [calculator screenshot](docs/screenshots/calculator-desktop.png), taken 2026-12-09 08:02:16 UTC ($1,000 SOL long, 7 days = 168 hours; CMC data requested 2026-12-09 08:02:13 UTC). Inputs and receipts: [docs/screenshots/calculator-desktop.json](docs/screenshots/calculator-desktop.json).
 
-**Bybit** (SOL/USDT): CMC funding_rate −0.00011319 per 8h (shown as −0.011319%), base taker fee 0.055%.  
-Fees = 1,000 × 0.055% × 2 = **$1.10**. Funding = 1,000 × −0.00011319 × 168 ÷ 8 = −2.37699 ≈ **−$2.38** (longs are paid). Total = 1.1 + (−2.37699) = −1.27699 ≈ **−$1.28**, i.e. $1.28 paid to you.
+**KuCoin** (SOL/USDT): CMC funding_rate −0.000038 per 8h (shown as −0.0038%), base taker fee 0.06%.  
+Fees = 1,000 × 0.06% × 2 = **$1.20**. Funding = 1,000 × −0.000038 × 168 ÷ 8 = −0.798 ≈ **−$0.80** (longs are paid). Total = 1.2 + (−0.798) = 0.402 ≈ **$0.40**.
 
 **HTX** (SOL/USDT): CMC funding_rate 0.0001 per 8h (shown as 0.01%), base taker fee 0.06%.  
 Fees = 1,000 × 0.06% × 2 = **$1.20**. Funding = 1,000 × 0.0001 × 168 ÷ 8 = 2.1 ≈ **$2.10** (longs pay). Total = 1.2 + (2.1) = 3.3 ≈ **$3.30**.
 
-Gap = 3.3 − (−1.27699) = 4.57699 ≈ **$4.58**. The page's verdict line: “$1,000 SOL long, 7 days: holding it on HTX costs $4.58 more than on Bybit.”
+Gap = 3.3 − (0.402) = 2.898 ≈ **$2.90**. The page's verdict line: “$1,000 SOL long, 7 days: holding it on HTX costs $2.90 more than on KuCoin.”
 <!-- example:end -->
 
 A venue is **ranked** when it has a funding rate, an interval we can verify, a fee reported as a percent and at least $1M open interest (top 15 by open interest). Others are listed under *thin liquidity* or *not ranked* with the reason in plain words. Enter your own taker fee to apply a VIP rate to every venue. The math is in [`lib/cost.ts`](lib/cost.ts) ([tests](tests/cost.test.ts)).
