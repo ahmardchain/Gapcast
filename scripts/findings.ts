@@ -18,7 +18,7 @@ import {
 } from "../lib/findings";
 import { intervalMix } from "../lib/intervals";
 import type { PairRow } from "../lib/markets";
-import { B_END, B_START, EX_END, EX_START, renderBlock, renderBudget, renderBudgetShort, renderExample, renderVerdict, V_END, V_START, renderSubmissionBlock, replaceBetween, replaceBlock, SUB_END, SUB_START } from "../lib/readmeBlock";
+import { B_END, B_START, EX_END, EX_START, renderBlock, renderBudget, renderBudgetShort, renderExample, renderVerdict, V_END, V_START, renderSubmissionBlock, replaceBetween, replaceBlock, SUB_END, SUB_START, syncIssueCounts } from "../lib/readmeBlock";
 import { INTERVALS } from "../lib/venues";
 
 const OUT = join(process.cwd(), "data", "findings");
@@ -223,4 +223,16 @@ if (subNext) subNext = replaceBetween(subNext, renderBudgetShort(JSON.parse(JSON
 if (subNext && subNext !== sub) {
   writeFileSync(subPath, subNext);
   console.log("SUBMISSION findings updated");
+}
+
+// Hand-written copy that quotes the data-problem counts
+for (const name of ["X-POST.md", "DEMO-SCRIPT.md"]) {
+  const path = join(process.cwd(), name);
+  if (!existsSync(path)) continue;
+  const text = readFileSync(path, "utf8");
+  const synced = syncIssueCounts(text, findings);
+  if (synced !== text) {
+    writeFileSync(path, synced);
+    console.log(`${name} counts updated`);
+  }
 }

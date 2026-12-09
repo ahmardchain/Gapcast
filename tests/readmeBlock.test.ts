@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { RANKABLE_VENUES } from "../lib/venues";
 import { describe, expect, it } from "vitest";
-import { B_END, B_START, END, EX_END, renderBudget, renderBudgetShort, spreadReady, windowNote, EX_START, exampleLeg, gapClaim, renderExample, renderVerdict, V_END, V_START, headlineDollars, headlineQuote, headlineSentence, renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, START, SUB_END, SUB_START } from "../lib/readmeBlock";
+import { B_END, B_START, END, EX_END, renderBudget, renderBudgetShort, spreadReady, windowNote, EX_START, exampleLeg, gapClaim, renderExample, renderVerdict, V_END, V_START, headlineDollars, headlineQuote, headlineSentence, renderBlock, renderSubmissionBlock, replaceBetween, replaceBlock, START, SUB_END, SUB_START, syncIssueCounts } from "../lib/readmeBlock";
 
 const f = JSON.parse(readFileSync("data/findings/findings.json", "utf8"));
 
@@ -107,5 +107,18 @@ describe("README findings block", () => {
     expect(renderBlock(at(30))).toContain("On **31 of 40** coins with two or more liquid venues");
     expect(renderBlock(at(30))).toContain(`more than ${f.inputs.spread_threshold_pct_a_year}% a year`);
     expect(renderSubmissionBlock(at(30))).toContain("over 30 hours (median spread 18.4% a year)");
+  });
+});
+
+describe("syncIssueCounts", () => {
+  const f = { data_issues: { fees: { total: 120, notReported: Array(49).fill({}) }, mismapped: Array(7).fill({}) } };
+  it("rewrites the counts and leaves other text alone", () => {
+    const t = "• 51 of 123 derivatives exchanges report 0/0 fees\n• 8 markets mapped to the wrong coin\n7 markets are mapped to the wrong coin, 43% of contracts";
+    expect(syncIssueCounts(t, f)).toBe("• 49 of 120 derivatives exchanges report 0/0 fees\n• 7 markets mapped to the wrong coin\n7 markets are mapped to the wrong coin, 43% of contracts");
+  });
+  it("X-POST.md matches findings.json", () => {
+    const real = JSON.parse(readFileSync("data/findings/findings.json", "utf8"));
+    const x = readFileSync("X-POST.md", "utf8");
+    expect(syncIssueCounts(x, real)).toBe(x);
   });
 });

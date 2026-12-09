@@ -41,8 +41,8 @@ That became Gapcast, a calculator that shows the bill before you trade:
 • venues it can't price honestly are listed with the reason, never guessed
 
 Building it surfaced problems in CMC's own data, shared as feedback:
-• 50 of 122 derivatives exchanges report 0/0 fees
-• 8 markets mapped to the wrong coin
+• 49 of 120 derivatives exchanges report 0/0 fees
+• 7 markets mapped to the wrong coin
 • no funding interval anywhere
 
 Every number on the site links to its receipt: the CMC endpoint, params, time, credits and a hash of the response, with the raw JSON one click away. 11 endpoints, and the hourly archive costs 57 credits a run.
@@ -93,8 +93,8 @@ Each row uses the contract's real funding interval, read from the exchange itsel
 ```
 Building it surfaced problems in CMC's own data, shared as feedback:
 
-• 50 of 122 derivatives exchanges report 0/0 fees
-• 8 markets mapped to the wrong coin
+• 49 of 120 derivatives exchanges report 0/0 fees
+• 7 markets mapped to the wrong coin
 • no funding interval anywhere
 
 Every number on the site links to the CMC request behind it.

@@ -297,3 +297,12 @@ export function spreadSentence(f: any): string {
   const l = f.inputs.liquid;
   return `On **${sp.over_threshold} of ${sp.coins_compared}** coins with two or more liquid venues (open interest and 24h volume of at least $${l.minOiUsd / 1e6}M each, a verified funding interval, a fee reported as a percent), the cheapest and most expensive venue differed by more than ${f.inputs.spread_threshold_pct_a_year}% a year in funding for a long, over ${Math.round(sp.hours)} hours (median spread ${sp.median_spread_pct?.toFixed(1)}% a year). The ${f.inputs.spread_threshold_pct_a_year}% line was fixed before looking at the data.`;
 }
+
+/** Rewrite the data-problem counts in hand-written copy (X post, demo script) from findings.json. */
+export function syncIssueCounts(text: string, f: any): string {
+  const d = f.data_issues;
+  const zero = d.fees.notReported.length;
+  return text
+    .replace(/\b\d+ of \d+ derivatives exchanges/g, `${zero} of ${d.fees.total} derivatives exchanges`)
+    .replace(/\b\d+ markets? (are )?mapped to the wrong coin/g, (_m, are) => `${d.mismapped.length} market${d.mismapped.length === 1 ? "" : "s"} ${are ?? ""}mapped to the wrong coin`);
+}
