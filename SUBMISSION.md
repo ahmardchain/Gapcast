@@ -27,9 +27,9 @@ CoinMarketCap shows each venue's current funding rate but keeps no history, so G
 <!-- submission-findings:start -->
 - **Same position, different bill.** Same $1,000 BTC short, same 43 hours: HTX charged 8× what MEXC did, a funding gap worth ~23% a year (annualised from 6 HTX and 6 MEXC settlements). HTX $2.18, MEXC $0.26: $1.92 more on $1,000. At 10× leverage (an example), that gap is 1.9% of the $100 margin. Both are liquid venues; $1.12 of the gap is funding charged at 6 real settlements.
 - **Does the cheapest venue stay cheapest?** Sometimes: HTX was the cheapest place to hold a BTC long 40 of 45 hours, but for a BTC short the cheapest venue changed 19 times.
-- **Problems in CMC's own data, offered as feedback:** 50 of 122 derivatives exchanges report fees as 0/0; 8 markets are mapped to the wrong coin (gate DOGE/USDT, about $124M open interest, sits under id 32778 instead of 74); 23 of 8,760 perp markets have no funding rate; and CMC doesn't report funding intervals, though 43% of contracts aren't on 8 hours.
+- **Problems in CMC's own data, offered as feedback:** 49 of 120 derivatives exchanges report fees as 0/0; 7 markets are mapped to the wrong coin (gate DOGE/USDT, about $121M open interest, sits under id 32778 instead of 74); 23 of 8,786 perp markets have no funding rate; and CMC doesn't report funding intervals, though 43% of contracts aren't on 8 hours.
 
-_Archive: 53 hourly snapshots, 2026-12-04 22:53 UTC → 2026-12-08 09:01 UTC._
+_Archive: 56 hourly snapshots, 2026-12-04 22:53 UTC → 2026-12-09 08:00 UTC._
 <!-- submission-findings:end -->
 
 Every number has a file behind it in `data/findings/`, and `npm run findings` recomputes them from the archive.
