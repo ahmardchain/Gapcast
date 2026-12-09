@@ -103,7 +103,7 @@ Every number on the site links to the CMC request behind it.
 **5/** (attach `gapcast-demo.mp4` as a native video; 2:01 fits X's 2:20 limit)
 
 ```
-Demo (2 min) ↓
+Demo (2 min) ↓ https://youtu.be/Xy6Ap5ajSqQ
 Code: github.com/ahmardchain/Gapcast
 
 Built for the @CoinMarketCap API hackathon, Markets and Trading Tools track #BuildwithCMC

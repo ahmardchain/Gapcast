@@ -9,7 +9,7 @@
 Perp traders pick an exchange by its trading fee, but the bigger cost is **funding**: charged every 1, 4 or 8 hours for as long as the position is open, and different on every venue. Nobody shows that bill before you trade. Gapcast does: fees plus funding, for your size and hold time, on every major exchange CoinMarketCap lists for that perp: up to 10 ranked cheapest first, every other venue shown with the reason it isn't ranked. Underneath is an hourly archive of CMC's derivatives data, which CMC itself does not keep.
 
 [![Live app](https://img.shields.io/badge/Live%20app-gapcast.vercel.app-67ff9a?style=for-the-badge)](https://gapcast.vercel.app)
-[![Demo video](https://img.shields.io/badge/Demo%20video-watch-ff7d95?style=for-the-badge)](#demo-video)
+[![Demo video](https://img.shields.io/badge/Demo%20video-watch-ff7d95?style=for-the-badge)](https://youtu.be/Xy6Ap5ajSqQ)
 [![CI](https://github.com/ahmardchain/Gapcast/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmardchain/Gapcast/actions/workflows/ci.yml)
 [![Hourly archive](https://github.com/ahmardchain/Gapcast/actions/workflows/archive.yml/badge.svg)](https://github.com/ahmardchain/Gapcast/actions/workflows/archive.yml)
 ![Endpoints](https://img.shields.io/badge/CMC%20endpoints-11-67ff9a)
@@ -23,7 +23,7 @@ Perp traders pick an exchange by its trading fee, but the bigger cost is **fundi
 | **Findings** | [gapcast.vercel.app/findings](https://gapcast.vercel.app/findings) · [data/findings/findings.json](data/findings/findings.json) |
 | **Receipts** | [gapcast.vercel.app/receipts](https://gapcast.vercel.app/receipts): every CMC call with its params, credits and response hash |
 | **Archive** | [data/archive/derivatives/](data/archive/derivatives) (hourly, gzip JSONL) |
-| <a id="demo-video"></a>**Demo video** | _added at submission_ |
+| <a id="demo-video"></a>**Demo video** | [https://youtu.be/Xy6Ap5ajSqQ](https://youtu.be/Xy6Ap5ajSqQ) (2 min, captions) |
 | **Track** | [CoinMarketCap API hackathon](https://dorahacks.io/hackathon/coinmarketcap-api-202611/detail), **Markets and Trading Tools** |
 
 ## The problem

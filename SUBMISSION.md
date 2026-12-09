@@ -11,7 +11,7 @@
 **Links**
 - Live app: https://gapcast.vercel.app
 - GitHub: https://github.com/ahmardchain/Gapcast
-- Demo video: _YouTube/Loom URL_
+- Demo video: https://youtu.be/Xy6Ap5ajSqQ
 - Findings: https://gapcast.vercel.app/findings · Receipts: https://gapcast.vercel.app/receipts
 
 ---
