@@ -8,12 +8,12 @@
 
 Perp traders pick an exchange by its trading fee, but the bigger cost is **funding**: charged every 1, 4 or 8 hours for as long as the position is open, and different on every venue. Nobody shows that bill before you trade. Gapcast does: fees plus funding, for your size and hold time, on every major exchange CoinMarketCap lists for that perp: up to 10 ranked cheapest first, every other venue shown with the reason it isn't ranked. Underneath is an hourly archive of CMC's derivatives data, which CMC itself does not keep.
 
-[![Live app](https://img.shields.io/badge/Live%20app-gapcast.vercel.app-f5b83d?style=for-the-badge)](https://gapcast.vercel.app)
-[![Demo video](https://img.shields.io/badge/Demo%20video-watch-3fcf8e?style=for-the-badge)](#demo-video)
+[![Live app](https://img.shields.io/badge/Live%20app-gapcast.vercel.app-67ff9a?style=for-the-badge)](https://gapcast.vercel.app)
+[![Demo video](https://img.shields.io/badge/Demo%20video-watch-ff7d95?style=for-the-badge)](#demo-video)
 [![CI](https://github.com/ahmardchain/Gapcast/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmardchain/Gapcast/actions/workflows/ci.yml)
 [![Hourly archive](https://github.com/ahmardchain/Gapcast/actions/workflows/archive.yml/badge.svg)](https://github.com/ahmardchain/Gapcast/actions/workflows/archive.yml)
-![Endpoints](https://img.shields.io/badge/CMC%20endpoints-11-f5b83d)
-![License](https://img.shields.io/badge/license-MIT-3fcf8e)
+![Endpoints](https://img.shields.io/badge/CMC%20endpoints-11-67ff9a)
+![License](https://img.shields.io/badge/license-MIT-9a9b9e)
 
 </div>
 
